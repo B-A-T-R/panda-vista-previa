@@ -264,7 +264,8 @@ input[type=checkbox],input[type=radio]{width:19px;height:19px;accent-color:var(-
 .auth-art video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .auth-art::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,44,37,.25),rgba(11,44,37,.94));z-index:-1}
 .auth-art h2{font-size:2.3rem}
-.auth-art .list li .ic{background:var(--sol);color:var(--tinta)}
+.auth-art .list li{display:flex;align-items:center;gap:14px}.auth-art .list li .ic{width:24px;height:24px;padding:4px;border-radius:50%;background:var(--sol);color:var(--tinta);stroke-width:3}
+.demo-row span{flex-basis:100%}
 .auth-form{padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;gap:18px;justify-content:center}
 .auth-form .tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--nube)}
 .auth-form form{animation:up .45s var(--ease) both}
@@ -372,6 +373,7 @@ iframe{border:0;width:100%;height:100%}
 .pdp{align-items:stretch}.pdp .zoom{position:relative;aspect-ratio:auto;min-height:560px}.pdp .zoom img{position:absolute;inset:0}
 .info{display:flex;flex-direction:column}.facts{margin-top:auto;padding-top:28px}.facts dt{font-weight:700;border-top:1px solid var(--linea);padding-top:12px}.facts dd{color:var(--gris);margin:2px 0 12px}.facts dd:last-child{margin-bottom:0}
 @media(max-width:860px){.pdp .zoom{min-height:0;aspect-ratio:1}}
+.panel a.sub.all{padding-left:48px}
 </style>
 </head>
 <body>
@@ -992,7 +994,7 @@ function chrome_() {
       if (!n.subs) return `<div class="navitem"><a class="${here}" href="${n.href}">${n.t}</a></div>`;
       const panel = n.mega
         ? `<div class="panel mega"><div class="megagrid">${n.subs.map(s => subLink([s[0], s[1], dept(s[0]).i, dept(s[0]).d], dept(s[0]).c)).join('')}<a class="feature" href="#/catalogo"><img src="${IMG['34']}" alt=""><span>Ver toda la tienda</span></a></div></div>`
-        : `<div class="panel drop">${n.subs.map(s => subLink(s)).join('')}<a class="sub" href="${n.href}" style="justify-content:center"><b class="link">Ver todo</b></a></div>`;
+        : `<div class="panel drop">${n.subs.map(s => subLink(s)).join('')}<a class="sub all" href="${n.href}"><b class="link">Ver todo</b></a></div>`;
       return `<div class="navitem" data-nav ${n.mega ? '' : 'style="position:relative"'}><button type="button" class="${here}" data-a="sub" aria-expanded="false">${n.t}${icon('chev', 'chev')}</button>${panel}</div>`;
     }).join('')}</nav>
     <div class="acts"><button class="iconbtn" data-a="search" aria-label="Buscar">${icon('search')}</button>
