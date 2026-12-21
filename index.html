@@ -80,6 +80,11 @@ header.scrolled .bar{height:66px}
 .navitem.open .chev{transform:rotate(180deg)}
 .panel{position:absolute;top:100%;background:#fff;border:1px solid var(--linea);border-radius:0 0 8px 8px;box-shadow:var(--sh);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .22s,transform .25s var(--ease),visibility .22s;z-index:5}
 .navitem.open .panel{opacity:1;visibility:visible;transform:none}
+/* el botón de la cuenta es redondo: no lleva el relleno ni la raya de los botones de texto del menú */
+.navitem>button.iconbtn{display:grid;gap:0;padding:0;border-radius:50%}
+.navitem>button.iconbtn::after{display:none}
+.navitem>button.iconbtn .avatar{transition:box-shadow .3s var(--ease)}
+.navitem.open>button.iconbtn .avatar{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--sol)}
 .panel.drop{width:340px;padding:10px;margin-left:-10px}
 .panel.mega{left:20px;right:20px;padding:26px;max-width:1240px;margin-inline:auto}
 .panel.right{right:20px;width:280px;padding:14px}
