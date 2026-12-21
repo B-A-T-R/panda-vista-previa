@@ -524,6 +524,51 @@ dialog#sheet{max-width:100vw}
   .adm .t-cat tr{grid-template-columns:auto 1fr auto}.adm .t-cat td:nth-child(2),.adm .t-cat td:nth-child(3){grid-column:1/-1}.adm .t-cat td:nth-child(2){order:-1}.adm .t-cat td:nth-child(3){order:-1}.adm .t-cat .who-p input,.adm .t-cat td input{width:100%;min-width:0}.adm .t-cat .who-p input{flex:1}.adm .t-cat td:nth-child(4)::after{content:" productos"}.adm .t-cat td:nth-child(4){text-align:center}
   .adm .t-usr tr{grid-template-columns:1fr auto}.adm .t-usr td:nth-child(1){grid-column:1/-1}.adm .t-usr td:nth-child(2){display:none}.adm .t-usr td:nth-child(4)::after{content:" pedidos"}.adm .t-usr td:nth-child(5){text-align:right;font-weight:700}.adm .t-usr td:nth-child(6){text-align:right}
 }
+
+/* ---------- tinta: intro, subrayados y cuaderno ---------- */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sin-scroll{overflow:hidden}
+.trazo{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:4.6}
+.lapiz{pointer-events:none;filter:drop-shadow(2px 5px 4px rgba(0,0,0,.28))}
+#intro{position:fixed;inset:0;z-index:90;background:var(--pizarra-2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--nube);cursor:pointer;transition:translate .75s cubic-bezier(.7,0,.2,1)}
+#intro svg{width:min(640px,88vw);overflow:visible}#intro .trazo{stroke:#f6f6f3;stroke-width:5}
+#intro p{font-family:var(--display);font-size:clamp(1rem,2.4vw,1.35rem);color:#cfe3da;opacity:0;translate:0 10px;transition:opacity .4s,translate .4s var(--ease);text-align:center;padding:0 20px}
+#intro.firmado p{opacity:1;translate:0 0}
+#intro button{position:absolute;right:22px;bottom:22px;background:none;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:6px;padding:7px 16px;font-weight:700}
+#intro.chau{translate:0 -100%;pointer-events:none}
+svg.raya{position:absolute;overflow:visible;pointer-events:none}
+.raya .trazo{stroke:var(--sol);stroke-width:5}
+.sec.verde h2 .raya .trazo{stroke:var(--sol)}
+
+.cuaderno{--hh:67px;height:390vh;background:var(--pizarra)}
+.cuaderno .pin{position:sticky;top:var(--hh);height:calc(100vh - var(--hh));height:calc(100svh - var(--hh));display:flex}
+.cuaderno .wrap{display:flex;flex-direction:column;gap:16px;padding-block:22px 26px;min-height:0;width:min(1240px,100% - 40px)}
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pasos button{border:0;background:none;color:#a9c6ba;text-align:left;font-family:var(--display);font-weight:700;font-size:1rem;padding:0;display:grid;gap:8px;align-content:start;transition:color .3s}
+.pasos button.on{color:#fff}.pasos i{display:block;height:4px;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden}.pasos s{display:block;height:100%;width:0;background:var(--sol)}
+.hojas{position:relative;flex:1;min-height:0;overflow:hidden;border-radius:8px}
+.hoja{position:absolute;inset:0;display:flex;flex-direction:column;gap:14px;padding:22px 34px 26px 84px;border-radius:8px;will-change:transform;box-shadow:0 -10px 30px rgba(0,0,0,.22);
+  background:linear-gradient(90deg,transparent 56px,rgba(200,68,47,.55) 56px,rgba(200,68,47,.55) 58px,transparent 58px),repeating-linear-gradient(180deg,transparent 0 33px,#d7e3ea 33px 34px),#fdfdfb}
+.escrito{width:100%;flex:1;min-height:0;overflow:visible}
+.escrito .trazo{stroke:var(--pizarra)}.escrito .dib{stroke:var(--coral);stroke-width:3.4}
+.braille-hoja circle{fill:none;stroke:#c3ccc7;stroke-width:1.4}
+.braille-hoja circle.on{stroke:var(--coral);fill:var(--coral);transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
+.braille-hoja .celda.ya circle.on{transform:scale(1.15)}
+.braille-hoja text{font-family:var(--text);font-size:13px;text-anchor:middle;fill:var(--gris);opacity:0;transition:opacity .3s}.braille-hoja .celda.ya text{opacity:1}
+.abajo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:34px;align-items:end}
+.abajo .txt{display:grid;gap:14px;justify-items:start;align-self:center}.abajo p{font-size:1.12rem;max-width:40ch}
+.pegadas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pegadas a{--k:0;background:#fff;border:1px solid var(--linea);padding:8px 8px 10px;border-radius:6px;box-shadow:0 8px 18px rgba(18,63,53,.14);opacity:var(--k);transform:translateY(calc((1 - var(--k)) * 60px)) scale(calc(.9 + var(--k) * .1));display:grid;gap:8px;align-content:start}
+.pegadas img{width:100%;height:min(24vh,210px);object-fit:cover;border-radius:3px}
+.pegadas span{font-weight:700;font-size:.86rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cuaderno.quieto{height:auto}.cuaderno.quieto .pin{position:static;height:auto}.cuaderno.quieto .hojas{overflow:visible;display:grid;gap:18px}.cuaderno.quieto .hoja{position:relative;height:620px}.cuaderno.quieto .pasos{display:none}
+@media(max-width:860px){
+  .cuaderno .wrap{width:calc(100% - 24px);padding-block:14px 16px;gap:12px}.pasos{gap:8px}.pasos button{font-size:.82rem;line-height:1.2}
+  .hoja{padding:12px 14px 14px 34px;gap:10px;background:linear-gradient(90deg,transparent 22px,rgba(200,68,47,.55) 22px,rgba(200,68,47,.55) 24px,transparent 24px),repeating-linear-gradient(180deg,transparent 0 33px,#d7e3ea 33px 34px),#fdfdfb}
+  .abajo{grid-template-columns:minmax(0,1fr);gap:12px}.abajo .txt{gap:8px}.abajo p{font-size:.95rem;line-height:1.45}
+  .pegadas{gap:8px}.pegadas a{padding:5px 5px 7px;gap:5px}.pegadas img{height:min(13vh,120px)}.pegadas span{font-size:.72rem;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-height:2.5em}
+  .trazo{stroke-width:6}.escrito .dib{stroke-width:4.5}}
+@media(prefers-reduced-motion:reduce){.braille-hoja circle.on{transform:none}.pegadas a{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -723,6 +768,7 @@ function home() {
   return `<section class="hero"><figure><img src="${IMG.portada}" alt="El local de Panda por dentro"></figure><div class="wrap"><div class="text"><h1>${esc(S().heroTitulo)}</h1><p>${esc(S().heroTexto)}</p>
       <div class="row"><a class="btn y" href="#/catalogo">Ver la tienda</a><a class="btn g" href="#/adaptados">Material adaptado</a></div></div></div></section>
   <div class="perks"><div class="wrap">${perks.map(([t, d]) => `<div class="perk"><b>${t}</b><small>${d}</small></div>`).join('')}</div></div>
+  ${cuaderno()}
   <section class="sec"><div class="wrap">${head('Departamentos', '', '<a class="link rv" href="#/catalogo">Ver todo el catálogo</a>')}
     <div class="depts" style="--cols:${cols}">${deps.map(c => `<a class="dept rv" href="${catHref(c)}"><figure><img src="${catFoto(c)}" alt="" loading="lazy"></figure><h3>${c}</h3><small>${dept(c).d}</small></a>`).join('')}</div></div></section>
   <section class="sec blanco"><div class="wrap">${head('Destacados', '', `<div class="row rv"><button class="iconbtn" data-a="rail" data-v="-1" aria-label="Anterior">${icon('prev')}</button><button class="iconbtn" data-a="rail" data-v="1" aria-label="Siguiente">${icon('next')}</button></div>`)}
@@ -1550,6 +1596,237 @@ document.addEventListener('drop', e => {
   e.preventDefault(); const o = db.orders.find(x => x.num === +e.dataTransfer.getData('text/plain'));
   if (o) { setEstado(o, col.dataset.col); save(); refresh(); toast(`Pedido #${o.num}: ${o.estado}`); }
 });
+/* ---------- tinta: letra manuscrita, lápiz e intro ---------- */
+// cada letra: [ancho, curvas C desde (0,-8) hasta (ancho,-8)], remate opcional
+const LETRAS = {
+  a: [40, '5 -13 12 -30 26 -35 23 -43 8 -42 5 -24 1 -6 8 1 14 0 21 -1 26 -18 28 -40 27 -26 23 -2 31 0 35 1 37 -4 40 -8'],
+  b: [38, '10 -20 24 -60 22 -74 20 -92 10 -80 9 -54 8 -34 6 -10 8 -4 12 4 30 0 28 -18 27 -30 18 -28 19 -20 20 -10 30 -6 38 -8'],
+  c: [30, '5 -12 16 -32 23 -34 28 -36 23 -43 17 -40 7 -35 3 -20 5 -11 7 1 20 1 30 -8'],
+  d: [40, '5 -13 12 -30 26 -35 23 -43 8 -42 5 -24 1 -6 8 1 14 0 22 -1 30 -40 34 -82 32 -56 23 -4 31 0 35 1 37 -4 40 -8'],
+  e: [30, '8 -12 24 -22 24 -32 24 -43 8 -42 5 -24 2 -6 10 1 17 0 23 -1 26 -4 30 -8'],
+  g: [40, '5 -13 12 -30 26 -35 23 -43 8 -42 5 -24 1 -6 8 1 14 0 21 -1 26 -18 28 -40 27 -20 26 14 19 30 12 44 2 38 8 26 14 14 30 4 40 -8'],
+  i: [22, '4 -16 9 -30 12 -40 11 -28 7 -4 13 -1 17 1 20 -4 22 -8', 'M14 -54L15 -56'],
+  j: [22, '4 -16 9 -30 12 -40 12 -16 10 20 4 32 -2 44 -12 36 -6 24 0 12 14 2 22 -8', 'M14 -54L15 -56'],
+  m: [57, '3 -20 8 -40 13 -40 18 -40 14 -14 11 0 15 -22 22 -40 28 -40 34 -40 29 -12 27 0 31 -22 38 -40 45 -40 52 -40 46 -16 46 -8 46 1 52 1 57 -8'],
+  n: [42, '3 -20 8 -40 13 -40 18 -40 14 -14 11 0 15 -22 23 -40 30 -40 37 -40 31 -16 31 -8 31 1 37 1 42 -8'],
+  p: [40, '4 -16 9 -30 12 -40 10 -20 6 16 4 38 6 16 9 -12 12 -26 18 -44 34 -44 33 -24 32 -4 18 3 11 -4 18 2 30 2 40 -8'],
+  r: [33, '4 -16 9 -32 12 -41 12 -36 16 -33 24 -36 24 -24 19 -4 23 -1 27 1 30 -4 33 -8'],
+  s: [32, '6 -16 12 -30 17 -41 18 -30 28 -24 26 -12 24 2 10 3 6 -4 12 2 24 1 32 -8'],
+  t: [25, '5 -20 10 -50 14 -70 12 -48 6 -6 13 -1 18 2 22 -4 25 -8', 'M4 -48L24 -50'],
+  u: [42, '4 -16 9 -30 11 -40 9 -26 5 0 15 0 24 0 29 -20 31 -40 29 -26 26 -1 33 0 37 0 39 -4 42 -8']
+};
+// devuelve los trazos en el orden en que se escriben, con la inclinación de la cursiva
+function escribir(texto, x0, y0) {
+  const trazos = []; let x = x0;
+  const pt = (px, py) => `${(x + px - py * .16).toFixed(1)} ${(y0 + py).toFixed(1)}`;
+  texto.split(' ').forEach(palabra => {
+    let d = `M${pt(0, -8)}`; const remates = [];
+    for (const ch of palabra) {
+      const L = LETRAS[ch]; if (!L) continue;
+      const n = L[1].split(' ').map(Number);
+      for (let i = 0; i < n.length; i += 6) d += `C${pt(n[i], n[i + 1])} ${pt(n[i + 2], n[i + 3])} ${pt(n[i + 4], n[i + 5])}`;
+      if (L[2]) remates.push(L[2].replace(/([ML])(-?\d+) (-?\d+)/g, (_, c, a, b) => c + pt(+a, +b)));
+      x += L[0];
+    }
+    trazos.push(d, ...remates); x += 24;
+  });
+  return trazos;
+}
+
+const NS = 'http://www.w3.org/2000/svg';
+const LAPIZ = `<g class="lapiz"><g transform="rotate(-54)"><path d="M0 0L11 -3.800V3.800Z" fill="#2b2b2b"/><path d="M11 -3.800L34 -11V11L11 3.800Z" fill="#e9c999"/>
+  <rect x="34" y="-11" width="112" height="22" fill="#f7c515"/><rect x="34" y="-3.600" width="112" height="7.200" fill="#dda900"/><rect x="146" y="-11.500" width="16" height="23" fill="#b9c0c4"/>
+  <path d="M151 -11.500V11.500M156 -11.500V11.500" stroke="#8d969b" stroke-width="1.500"/><path d="M162 -11H174Q181 -11 181 -4V4Q181 11 174 11H162Z" fill="#e07a67"/></g></g>`;
+const tope = v => Math.max(0, Math.min(1, v));
+const suave = v => v < .5 ? 2 * v * v : 1 - (2 - 2 * v) ** 2 / 2;
+
+// dibuja una lista de trazos según f (0 a 1) y lleva el lápiz por la punta
+function pluma(svg, trazos, escala = 1) {
+  const paths = trazos.map(t => { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', t.d || t); p.setAttribute('class', 'trazo ' + (t.c || '')); if (t.dx || t.dy) p.setAttribute('transform', `translate(${t.dx} ${t.dy})`); p.mueve = { x: t.dx || 0, y: t.dy || 0 }; svg.append(p); return p; });
+  svg.insertAdjacentHTML('beforeend', LAPIZ);
+  const lapiz = svg.lastElementChild; let total = 0, prev = null;
+  const punto = (p, l) => { const q = p.getPointAtLength(l); return { x: q.x + p.mueve.x, y: q.y + p.mueve.y }; };
+  const tramos = paths.map(p => {
+    const len = p.getTotalLength(), ini = punto(p, 0), viaje = prev ? Math.hypot(ini.x - prev.x, ini.y - prev.y) * .35 : 0;
+    const a = total + viaje; total = a + len; const t = { p, len, a, ini, desde: prev, viaje };
+    prev = punto(p, len); p.style.strokeDasharray = `${len} ${len + 9}`; return t;
+  });
+  return f => {
+    const s = f * total; let pos = tramos[0]?.ini, alza = 0;
+    for (const t of tramos) {
+      const k = tope((s - t.a) / (t.len || 1));
+      t.p.style.strokeDashoffset = t.len * (1 - k); t.p.style.visibility = k > 0 ? 'visible' : 'hidden';
+      if (s >= t.a) pos = punto(t.p, t.len * k);
+      else if (t.desde && s > t.a - t.viaje) { const u = (s - t.a + t.viaje) / t.viaje; pos = { x: t.desde.x + (t.ini.x - t.desde.x) * u, y: t.desde.y + (t.ini.y - t.desde.y) * u }; alza = Math.sin(u * Math.PI) * 8; }
+    }
+    const fin = tope((f - .985) / .015);
+    lapiz.setAttribute('transform', `translate(${pos.x + fin * 14} ${pos.y - alza - fin * 22}) scale(${escala}) rotate(${Math.sin(s / 13) * 2.5})`);
+    lapiz.style.opacity = f >= 1 || f <= 0 ? 0 : 1 - fin;
+  };
+}
+// anima un valor de 0 a 1 en el tiempo indicado
+function animar(ms, paso, fin) {
+  let t0; const f = t => { t0 ??= t; const k = tope((t - t0) / ms); paso(k); k < 1 ? requestAnimationFrame(f) : fin?.(); };
+  requestAnimationFrame(f);
+}
+
+/* ---- intro: el lápiz escribe "panda" ---- */
+let introVista = false;
+function intro(seguir) {
+  let ya; try { ya = sessionStorage.getItem('panda_intro'); sessionStorage.setItem('panda_intro', '1'); } catch (e) { ya = null; }
+  if (introVista || ya || calm() || location.hash.replace(/^#\/?/, '')) return void (introVista = true);
+  introVista = true;
+  const el = Object.assign(document.createElement('div'), { id: 'intro' });
+  el.innerHTML = `<svg viewBox="0 -130 300 200" aria-label="PANDA"></svg><p>Regalería, librería y material adaptado</p><button type="button">Saltar</button>`;
+  document.body.append(el); document.body.classList.add('sin-scroll');
+  const svg = $('svg', el), dibujar = pluma(svg, escribir('panda', 46, 0), .72);
+  let listo = false;
+  const salir = () => {
+    if (listo) return; listo = true;
+    dibujar(1); el.classList.add('chau'); document.body.classList.remove('sin-scroll'); seguir();
+    setTimeout(() => el.remove(), 800);
+    ['keydown', 'wheel', 'touchmove'].forEach(e => removeEventListener(e, salir));
+  };
+  el.addEventListener('click', salir); ['keydown', 'wheel', 'touchmove'].forEach(e => addEventListener(e, salir, { passive: true }));
+  dibujar(.001);
+  animar(2100, k => listo || dibujar(suave(k)), () => { el.classList.add('firmado'); setTimeout(salir, 650); });
+  setTimeout(salir, 4200);
+}
+
+/* ---- subrayados a mano ---- */
+function subrayado(titulo, dentro) {
+  const rango = document.createRange(); rango.selectNodeContents(titulo);
+  const lineas = [...rango.getClientRects()].filter(r => r.width > 20); if (!lineas.length) return null;
+  const ult = lineas.at(-1), base = dentro.getBoundingClientRect(), w = Math.round(ult.width);
+  const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'raya'); svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('viewBox', `0 0 ${w} 22`); svg.setAttribute('width', w); svg.setAttribute('height', 22);
+  svg.style.left = ult.left - base.left + 'px'; svg.style.top = ult.bottom - base.top - 7 + 'px';
+  dentro.append(svg);
+  return pluma(svg, [`M3 12C${w * .2} 6 ${w * .42} 15 ${w * .62} 9S${w * .9} 7 ${w - 4} 9`], .42);
+}
+function portada() {
+  const texto = $('.hero .text'); if (!texto) return;
+  $('.raya', texto)?.remove();
+  const partes = [...texto.children]; partes.forEach(e => e.style.animation = 'none'); // medir sin el desplazamiento de entrada
+  const dibujar = subrayado($('h1', texto), texto); partes.forEach(e => e.style.animation = ''); if (!dibujar) return;
+  if (calm()) return dibujar(1);
+  dibujar(0); setTimeout(() => animar(1100, k => dibujar(k < 1 ? Math.max(.001, suave(k)) : 1)), 500);
+}
+
+/* ---- el cuaderno: se escribe a medida que bajás ---- */
+const fotosDe = ids => ids.map(id => prod(id)).filter(p => p?.visible);
+const CAPITULOS = [
+  { n: 'Aprender', t: 'Material adaptado hecho en Panda: tableros, guías de lectura y herramientas para matemática y geometría.', a: ['Ver material adaptado', '#/adaptados'], c: ['Material adaptado'] },
+  { n: 'Jugar', t: 'Juguetes didácticos, sensoriales y de apego, y los que imprimimos en 3D.', a: ['Ver juguetes', '#/catalogo/Juguetes didácticos'], c: ['Juguetes didácticos', 'Sensorial y apego', 'Producción propia 3D'] },
+  { n: 'Escribir a tu manera', t: 'Librería y arte para anotar, pintar y escribir como te quede más cómodo. También en braille.', a: ['Ver librería', '#/catalogo/Librería'], c: ['Librería', 'Arte y pintura'] }
+];
+function tresFotos(cats) {
+  // una de cada departamento por vuelta, hasta juntar tres
+  const listas = cats.map(c => visibles().filter(p => p.categoria === c)), out = [];
+  for (let i = 0; out.length < 3 && i < 9; i++) listas.forEach(l => l[i] && out.length < 3 && out.push(l[i]));
+  return out;
+}
+const cuaderno = () => `<section class="cuaderno" aria-label="Aprender, jugar y escribir"><div class="pin"><div class="wrap">
+  <div class="pasos">${CAPITULOS.map((c, i) => `<button type="button" data-paso="${i}"><i><s></s></i>${c.n}</button>`).join('')}</div>
+  <div class="hojas">${CAPITULOS.map((c, i) => `<article class="hoja" data-i="${i}"><h2 class="sr">${c.n}</h2><svg class="escrito" preserveAspectRatio="xMinYMid meet" aria-hidden="true"></svg>
+    <div class="abajo"><div class="txt"><p>${c.t}</p><a class="link" href="${c.a[1]}">${c.a[0]}</a></div>
+    <div class="pegadas">${tresFotos(c.c).map(p => `<a href="#/producto/${p.id}"><img src="${img(p.foto)}" alt="" loading="lazy"><span>${esc(p.nombre)}</span></a>`).join('')}</div></div></article>`).join('')}</div>
+</div></div></section>`;
+
+const DIBUJOS = [
+  // escuadra y regla
+  ['M430 140L430 40L556 140Z', 'M448 124L448 84L498 124Z', 'M430 60H440M430 80H444M430 100H440M430 120H444', 'M470 30L600 30L600 50L470 50Z', 'M486 30V40M502 30V37M518 30V40M534 30V37M550 30V40M566 30V37M582 30V40'],
+  // estrella, pelota y rulo
+  ['M470 40L483 74L519 76L491 98L501 133L470 113L439 133L449 98L421 76L457 74Z', 'M596 112C596 132 580 146 562 146C542 146 530 130 530 112C530 92 544 80 563 80C582 80 596 93 596 112', 'M532 104C552 118 576 118 594 104', 'M530 42C546 16 582 26 570 48C560 66 536 52 548 40C556 32 566 40 560 46'],
+  []
+];
+let libro = null, rayas = [], cuadro = 0;
+function armarCuaderno() {
+  const sec = $('.cuaderno'); if (!sec) return libro = null;
+  const fijo = calm(); sec.classList.toggle('quieto', fijo);
+  const chico = innerWidth <= 860, cajas = chico ? ['0 0 345 310', '0 0 345 310', '0 0 450 385'] : ['0 0 640 170', '0 0 640 170', '0 0 640 250'];
+  const hojas = $$('.hoja', sec).map((hoja, i) => {
+    const svg = $('.escrito', hoja);
+    $$('*', svg).forEach(e => e.remove()); svg.setAttribute('viewBox', cajas[i]);
+    const trazos = i === 2 ? [...escribir('escribir', 14, 92), ...escribir('a tu manera', 14, 205)] : escribir(CAPITULOS[i].n.toLowerCase(), 14, 110);
+    const dibujar = pluma(svg, [...trazos, ...DIBUJOS[i].map(d => ({ d, c: 'dib', dx: chico ? -340 : 0, dy: chico ? 140 : 0 }))], .7);
+    let puntos = [];
+    if (i === 2) {
+      let x = 420, n = 0;
+      const celdas = [...'a tu manera'].map((ch, k) => {
+        if (k === 5) x = 420; // "manera" va en el renglón de abajo
+        const y = k < 4 ? 62 : 128;
+        if (ch === ' ') { x += 16; return ''; }
+        const cel = [1, 2, 3, 4, 5, 6].map(d => `<circle class="${BRAILLE[ch].includes(d) ? 'on' : 'no'}" cx="${x + (d > 3 ? 12 : 0)}" cy="${y + ((d - 1) % 3) * 12}" r="4.200"/>`).join('') + `<text x="${x + 6}" y="${y + 46}">${ch}</text>`;
+        x += 32; n++; return `<g class="celda">${cel}</g>`;
+      }).join('');
+      svg.insertAdjacentHTML('beforeend', `<g class="braille-hoja" ${chico ? 'transform="translate(-380 205)"' : ''}>${celdas}</g>`);
+      puntos = $$('.celda', svg);
+    }
+    return { hoja, dibujar, puntos, fotos: $$('.pegadas a', hoja) };
+  });
+  libro = { sec, hojas, pasos: $$('.pasos button', sec), p: null, fijo };
+  if (fijo) hojas.forEach(h => { h.dibujar(1); h.puntos.forEach(c => c.classList.add('ya')); h.fotos.forEach(f => f.style.setProperty('--k', 1)); });
+}
+const avance = () => {
+  const { sec } = libro, pin = $('.pin', sec), r = sec.getBoundingClientRect(), top = parseFloat(getComputedStyle(pin).top) || 0;
+  return (top - r.top) / Math.max(1, r.height - pin.offsetHeight);
+};
+function pintarCuaderno(p) {
+  const q = p * 3, activo = Math.max(0, Math.min(2, Math.floor(q + .12)));
+  libro.hojas.forEach((h, i) => {
+    const l = q - i, entra = i ? suave(tope((l + .16) / .24)) : 1;
+    h.hoja.style.transform = `translateY(${(1 - entra) * 108}%)`;
+    h.hoja.style.visibility = entra > 0 ? 'visible' : 'hidden';
+    const w = i ? tope((l - .06) / .56) : tope((l + .3) / .9);
+    h.dibujar(w);
+    h.puntos.forEach((c, k) => c.classList.toggle('ya', w > .2 + k * .078));
+    h.fotos.forEach((f, k) => f.style.setProperty('--k', suave(tope((w - .42 - k * .14) / .26))));
+  });
+  libro.pasos.forEach((b, i) => { b.classList.toggle('on', i === activo); b.setAttribute('aria-current', i === activo ? 'step' : 'false'); $('s', b).style.width = tope(q - i) * 100 + '%'; });
+}
+
+/* ---- motor de scroll ---- */
+function cuadroNuevo() {
+  cuadro = 0; let sigue = false;
+  if (libro && !libro.fijo && libro.sec.isConnected) {
+    const meta = Math.max(-.12, Math.min(1.05, avance()));
+    libro.p = libro.p == null ? meta : libro.p + (meta - libro.p) * .2;
+    if (Math.abs(meta - libro.p) > .0008) sigue = true; else libro.p = meta;
+    pintarCuaderno(libro.p);
+  }
+  rayas.forEach(r => {
+    const f = tope((innerHeight * .93 - r.el.getBoundingClientRect().top) / (innerHeight * .42));
+    if (f !== r.f) r.dibujar(r.f = f);
+  });
+  const foto = $('.hero figure'); if (foto && !calm()) foto.style.translate = `0 ${Math.min(scrollY, 900) * .18}px`;
+  if (sigue) pedirCuadro();
+}
+const pedirCuadro = () => { cuadro ||= requestAnimationFrame(cuadroNuevo); };
+function armarRayas() {
+  rayas = $$('#app .head h2, #app .split h2, #app .braille h2').map(el => {
+    el.style.position = 'relative'; $('.raya', el)?.remove();
+    const rv = el.closest('.rv'), antes = rv && !rv.classList.contains('in');
+    if (antes) rv.style.animation = 'none'; // medir sin el desplazamiento de entrada
+    const dibujar = subrayado(el, el); if (antes) rv.style.animation = '';
+    if (!dibujar) return null;
+    if (calm()) { dibujar(1); return null; }
+    dibujar(0); return { el, dibujar, f: 0 };
+  }).filter(Boolean);
+}
+function tinta() {
+  if (document.body.classList.contains('panel-view')) { libro = null; rayas = []; return; }
+  armarCuaderno(); armarRayas(); portada();
+  cuadro = 0; cuadroNuevo();
+}
+addEventListener('scroll', pedirCuadro, { passive: true });
+let anchoPrevio = innerWidth;
+addEventListener('resize', () => { if (innerWidth !== anchoPrevio) { anchoPrevio = innerWidth; armarCuaderno(); armarRayas(); portada(); } pedirCuadro(); });
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-paso]'); if (!b || !libro) return;
+  const { sec } = libro, pin = $('.pin', sec), y = scrollY + sec.getBoundingClientRect().top - (parseFloat(getComputedStyle(pin).top) || 0);
+  scrollTo({ top: y + (sec.offsetHeight - pin.offsetHeight) * ((+b.dataset.paso + .72) / 3), behavior: calm() ? 'instant' : 'smooth' });
+});
 /* ---------- navegación ---------- */
 const NAV = () => [
   { k: 'catalogo', t: 'Tienda', href: '#/catalogo', mega: true, subs: db.categories.map(c => [c, catHref(c)]) },
@@ -1673,11 +1950,12 @@ function render(quiet = false) {
   asunto = '';
   document.body.classList.toggle('panel-view', r === 'admin' && isAdmin());
   reveal(quiet); ink(); braille();
-  if (quiet) return;
+  if (quiet) return tinta();
   counters();
   const target = ['adaptados', 'nosotros'].includes(r) && arg && document.getElementById(arg);
   if (target) { target.classList.add('in'); target.scrollIntoView({ behavior: 'instant', block: 'start' }); }
   else scrollTo({ top: 0, behavior: 'instant' });
+  tinta();
   if (!calm()) app.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' });
 }
 const refresh = () => { const y = scrollY; render(true); scrollTo({ top: y, behavior: 'instant' }); };
@@ -1786,6 +2064,8 @@ setInterval(() => {
   s[tick % s.length].classList.add('out'); s[++tick % s.length].classList.add('on');
 }, 4500);
 render();
+intro(portada);
+document.fonts?.ready.then(() => { if (!document.body.classList.contains('panel-view')) { armarRayas(); portada(); pedirCuadro(); } });
 </script>
 </body>
 </html>
