@@ -15,7 +15,8 @@
 <style>:root{
   --pizarra:#123f35;--pizarra-2:#0d3129;--sol:#f7c515;--sol-2:#c99700;--nube:#f6f6f3;--blanco:#fff;
   --tinta:#17211e;--gris:#55615d;--linea:#dcdcd6;--coral:#c8442f;--cobalto:#2b59c3;--uva:#7a4fb5;--menta:#e4eee8;
-  --r-s:5px;--r-m:6px;--r-l:8px;--ease:cubic-bezier(.2,.8,.2,1);
+  --r-s:5px;--r-m:6px;--r-l:8px;--r-btn:6px;
+  --claro-0:#e2efe9;--claro-1:#c9ded5;--claro-2:#bfd6cc;--sobre-sol:var(--tinta);--sol-txt:var(--sol);--foto:1;--prod-min:250px;--ease:cubic-bezier(.2,.8,.2,1);
   --sh:0 14px 30px -20px rgba(10,30,24,.35);
   --display:'Bricolage Grotesque',system-ui,sans-serif;--text:'Atkinson Hyperlegible Next','Atkinson Hyperlegible',system-ui,sans-serif;
 }
@@ -35,18 +36,18 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .sec{padding:clamp(52px,6vw,84px) 0}
 .sec.tight{padding:clamp(36px,4vw,56px) 0}
 .blanco{background:var(--blanco)}
-.verde{background:var(--pizarra);color:#eef5f1}
+.verde{background:var(--pizarra);color:var(--claro-0)}
 .lead{font-size:1.17rem;color:var(--gris);max-width:56ch;margin-top:18px}
-.verde .lead,.verde p{color:#c9ded5}
+.verde .lead,.verde p{color:var(--claro-1)}
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
-.head p{margin-top:12px;color:var(--gris);max-width:52ch}.verde .head p{color:#c9ded5}
+.head p{margin-top:12px;color:var(--gris);max-width:52ch}.verde .head p{color:var(--claro-1)}
 .row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
 .ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 /* botones */
-.btn{--bg:var(--pizarra);--edge:var(--pizarra);--fg:#fff;display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--bg);color:var(--fg);border:1.5px solid var(--edge);border-radius:6px;padding:12px 22px;font-weight:700;line-height:1.3;transition:filter .2s,transform .12s,background-color .2s}
+.btn{--bg:var(--pizarra);--edge:var(--pizarra);--fg:#fff;display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--bg);color:var(--fg);border:1.5px solid var(--edge);border-radius:var(--r-btn);padding:12px 22px;font-weight:700;line-height:1.3;transition:filter .2s,transform .12s,background-color .2s}
 .btn:hover{filter:brightness(1.12)}
 .btn:active{transform:translateY(1px)}
-.btn.y{--bg:var(--sol);--edge:var(--sol);--fg:var(--tinta)}
+.btn.y{--bg:var(--sol);--edge:var(--sol);--fg:var(--sobre-sol)}
 .btn.g{--bg:#fff;--edge:var(--tinta);--fg:var(--tinta)}.btn.g:hover{--bg:var(--tinta);--fg:#fff;filter:none}
 .btn.red{--bg:#a8261e;--edge:#a8261e}
 .btn.sm{padding:6px 13px;font-size:.88rem;gap:6px}
@@ -55,15 +56,15 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .btn:disabled{opacity:.45;pointer-events:none}
 .link{font-weight:700;display:inline-flex;align-items:center;gap:6px;background:none;border:0;background-image:linear-gradient(currentColor,currentColor);background-size:100% 2px;background-position:0 100%;background-repeat:no-repeat;transition:background-size .3s var(--ease)}
 .link:hover{background-size:30% 2px}
-.iconbtn{width:44px;height:44px;border-radius:6px;border:0;background:transparent;display:grid;place-items:center;position:relative;flex:none;transition:background-color .2s}
+.iconbtn{width:44px;height:44px;border-radius:var(--r-m);border:0;background:transparent;display:grid;place-items:center;position:relative;flex:none;transition:background-color .2s}
 .iconbtn:hover{background:var(--menta)}.iconbtn:active{transform:scale(.94)}
 .badge{position:absolute;top:2px;right:0;background:var(--coral);color:#fff;border-radius:99px;font-size:.68rem;font-weight:700;min-width:19px;height:19px;padding:0 5px;display:grid;place-items:center;border:2px solid #fff}
 .badge.bump{animation:bump .5s var(--ease)}
 @keyframes bump{40%{transform:scale(1.55)}}
 /* cabecera */
-.top{background:var(--pizarra-2);color:#bfd6cc;font-size:.82rem}
+.top{background:var(--pizarra-2);color:var(--claro-2);font-size:.82rem}
 .top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:38px}
-.ticker{display:grid;overflow:hidden;flex:1;text-align:center;color:var(--sol);font-weight:700}
+.ticker{display:grid;overflow:hidden;flex:1;text-align:center;color:var(--sol-txt);font-weight:700}
 .ticker span{grid-area:1/1;align-self:center;opacity:0;transform:translateY(100%);transition:.5s var(--ease)}
 .ticker span.on{opacity:1;transform:none}.ticker span.out{transform:translateY(-100%)}
 .top a:hover{color:#fff}
@@ -82,7 +83,7 @@ header.scrolled .bar{height:66px}
 .navitem:hover>a::after,.navitem:hover>button::after,.navitem.open>button::after,.navitem .here::after{transform:scaleX(1)}
 .navitem .ic.chev{width:16px;height:16px;transition:transform .3s var(--ease)}
 .navitem.open .chev{transform:rotate(180deg)}
-.panel{position:absolute;top:100%;background:#fff;border:1px solid var(--linea);border-radius:0 0 8px 8px;box-shadow:var(--sh);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .22s,transform .25s var(--ease),visibility .22s;z-index:5}
+.panel{position:absolute;top:100%;background:#fff;border:1px solid var(--linea);border-radius:0 0 var(--r-l) var(--r-l);box-shadow:var(--sh);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .22s,transform .25s var(--ease),visibility .22s;z-index:5}
 .navitem.open .panel{opacity:1;visibility:visible;transform:none}
 /* el botón de la cuenta es redondo: no lleva el relleno ni la raya de los botones de texto del menú */
 .navitem>button.iconbtn{display:grid;gap:0;padding:0;border-radius:50%}
@@ -92,20 +93,20 @@ header.scrolled .bar{height:66px}
 .panel.drop{width:340px;padding:10px;margin-left:-10px}
 .panel.mega{left:20px;right:20px;padding:26px;max-width:1240px;margin-inline:auto}
 .panel.right{right:20px;width:280px;padding:14px}
-.panel a.sub{display:flex;gap:14px;align-items:center;padding:10px 12px;border-radius:6px;transition:background-color .2s}
+.panel a.sub{display:flex;gap:14px;align-items:center;padding:10px 12px;border-radius:var(--r-m);transition:background-color .2s}
 .panel a.sub:hover{background:var(--nube)}.sub:hover b{text-decoration:underline;text-underline-offset:3px}
 .sub b{display:block;line-height:1.3}.sub small{display:block;color:var(--gris);font-size:.82rem;line-height:1.35}
-.megagrid{display:grid;grid-template-columns:repeat(4,1fr) 1.25fr;gap:8px 14px}.thumb{width:52px;height:52px;border-radius:6px;object-fit:cover;flex:none}
+.megagrid{display:grid;grid-template-columns:repeat(4,1fr) 1.25fr;gap:8px 14px}.thumb{width:52px;height:52px;border-radius:var(--r-m);object-fit:cover;flex:none}
 .megagrid .feature{grid-column:5;grid-row:1/span 2;border-radius:var(--r-m);overflow:hidden;position:relative;color:#fff;min-height:170px}
 .megagrid .feature img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
 .megagrid .feature:hover img{transform:scale(1.08)}
-.megagrid .feature span{position:absolute;inset:auto 0 0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(6,28,23,.92));font-weight:700}
+.megagrid .feature span{position:absolute;inset:auto 0 0;padding:40px 16px 14px;background:linear-gradient(transparent,color-mix(in srgb,var(--pizarra-2) 92%,transparent));font-weight:700}
 .acts{display:flex;gap:2px;align-items:center}
 .burger{display:grid}
 @media(max-width:1080px){.mainnav{display:none}.acts{margin-left:auto}}
 @media(max-width:520px){.acts .hide-s{display:none}.logo{font-size:1.3rem}.logo img{width:40px;height:40px}}
 /* paneles laterales */
-.veil{position:fixed;inset:0;background:rgba(6,28,23,.55);backdrop-filter:blur(3px);z-index:40;opacity:0;pointer-events:none;transition:.3s}
+.veil{position:fixed;inset:0;background:color-mix(in srgb,var(--pizarra-2) 55%,transparent);backdrop-filter:blur(3px);z-index:40;opacity:0;pointer-events:none;transition:.3s}
 .veil.open{opacity:1;pointer-events:auto}
 .drawer{position:fixed;top:0;bottom:0;width:min(420px,93vw);background:#fff;z-index:50;transition:transform .45s var(--ease),visibility .45s;visibility:hidden;display:flex;flex-direction:column}
 .drawer.l{left:0;transform:translateX(-101%)}.drawer.r{right:0;transform:translateX(101%)}
@@ -130,10 +131,10 @@ header.scrolled .bar{height:66px}
 .hero figure img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;animation:settle 1.6s var(--ease) both;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.25) 16%,#000 48%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.25) 16%,#000 48%)}
 .hero>.wrap{position:relative;padding-block:56px;width:min(1240px,100% - 40px)}
 .hero .text{max-width:560px}
-.hero h1{max-width:13ch;animation:up .7s var(--ease) both;text-shadow:0 2px 24px rgba(13,49,41,.6)}
-.hero p{color:#e2efe9;font-size:1.12rem;max-width:46ch;margin-top:20px;animation:up .7s var(--ease) .1s both;text-shadow:0 1px 12px rgba(13,49,41,.8)}
+.hero h1{max-width:13ch;animation:up .7s var(--ease) both;text-shadow:0 2px 24px color-mix(in srgb,var(--pizarra-2) 60%,transparent)}
+.hero p{color:var(--claro-0);font-size:1.12rem;max-width:46ch;margin-top:20px;animation:up .7s var(--ease) .1s both;text-shadow:0 1px 12px color-mix(in srgb,var(--pizarra-2) 80%,transparent)}
 .hero .row{margin-top:30px;animation:up .7s var(--ease) .18s both}
-.hero .btn.g{--bg:rgba(13,49,41,.55);--edge:#fff;--fg:#fff}.hero .btn.g:hover{--bg:#fff;--fg:var(--tinta)}
+.hero .btn.g{--bg:color-mix(in srgb,var(--pizarra-2) 55%,transparent);--edge:#fff;--fg:#fff}.hero .btn.g:hover{--bg:#fff;--fg:var(--tinta)}
 @keyframes settle{from{scale:1.08;opacity:0}}
 .perks{border-bottom:1px solid var(--linea);background:#fff}
 .perks .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding-block:20px}
@@ -144,24 +145,24 @@ header.scrolled .bar{height:66px}
 /* departamentos */
 .depts{display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));gap:28px 18px}
 .dept{display:block}
-.dept figure{overflow:hidden;border-radius:6px;aspect-ratio:1;background:#e9e9e4}
+.dept figure{overflow:hidden;border-radius:var(--r-m);aspect-ratio:1;background:#e9e9e4}
 .dept img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
 .dept:hover img{transform:scale(1.04)}
 .dept h3{margin-top:12px;font-size:1.15rem}.dept:hover h3{text-decoration:underline;text-underline-offset:4px}
 .dept small{display:block;color:var(--gris)}
 @media(max-width:900px){.depts{grid-template-columns:1fr 1fr}.dept:last-child:nth-child(odd){grid-column:1/-1}.dept:last-child:nth-child(odd) figure{aspect-ratio:2}}
 /* pestañas */
-.tabs{position:relative;display:inline-flex;gap:2px;background:#fff;border:1px solid var(--linea);border-radius:8px;padding:4px;max-width:100%;overflow-x:auto;scrollbar-width:none}
-.tabs button{position:relative;z-index:1;border:0;background:none;padding:8px 16px;font-weight:700;white-space:nowrap;border-radius:5px;transition:color .3s}
+.tabs{position:relative;display:inline-flex;gap:2px;background:#fff;border:1px solid var(--linea);border-radius:var(--r-l);padding:4px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.tabs button{position:relative;z-index:1;border:0;background:none;padding:8px 16px;font-weight:700;white-space:nowrap;border-radius:var(--r-s);transition:color .3s}
 .tabs button.on{color:#fff}
-.tabs .ink{position:absolute;top:4px;bottom:4px;left:0;width:0;background:var(--pizarra);border-radius:5px;transition:transform .35s var(--ease),width .35s var(--ease)}
+.tabs .ink{position:absolute;top:4px;bottom:4px;left:0;width:0;background:var(--pizarra);border-radius:var(--r-s);transition:transform .35s var(--ease),width .35s var(--ease)}
 /* productos */
-.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(min(var(--prod-min),100%),1fr))}
 .rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(285px,78vw);gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 24px;scrollbar-width:none}
 .rail>*{scroll-snap-align:start}
-.card{background:#fff;border:1px solid var(--linea);border-radius:6px;display:flex;flex-direction:column;position:relative;transition:border-color .2s}
+.card{background:#fff;border:1px solid var(--linea);border-radius:var(--r-m);display:flex;flex-direction:column;position:relative;transition:border-color .2s}
 .card:hover{border-color:var(--tinta)}
-.card .pic{display:block;aspect-ratio:1;overflow:hidden;border-radius:5px 5px 0 0;position:relative}
+.card .pic{display:block;aspect-ratio:var(--foto);overflow:hidden;border-radius:var(--r-s) var(--r-s) 0 0;position:relative}
 .card .pic img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
 .card:hover .pic img{transform:scale(1.04)}
 .card .in{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
@@ -176,8 +177,8 @@ header.scrolled .bar{height:66px}
 /* braille */
 .braille{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,72px);align-items:center}
 @media(max-width:900px){.braille{grid-template-columns:1fr}}
-.slate{background:var(--pizarra-2);border-radius:8px;padding:clamp(20px,3vw,34px)}
-.slate label{color:#c9ded5}
+.slate{background:var(--pizarra-2);border-radius:var(--r-l);padding:clamp(20px,3vw,34px)}
+.slate label{color:var(--claro-1)}
 .slate input{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#fff;font-size:1.3rem}
 .cells{display:flex;flex-wrap:wrap;align-content:flex-start;gap:12px 34px;margin-top:26px;min-height:110px}.pal{display:flex;flex-wrap:wrap;gap:12px;max-width:100%}
 .cell{display:grid;justify-items:center;gap:8px;font-weight:700;color:#fff}
@@ -189,7 +190,7 @@ header.scrolled .bar{height:66px}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:center}
 .split>*{min-width:0}
 @media(max-width:860px){.split{grid-template-columns:1fr}}
-.media{border-radius:8px;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--pizarra);box-shadow:var(--sh)}
+.media{border-radius:var(--r-l);width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--pizarra);box-shadow:var(--sh)}
 .list{list-style:none;margin-top:22px}
 .list li{padding:11px 0;border-top:1px solid var(--linea)}.list li:last-child{border-bottom:1px solid var(--linea)}
 .verde .list li,.auth-art .list li{border-color:rgba(255,255,255,.2)}
@@ -200,9 +201,9 @@ header.scrolled .bar{height:66px}
 .film{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .film>div{display:flex;gap:18px;width:max-content;animation:run 55s linear infinite}
 .film:hover>div{animation-play-state:paused}
-.film img{width:290px;height:350px;object-fit:cover;border-radius:6px}
+.film img{width:290px;height:350px;object-fit:cover;border-radius:var(--r-m)}
 @keyframes run{to{transform:translateX(calc(-50% - 9px))}}
-.cta{background:var(--sol);border-radius:8px;padding:clamp(26px,4vw,48px);display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.cta{background:var(--sol);border-radius:var(--r-l);padding:clamp(26px,4vw,48px);display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
 .cta p{max-width:54ch;margin-top:10px}
 /* interiores */
 .phead{background:#fff;border-bottom:1px solid var(--linea);padding:22px 0 34px}
@@ -228,7 +229,7 @@ header.scrolled .bar{height:66px}
 .empty .dot-ic{margin:0 auto 14px;width:58px;height:58px}.empty p{color:var(--gris);margin:8px auto 20px;max-width:42ch}
 .pdp{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,70px);align-items:start}
 @media(max-width:860px){.pdp{grid-template-columns:1fr}}
-.zoom{border-radius:8px;overflow:hidden;aspect-ratio:1;background:#fff;cursor:zoom-in}
+.zoom{border-radius:var(--r-l);overflow:hidden;aspect-ratio:1;background:#fff;cursor:zoom-in}
 .zoom img{width:100%;height:100%;object-fit:cover;transition:transform .3s var(--ease);transform-origin:var(--zx,50%) var(--zy,50%)}
 .zoom:hover img{transform:scale(1.8)}
 .stepper{display:inline-flex;align-items:center;border:2px solid var(--linea);border-radius:14px;background:#fff}
@@ -240,7 +241,7 @@ header.scrolled .bar{height:66px}
 .acc>button .ic{transition:transform .35s var(--ease)}.acc.open>button .ic{transform:rotate(45deg)}
 .acc .fold p{padding:0 22px 20px;color:var(--gris)}
 /* formularios */
-.box{background:#fff;border:1px solid var(--linea);border-radius:8px;padding:clamp(20px,3vw,34px)}
+.box{background:#fff;border:1px solid var(--linea);border-radius:var(--r-l);padding:clamp(20px,3vw,34px)}
 form{display:grid;gap:16px}
 .f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
 label{display:grid;gap:6px;font-weight:700;font-size:.92rem}
@@ -252,35 +253,35 @@ input[type=checkbox],input[type=radio]{width:19px;height:19px;accent-color:var(-
 .opt:hover{border-color:var(--gris)}
 .opt b{display:block;line-height:1.3}.opt small{color:var(--gris)}
 .opt:has(input:checked){border-color:var(--pizarra);background:var(--menta)}
-.note{background:#fdf3c8;border-radius:6px;padding:12px 16px;font-size:.92rem}
+.note{background:#fdf3c8;border-radius:var(--r-m);padding:12px 16px;font-size:.92rem}
 /* contacto */
-.channels{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--linea);border:1px solid var(--linea);border-radius:8px;overflow:hidden}
+.channels{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--linea);border:1px solid var(--linea);border-radius:var(--r-l);overflow:hidden}
 .channel{background:#fff;padding:22px;display:flex;flex-direction:column;gap:8px;transition:background-color .2s}
 .channel:hover{background:#fbfbf8}
 .channel h3{display:flex;gap:10px;align-items:center;font-size:1.15rem}.channel p{color:var(--gris);font-size:.93rem;flex:1}
 .channel .link{align-self:flex-start;color:var(--pizarra)}
 @media(max-width:1000px){.channels{grid-template-columns:1fr 1fr}}@media(max-width:560px){.channels{grid-template-columns:1fr}}
 .stack{display:flex;flex-direction:column;gap:26px;min-width:0}
-.mapbox{flex:1;min-height:300px;position:relative;border:1px solid var(--linea);border-radius:8px;overflow:hidden;background:#e9e9e4}
+.mapbox{flex:1;min-height:300px;position:relative;border:1px solid var(--linea);border-radius:var(--r-l);overflow:hidden;background:#e9e9e4}
 .mapbox iframe{position:absolute;inset:0;width:100%;height:100%;min-height:0;border-radius:0}
-.fill{display:flex;flex-direction:column}.fill>img{flex:1 1 0;min-height:220px;width:100%;object-fit:cover;border-radius:6px;margin-top:22px}
+.fill{display:flex;flex-direction:column}.fill>img{flex:1 1 0;min-height:220px;width:100%;object-fit:cover;border-radius:var(--r-m);margin-top:22px}
 .status{display:inline-flex;align-items:center;gap:9px;font-weight:700;color:var(--pizarra)}
 .status::before{content:"";width:9px;height:9px;border-radius:50%;background:#1f9d5c}
 .status.off{color:#8d2b1d}.status.off::before{background:var(--coral)}
 .hours{width:100%;border-collapse:collapse;margin-top:12px}.hours td{padding:9px 0;border-bottom:1px solid var(--linea)}.hours td:last-child{text-align:right}
 /* ingreso */
-.auth-art .list li{display:flex;align-items:center;gap:14px}.auth-art .list li .ic{width:24px;height:24px;padding:4px;border-radius:50%;background:var(--sol);color:var(--tinta);stroke-width:3}
+.auth-art .list li{display:flex;align-items:center;gap:14px}.auth-art .list li .ic{width:24px;height:24px;padding:4px;border-radius:50%;background:var(--sol);color:var(--sobre-sol);stroke-width:3}
 .demo-row span{flex-basis:100%}
 .auth-form{padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;gap:18px;justify-content:center}
 .auth-form .tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--nube)}
 .auth-form form{animation:up .45s var(--ease) both}
-.google{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;background:#fff;border:1.5px solid var(--linea);border-radius:6px;padding:12px;font-weight:700;transition:border-color .2s}
+.google{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;background:#fff;border:1.5px solid var(--linea);border-radius:var(--r-m);padding:12px;font-weight:700;transition:border-color .2s}
 .google:hover{border-color:var(--tinta)}
 .google svg{width:20px;height:20px}
 .or{display:flex;align-items:center;gap:14px;color:var(--gris);font-size:.86rem}
 .or::before,.or::after{content:"";height:1px;background:var(--linea);flex:1}
 .pass{position:relative}.pass input{padding-right:50px}.pass button{position:absolute;right:3px;top:50%;translate:0 -50%}
-.meter{height:5px;background:var(--linea);border-radius:5px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--coral);transition:width .4s var(--ease),background-color .4s}
+.meter{height:5px;background:var(--linea);border-radius:var(--r-s);overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--coral);transition:width .4s var(--ease),background-color .4s}
 .demo-row{border-top:1px solid var(--linea);padding-top:16px;font-size:.88rem;color:var(--gris);display:flex;gap:6px 16px;flex-wrap:wrap}
 .demo-row button{color:var(--pizarra);font-size:.88rem}
 /* carrito y compra */
@@ -313,20 +314,20 @@ input[type=checkbox],input[type=radio]{width:19px;height:19px;accent-color:var(-
 @keyframes draw{to{stroke-dashoffset:0}}
 /* cuenta y administración */
 .dash{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:80vh}
-.dash>aside{background:var(--pizarra-2);color:#c9ded5;padding:24px 16px}
+.dash>aside{background:var(--pizarra-2);color:var(--claro-1);padding:24px 16px}
 .dash>aside .who{display:flex;gap:12px;align-items:center;padding:0 8px 18px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:10px;color:#fff}
-.dash>aside .who small{display:block;color:#a9c6ba;word-break:break-all;line-height:1.3}
-.avatar{width:46px;height:46px;border-radius:50%;background:var(--sol);color:var(--tinta);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:1.2rem;flex:none}
+.dash>aside .who small{display:block;color:var(--claro-2);word-break:break-all;line-height:1.3}
+.avatar{width:46px;height:46px;border-radius:50%;background:var(--sol);color:var(--sobre-sol);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:1.2rem;flex:none}
 .dash nav{display:grid;gap:3px;position:sticky;top:96px}
 .dash nav h4{margin:16px 12px 6px;color:#7fa697;font-size:.85rem;font-weight:600}
-.dash nav a{display:flex;gap:12px;align-items:center;padding:9px 12px;border-radius:6px;font-weight:600;transition:background-color .2s}
+.dash nav a{display:flex;gap:12px;align-items:center;padding:9px 12px;border-radius:var(--r-m);font-weight:600;transition:background-color .2s}
 .dash nav a:hover{background:rgba(255,255,255,.1)}
-.dash nav a.on{background:var(--sol);color:var(--tinta)}
+.dash nav a.on{background:var(--sol);color:var(--sobre-sol)}
 .dash nav a b{margin-left:auto;background:var(--coral);color:#fff;border-radius:99px;font-size:.72rem;padding:0 8px}
 .dash>main{padding:clamp(20px,3.5vw,42px);min-width:0;animation:up .5s var(--ease) both}
 .dash>main>h2{font-size:2.1rem;margin-bottom:22px}
 @media(max-width:860px){.dash{grid-template-columns:minmax(0,1fr)}.dash>aside{padding:12px}.dash>aside .who{display:none}.dash nav{position:static;display:flex;overflow-x:auto;white-space:nowrap;scrollbar-width:none}.dash nav h4{display:none}}
-.kpis{display:grid;gap:1px;grid-template-columns:repeat(4,1fr);margin-bottom:22px;background:var(--linea);border:1px solid var(--linea);border-radius:8px;overflow:hidden}@media(max-width:1000px){.kpis{grid-template-columns:1fr 1fr}}
+.kpis{display:grid;gap:1px;grid-template-columns:repeat(4,1fr);margin-bottom:22px;background:var(--linea);border:1px solid var(--linea);border-radius:var(--r-l);overflow:hidden}@media(max-width:1000px){.kpis{grid-template-columns:1fr 1fr}}
 .kpi{background:#fff;padding:18px 20px}
 .kpi b{font-family:var(--display);font-size:1.8rem;display:block;line-height:1.1}.kpi small{color:var(--gris)}
 .bars{display:grid;gap:10px}.bars div{display:grid;grid-template-columns:120px 1fr 32px;gap:10px;align-items:center;font-size:.9rem}
@@ -338,11 +339,11 @@ table.t{border-collapse:collapse;width:100%;font-size:.92rem}
 .t td{padding:12px 14px;border-top:1px solid var(--linea);vertical-align:middle}
 .t tr{transition:background-color .2s}.t tr:hover td{background:#fafbf8}
 .t img{width:48px;height:48px;border-radius:10px;object-fit:cover}
-.pill{display:inline-block;border-radius:8px;padding:2px 10px;font-weight:700;font-size:.78rem;background:var(--menta);color:var(--pizarra);white-space:nowrap}
+.pill{display:inline-block;border-radius:var(--r-l);padding:2px 10px;font-weight:700;font-size:.78rem;background:var(--menta);color:var(--pizarra);white-space:nowrap}
 .pill.n{background:#fff0b8;color:#6b5000}.pill.x{background:#fde5e0;color:#8d2b1d}
 .msg{background:#fff;border:1px solid var(--linea);border-radius:var(--r-m);padding:18px;margin-bottom:12px}
 /* pie */
-footer{background:var(--pizarra-2);color:#bfd6cc;padding:72px 0 28px}
+footer{background:var(--pizarra-2);color:var(--claro-2);padding:72px 0 28px}
 footer .cols{display:grid;gap:36px;grid-template-columns:1.4fr repeat(3,1fr)}
 @media(max-width:860px){footer .cols{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){footer .cols{grid-template-columns:1fr}}
@@ -352,11 +353,11 @@ footer .cols a:hover{color:var(--sol);transform:translateX(5px)}
 footer .logo{color:#fff;margin-bottom:14px}
 footer .legal{border-top:1px solid rgba(255,255,255,.12);margin-top:44px;padding-top:22px;font-size:.84rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 /* capas */
-.toast{position:fixed;left:50%;bottom:26px;translate:-50% 0;background:var(--pizarra-2);color:#fff;padding:13px 20px;border-radius:6px;z-index:90;font-weight:700;width:max-content;max-width:92vw;display:flex;gap:12px;align-items:center;box-shadow:var(--sh);animation:up .35s var(--ease)}
+.toast{position:fixed;left:50%;bottom:26px;translate:-50% 0;background:var(--pizarra-2);color:#fff;padding:13px 20px;border-radius:var(--r-m);z-index:90;font-weight:700;width:max-content;max-width:92vw;display:flex;gap:12px;align-items:center;box-shadow:var(--sh);animation:up .35s var(--ease)}
 .toast .ic{color:var(--sol)}
-dialog{margin:auto;border:0;border-radius:8px;padding:28px;width:min(640px,94vw);max-height:90vh;background:#fff;color:var(--tinta)}
+dialog{margin:auto;border:0;border-radius:var(--r-l);padding:28px;width:min(640px,94vw);max-height:90vh;background:#fff;color:var(--tinta)}
 dialog[open]{animation:pop .4s var(--ease)}
-dialog::backdrop{background:rgba(6,28,23,.65);backdrop-filter:blur(4px)}
+dialog::backdrop{background:color-mix(in srgb,var(--pizarra-2) 65%,transparent);backdrop-filter:blur(4px)}
 @keyframes pop{from{opacity:0;scale:.94;translate:0 20px}}
 .results{display:grid;gap:6px;margin-top:14px;max-height:55vh;overflow:auto}
 .results a{display:flex;gap:14px;align-items:center;padding:8px;border-radius:12px;animation:up .35s var(--ease) both}
@@ -383,12 +384,12 @@ iframe{border:0;width:100%;height:100%}
 .otp input:not(:placeholder-shown){border-color:var(--pizarra)}.otp.bad input{border-color:var(--coral)}.otp.ok input{border-color:#1f9d5c;background:var(--menta)}
 .otp-msg{color:#8d2b1d;font-size:.9rem;font-weight:700;min-height:1.4em;margin:-6px 0}
 .otp-actions{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}.otp-actions .link{font-size:.88rem}.otp-actions .link:disabled{color:var(--gris);border-color:transparent;cursor:default}
-.mailsim{border:1px solid var(--linea);border-left:4px solid var(--sol);border-radius:6px;padding:14px 16px;font-size:.9rem;animation:up .5s var(--ease) .9s both}.mailsim output{display:block;font-size:1.6rem;font-weight:800;letter-spacing:.12em;margin-top:6px}
+.mailsim{border:1px solid var(--linea);border-left:4px solid var(--sol);border-radius:var(--r-m);padding:14px 16px;font-size:.9rem;animation:up .5s var(--ease) .9s both}.mailsim output{display:block;font-size:1.6rem;font-weight:800;letter-spacing:.12em;margin-top:6px}
 
 .auth{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);background:var(--pizarra-2);color:#fff;min-height:calc(100vh - 90px);--gris:#b7d0c5;--linea:rgba(255,255,255,.22)}
 .auth-art{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;padding:48px 24px 56px max(20px,calc((100vw - 1240px)/2))}
 .auth-art video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;-webkit-mask-image:linear-gradient(90deg,#000 45%,transparent);mask-image:linear-gradient(90deg,#000 45%,transparent)}
-.auth-art::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--pizarra-2) 4%,rgba(13,49,41,.55) 45%,transparent 75%);z-index:-1}
+.auth-art::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--pizarra-2) 4%,color-mix(in srgb,var(--pizarra-2) 55%,transparent) 45%,transparent 75%);z-index:-1}
 .auth-art h2{font-size:clamp(2rem,3.4vw,3rem);animation:up .7s var(--ease) both}.auth-art .list{max-width:460px}
 .auth .auth-form{width:100%;max-width:500px;justify-self:center;padding:48px 24px}
 .auth .auth-form .tabs{background:rgba(255,255,255,.08)}.auth .tabs .ink{background:var(--sol)}.auth .tabs button.on{color:var(--tinta)}
@@ -402,20 +403,20 @@ iframe{border:0;width:100%;height:100%}
 /* ---------- panel ---------- */
 body.panel-view header#header,body.panel-view .top,body.panel-view footer#footer,body.panel-view .progress{display:none}
 .adm{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh;background:#f3f4f1}
-.adm .side{background:var(--pizarra-2);color:#c9ded5;display:flex;flex-direction:column;gap:6px;padding:16px 12px;position:sticky;top:0;height:100vh;overflow-y:auto;z-index:25}
+.adm .side{background:var(--pizarra-2);color:var(--claro-1);display:flex;flex-direction:column;gap:6px;padding:16px 12px;position:sticky;top:0;height:100vh;overflow-y:auto;z-index:25}
 .adm .side .logo{color:#fff;padding:0 8px 8px}
 .adm .side nav{display:grid;gap:2px}.adm .side h4{margin:14px 12px 4px;color:#8fb3a5;font-size:.8rem;font-weight:600}
-.adm .side a:not(.logo){display:flex;gap:11px;align-items:center;padding:8px 12px;border-radius:6px;font-weight:600;font-size:.93rem;transition:background-color .2s}
-.adm .side a:not(.logo):hover{background:rgba(255,255,255,.09)}.adm .side nav a.on:not(.logo){background:var(--sol);color:var(--tinta)}
+.adm .side a:not(.logo){display:flex;gap:11px;align-items:center;padding:8px 12px;border-radius:var(--r-m);font-weight:600;font-size:.93rem;transition:background-color .2s}
+.adm .side a:not(.logo):hover{background:rgba(255,255,255,.09)}.adm .side nav a.on:not(.logo){background:var(--sol);color:var(--sobre-sol)}
 .adm .side nav a b{margin-left:auto;background:var(--coral);color:#fff;border-radius:99px;font-size:.72rem;padding:0 8px}
 .adm .side .store{margin-top:auto;border:1px solid rgba(255,255,255,.2);justify-content:center}
 .adm .main{min-width:0;display:flex;flex-direction:column}
 .topa{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;background:#fff;border-bottom:1px solid var(--linea);padding:10px clamp(14px,2.5vw,30px)}
 .topa h1{font-size:1.35rem;white-space:nowrap;margin-right:auto}.topa .menu-a{display:none}
 .gsearch{position:relative;width:min(380px,36vw)}.gsearch .find{width:100%}
-.gres,.pop>div{position:absolute;background:#fff;border:1px solid var(--linea);border-radius:8px;box-shadow:var(--sh);z-index:30;padding:6px;display:grid;gap:2px;max-height:70vh;overflow:auto}
+.gres,.pop>div{position:absolute;background:#fff;border:1px solid var(--linea);border-radius:var(--r-l);box-shadow:var(--sh);z-index:30;padding:6px;display:grid;gap:2px;max-height:70vh;overflow:auto}
 .gres{left:0;right:0;top:calc(100% + 6px)}.gres:empty{display:none}
-.gres button,.pop button,.pop a{display:block;text-align:left;border:0;background:none;padding:8px 10px;border-radius:5px;width:100%}
+.gres button,.pop button,.pop a{display:block;text-align:left;border:0;background:none;padding:8px 10px;border-radius:var(--r-s);width:100%}
 .gres button:hover,.pop button:hover,.pop a:hover{background:var(--nube)}
 .gres small,.pop small{display:block;color:var(--gris);line-height:1.3}.gres p,.pop p{padding:6px 10px;color:var(--gris);font-size:.9rem}
 .pop{position:relative}.pop summary{list-style:none;cursor:pointer}.pop summary::-webkit-details-marker{display:none}
@@ -423,27 +424,27 @@ body.panel-view header#header,body.panel-view .top,body.panel-view footer#footer
 .pop summary b{position:absolute;top:4px;right:3px;background:var(--coral);color:#fff;border-radius:99px;font-size:.68rem;min-width:17px;padding:0 4px;line-height:17px}
 .content{padding:clamp(14px,2.5vw,30px);display:grid;gap:18px;align-content:start;animation:up .4s var(--ease) both;min-width:0}
 .content>*,.content #olist,.content #plist,.content #ulist{min-width:0}
-.banner{display:flex;gap:10px 18px;justify-content:space-between;flex-wrap:wrap;align-items:center;background:#fdf3c8;border-radius:6px;padding:10px 16px;font-size:.92rem}
+.banner{display:flex;gap:10px 18px;justify-content:space-between;flex-wrap:wrap;align-items:center;background:#fdf3c8;border-radius:var(--r-m);padding:10px 16px;font-size:.92rem}
 .hello{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}.hello h2{font-size:1.9rem}.hello p{color:var(--gris);display:flex;gap:6px 16px;flex-wrap:wrap}.hello p::first-letter{text-transform:uppercase}
-.seg{display:inline-flex;background:#fff;border:1px solid var(--linea);border-radius:6px;padding:3px;gap:2px}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--linea);border-radius:var(--r-m);padding:3px;gap:2px}
 .seg button{border:0;background:none;padding:5px 14px;border-radius:4px;font-weight:700;font-size:.88rem;transition:background-color .2s,color .2s}.seg button.on{background:var(--pizarra);color:#fff}
 .adm .kpis{margin:0}.adm .kpi small{display:block}.adm .kpi b{margin:4px 0 2px}
 .delta{font-size:.82rem;color:var(--gris)}.delta.up{color:#17693f}.delta.down{color:#a8321f}.adm .kpi .link{font-size:.85rem}
 .g2{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:18px;align-items:stretch}.g2.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.pnl{background:#fff;border:1px solid var(--linea);border-radius:8px;padding:20px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.pnl{background:#fff;border:1px solid var(--linea);border-radius:var(--r-l);padding:20px;min-width:0;display:flex;flex-direction:column;gap:14px}
 .pnl>header{display:flex;justify-content:space-between;align-items:center;gap:12px}.pnl h3{font-size:1.1rem}.pnl>.row:last-child{margin-top:auto}
 .pnl.flush .table{border:0;margin:0 -20px -12px}
 .muted{color:var(--gris);font-size:.92rem}
 .chart{flex:1;display:grid;grid-template-columns:58px minmax(0,1fr);grid-template-rows:minmax(190px,1fr) auto;gap:6px 8px}
 .ylab{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;font-size:.75rem;color:var(--gris);margin:-7px 0}
 .plot{position:relative}.plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.plot path{vector-effect:non-scaling-stroke;fill:none}.plot .grid{stroke:var(--linea);stroke-width:1}.plot .line{stroke:var(--pizarra);stroke-width:2;stroke-linejoin:round}.plot .area{fill:rgba(18,63,53,.1)}
+.plot path{vector-effect:non-scaling-stroke;fill:none}.plot .grid{stroke:var(--linea);stroke-width:1}.plot .line{stroke:var(--pizarra);stroke-width:2;stroke-linejoin:round}.plot .area{fill:color-mix(in srgb,var(--pizarra) 10%,transparent)}
 .draw{animation:reveal-x 1s var(--ease) both}@keyframes reveal-x{from{clip-path:inset(-5% 100% -5% 0)}to{clip-path:inset(-5% 0 -5% 0)}}
 .hits{position:absolute;inset:0;display:flex}.hits i{flex:1;position:relative;font-style:normal;outline:0}
 .hits i::before{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:1px solid var(--gris);opacity:0}
 .hits i::after{content:"";position:absolute;left:50%;bottom:var(--y);width:9px;height:9px;margin:0 0 -4.5px -4.5px;border-radius:50%;background:var(--pizarra);box-shadow:0 0 0 2px #fff;opacity:0}
 .hits i:hover::before,.hits i:focus::before{opacity:.4}.hits i:hover::after,.hits i:focus::after{opacity:1}
-.hits span{position:absolute;left:50%;translate:-50% 0;bottom:min(calc(var(--y) + 14px),calc(100% - 62px));background:var(--tinta);color:#fff;border-radius:6px;padding:6px 10px;white-space:nowrap;display:none;z-index:3;line-height:1.3;text-align:center}
+.hits span{position:absolute;left:50%;translate:-50% 0;bottom:min(calc(var(--y) + 14px),calc(100% - 62px));background:var(--tinta);color:#fff;border-radius:var(--r-m);padding:6px 10px;white-space:nowrap;display:none;z-index:3;line-height:1.3;text-align:center}
 .hits small{display:block;opacity:.75;font-size:.75rem}.hits i:hover span,.hits i:focus span{display:block}.hits i.l span{left:0;translate:none}.hits i.r span{left:auto;right:0;translate:none}
 .xlab{grid-column:2;display:flex;justify-content:space-between;font-size:.75rem;color:var(--gris)}
 .hbars{display:grid;gap:12px}.hbars div{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:.9rem}
@@ -451,7 +452,7 @@ body.panel-view header#header,body.panel-view .top,body.panel-view footer#footer
 .todo{display:grid}.todo a{display:flex;align-items:center;gap:14px;padding:11px 4px;border-bottom:1px solid var(--linea);transition:background-color .2s}.todo a:last-child{border:0}.todo a:hover{background:var(--nube)}
 .todo b{font-family:var(--display);font-size:1.3rem;min-width:30px;text-align:right}.todo span{flex:1}.todo .ic{width:16px;height:16px;color:var(--gris)}
 .rank,.lines{list-style:none;display:grid}.rank li,.lines li{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--linea)}.rank li:last-child,.lines li:last-child{border:0}
-.rank img,.lines img,.who-p img{width:44px;height:44px;border-radius:6px;object-fit:cover;flex:none}
+.rank img,.lines img,.who-p img{width:44px;height:44px;border-radius:var(--r-m);object-fit:cover;flex:none}
 .rank span,.lines span{flex:1;min-width:0;line-height:1.3}.rank small,.lines small,.who-p small{display:block;color:var(--gris)}.lines b,.rank b{white-space:nowrap}
 .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.tools .find{flex:1;min-width:220px}.tools select{width:auto;padding:8px 12px}.tools>input{flex:1;min-width:200px;width:auto;padding:8px 12px}
 .find{position:relative}.find .ic{position:absolute;left:12px;top:50%;translate:0 -50%;width:18px;height:18px;color:var(--gris)}.find input{padding:8px 12px 8px 38px}
@@ -461,9 +462,9 @@ body.panel-view header#header,body.panel-view .top,body.panel-view footer#footer
 tr.click{cursor:pointer;transition:background-color .15s}tr.click:hover{background:var(--nube)}tr.picked{background:var(--menta)}
 .pill.ok{background:#dcf2e5;color:#17693f}
 .board{display:grid;grid-template-columns:repeat(5,minmax(190px,1fr));gap:12px;overflow-x:auto;padding-bottom:8px;align-items:stretch}
-.board section{background:#e9ebe6;border-radius:8px;padding:10px;min-height:300px;transition:box-shadow .2s}.board section.over{box-shadow:inset 0 0 0 2px var(--pizarra)}
+.board section{background:#e9ebe6;border-radius:var(--r-l);padding:10px;min-height:300px;transition:box-shadow .2s}.board section.over{box-shadow:inset 0 0 0 2px var(--pizarra)}
 .board h3{font-size:.95rem;display:flex;justify-content:space-between;padding:2px 4px 8px}.board h3 span{color:var(--gris)}
-.board section>div{display:grid;gap:8px}.board article{background:#fff;border:1px solid var(--linea);border-radius:6px;padding:12px;cursor:grab;display:grid;gap:4px;font-size:.9rem;transition:border-color .2s,translate .2s}
+.board section>div{display:grid;gap:8px}.board article{background:#fff;border:1px solid var(--linea);border-radius:var(--r-m);padding:12px;cursor:grab;display:grid;gap:4px;font-size:.9rem;transition:border-color .2s,translate .2s}
 .board article:hover{border-color:var(--tinta);translate:0 -2px}.board article p:first-child{display:flex;justify-content:space-between;gap:8px}.board article small{color:var(--gris)}
 .board article p:nth-child(3){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35}.board article .btn{margin-top:4px}.board .more{color:var(--gris);text-align:center}
 .hint{margin:-6px 0}
@@ -479,29 +480,29 @@ label.inline{display:flex;align-items:center;gap:10px;margin-left:auto}label.inl
 .data{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;font-size:.93rem}.data dt{color:var(--gris)}
 .pos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:18px;align-items:stretch}
 .pos>section{height:0;min-height:100%}.pos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;overflow-y:auto;flex:1;align-content:start;padding:2px}
-.pos-grid button{border:1px solid var(--linea);background:#fff;border-radius:8px;padding:8px;text-align:left;display:grid;gap:3px;align-content:start;font-size:.85rem;line-height:1.3;transition:border-color .2s,transform .12s}
+.pos-grid button{border:1px solid var(--linea);background:#fff;border-radius:var(--r-l);padding:8px;text-align:left;display:grid;gap:3px;align-content:start;font-size:.85rem;line-height:1.3;transition:border-color .2s,transform .12s}
 .pos-grid button:hover{border-color:var(--tinta)}.pos-grid button:active{transform:scale(.97)}.pos-grid button:disabled{opacity:.45;cursor:default}
-.pos-grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:5px}.pos-grid small{color:var(--gris)}
+.pos-grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--r-s)}.pos-grid small{color:var(--gris)}
 .ticket{gap:12px}.ticket .btn{margin-top:auto}
-.step-n{display:inline-flex;align-items:center;border:1px solid var(--linea);border-radius:6px;background:#fff}.step-n button{border:0;background:none;width:30px;height:32px;display:grid;place-items:center}.step-n button:hover{background:var(--nube)}.step-n .ic{width:14px;height:14px}
+.step-n{display:inline-flex;align-items:center;border:1px solid var(--linea);border-radius:var(--r-m);background:#fff}.step-n button{border:0;background:none;width:30px;height:32px;display:grid;place-items:center}.step-n button:hover{background:var(--nube)}.step-n .ic{width:14px;height:14px}
 .step-n b{min-width:26px;text-align:center}.step-n input{width:52px;border:0;padding:4px 0;text-align:center;border-radius:0;-moz-appearance:textfield}.step-n input::-webkit-inner-spin-button{-webkit-appearance:none}.step-n.low{border-color:var(--coral)}
 .who-p{display:flex;align-items:center;gap:10px;line-height:1.3}.who-p input{padding:7px 10px;min-width:170px}.who-p .avatar{flex:none}
 .cell-n{width:118px;padding:7px 10px}.adm td input:not([type=checkbox]){padding:7px 10px}
 .rowacts{display:flex;gap:2px;justify-content:flex-end}.rowacts.start{justify-content:flex-start}.rowacts .iconbtn{width:36px;height:36px}.rowacts .iconbtn:disabled{opacity:.3}.rowacts .up .ic{rotate:180deg}
-.bulk{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--menta);border-radius:6px;padding:10px 14px;margin-bottom:12px;animation:up .25s var(--ease)}.bulk b{margin-right:auto}
+.bulk{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--menta);border-radius:var(--r-m);padding:10px 14px;margin-bottom:12px;animation:up .25s var(--ease)}.bulk b{margin-right:auto}
 .sw{position:relative;display:inline-block;width:42px;height:24px;flex:none}.sw input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}
 .sw i{position:absolute;inset:0;border-radius:99px;background:#c9ccc6;transition:background-color .2s}.sw i::after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;top:3px;left:3px;transition:translate .2s var(--ease)}
 .sw input:checked+i{background:var(--pizarra)}.sw input:checked+i::after{translate:18px 0}.sw input:focus-visible+i{outline:3px solid var(--sol);outline-offset:2px}
 label.swl{display:flex;align-items:center;gap:12px}
-.dropz{position:relative;display:flex;align-items:center;gap:14px;border:1.5px dashed #b9bdb6;border-radius:8px;padding:12px;cursor:pointer;transition:border-color .2s,background-color .2s}.dropz:hover{border-color:var(--pizarra);background:var(--nube)}
-.dropz img{width:96px;height:96px;object-fit:cover;border-radius:6px}.dropz span{display:flex;gap:8px;align-items:center}.dropz input{position:absolute;inset:0;opacity:0;cursor:pointer}.dropz.wide{justify-content:center;min-height:130px;flex:1}
-.mail{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);background:#fff;border:1px solid var(--linea);border-radius:8px;overflow:hidden;min-height:480px}
+.dropz{position:relative;display:flex;align-items:center;gap:14px;border:1.5px dashed #b9bdb6;border-radius:var(--r-l);padding:12px;cursor:pointer;transition:border-color .2s,background-color .2s}.dropz:hover{border-color:var(--pizarra);background:var(--nube)}
+.dropz img{width:96px;height:96px;object-fit:cover;border-radius:var(--r-m)}.dropz span{display:flex;gap:8px;align-items:center}.dropz input{position:absolute;inset:0;opacity:0;cursor:pointer}.dropz.wide{justify-content:center;min-height:130px;flex:1}
+.mail{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);background:#fff;border:1px solid var(--linea);border-radius:var(--r-l);overflow:hidden;min-height:480px}
 .mlist{border-right:1px solid var(--linea);overflow-y:auto}.mlist button{display:grid;gap:2px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--linea);background:none;padding:12px 16px;transition:background-color .15s}
 .mlist button:hover{background:var(--nube)}.mlist button.on{background:var(--menta)}.mlist button.new{box-shadow:inset 3px 0 0 var(--coral)}.mlist button>span:first-child{display:flex;justify-content:space-between;gap:8px}.mlist small{color:var(--gris)}.mlist button>small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mlist>p{padding:16px}
 .mail article{padding:22px;display:flex;flex-direction:column;gap:18px;min-width:0}.mail article header{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--linea);padding-bottom:14px}.mail .body{white-space:pre-wrap;flex:1}.mail .back-m{display:none}
 .mail .none{margin:auto;text-align:center;color:var(--gris)}.mail .none .ic{width:34px;height:34px;margin:0 auto 10px}
 .cfg{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;align-items:stretch}
-.cfg nav{display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid var(--linea);border-radius:8px;padding:10px}.cfg nav button{border:0;background:none;text-align:left;padding:9px 12px;border-radius:6px;font-weight:700}.cfg nav button:hover{background:var(--nube)}.cfg nav button.on{background:var(--pizarra);color:#fff}
+.cfg nav{display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid var(--linea);border-radius:var(--r-l);padding:10px}.cfg nav button{border:0;background:none;text-align:left;padding:9px 12px;border-radius:var(--r-m);font-weight:700}.cfg nav button:hover{background:var(--nube)}.cfg nav button.on{background:var(--pizarra);color:#fff}
 .cfg fieldset{border:0;display:grid;gap:16px;animation:up .3s var(--ease);min-width:0}.cfg fieldset[hidden]{display:none}.cfg form{min-height:420px}.cfg .save{margin-top:auto;display:flex;gap:18px;align-items:center;border-top:1px solid var(--linea);padding-top:16px}
 .apps{list-style:none}.apps li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--linea)}.apps small{display:block;color:var(--gris)}
 .scrim{display:none}#print{display:none}
@@ -509,7 +510,7 @@ label.swl{display:flex;align-items:center;gap:12px}
 @media(max-width:1100px){.wide-only{display:none}.g2,.g2.even{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:980px){.pos{grid-template-columns:minmax(0,1fr)}.pos>section{height:auto;min-height:0}.pos-grid{max-height:420px}}
 @media(max-width:860px){.adm{grid-template-columns:minmax(0,1fr)}.adm .side{position:fixed;left:0;top:0;width:260px;translate:-100% 0;transition:translate .3s var(--ease)}.adm.open .side{translate:0 0}
-  .adm.open .scrim{display:block;position:fixed;inset:0;background:rgba(6,28,23,.55);z-index:24}.topa .menu-a{display:grid}.topa{flex-wrap:wrap;gap:8px}.gsearch{order:5;width:100%}.topa h1{font-size:1.15rem}
+  .adm.open .scrim{display:block;position:fixed;inset:0;background:color-mix(in srgb,var(--pizarra-2) 55%,transparent);z-index:24}.topa .menu-a{display:grid}.topa{flex-wrap:wrap;gap:8px}.gsearch{order:5;width:100%}.topa h1{font-size:1.15rem}
   .cfg{grid-template-columns:minmax(0,1fr)}.cfg nav{flex-direction:row;overflow-x:auto;white-space:nowrap}
   .mail{grid-template-columns:minmax(0,1fr);min-height:0}.mlist{border:0}.mail article{display:none}.mail.open .mlist{display:none}.mail.open article{display:flex}.mail .back-m{display:grid}}
 dialog#sheet{max-width:100vw}
@@ -538,7 +539,7 @@ dialog#sheet{max-width:100vw}
 #intro>svg{width:min(640px,88vw);overflow:visible;margin-bottom:60px}#intro .trazo{stroke:#f6f6f3;stroke-width:5}
 #intro p{font-family:var(--display);font-size:clamp(1rem,2.4vw,1.35rem);color:#cfe3da;opacity:0;translate:0 10px;transition:opacity .4s,translate .4s var(--ease);text-align:center;padding:0 20px}
 #intro.firmado p{opacity:1;translate:0 0}
-#intro button{position:absolute;right:22px;bottom:22px;background:none;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:6px;padding:7px 16px;font-weight:700}
+#intro button{position:absolute;right:22px;bottom:22px;background:none;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:var(--r-m);padding:7px 16px;font-weight:700}
 #intro.chau{translate:0 -100%;pointer-events:none}
 svg.raya{position:absolute;overflow:visible;pointer-events:none}
 .raya .trazo{stroke:var(--sol);stroke-width:5}
@@ -548,11 +549,11 @@ svg.raya{position:absolute;overflow:visible;pointer-events:none}
 .cuaderno .pin{position:sticky;top:var(--hh);height:calc(100vh - var(--hh));height:calc(100svh - var(--hh));display:flex}
 .cuaderno .wrap{display:flex;flex-direction:column;gap:16px;padding-block:22px 26px;min-height:0;width:min(1240px,100% - 40px)}
 .pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.pasos button{border:0;background:none;color:#a9c6ba;text-align:left;font-family:var(--display);font-weight:700;font-size:1rem;padding:0;display:grid;gap:8px;align-content:start;transition:color .3s}
+.pasos button{border:0;background:none;color:var(--claro-2);text-align:left;font-family:var(--display);font-weight:700;font-size:1rem;padding:0;display:grid;gap:8px;align-content:start;transition:color .3s}
 .pasos button.on{color:#fff}.pasos i{display:block;height:4px;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden}.pasos s{display:block;height:100%;width:0;background:var(--sol)}
-.hojas{position:relative;flex:1;min-height:0;overflow:hidden;border-radius:8px}
-.hoja{position:absolute;inset:0;display:flex;flex-direction:column;gap:14px;padding:22px 34px 26px 84px;border-radius:8px;will-change:transform;box-shadow:0 -10px 30px rgba(0,0,0,.22);
-  background:linear-gradient(90deg,transparent 56px,rgba(200,68,47,.55) 56px,rgba(200,68,47,.55) 58px,transparent 58px),repeating-linear-gradient(180deg,transparent 0 33px,#d7e3ea 33px 34px),#fdfdfb}
+.hojas{position:relative;flex:1;min-height:0;overflow:hidden;border-radius:var(--r-l)}
+.hoja{position:absolute;inset:0;display:flex;flex-direction:column;gap:14px;padding:22px 34px 26px 84px;border-radius:var(--r-l);will-change:transform;box-shadow:0 -10px 30px rgba(0,0,0,.22);
+  background:linear-gradient(90deg,transparent 56px,rgba(200,68,47,.55) 56px,rgba(200,68,47,.55) 58px,transparent 58px),repeating-linear-gradient(180deg,transparent 0 33px,var(--claro-1) 33px 34px),#fdfdfb}
 .escrito{width:100%;flex:1;min-height:0;overflow:visible}
 .escrito .trazo{stroke:var(--pizarra)}.escrito .dib{stroke:var(--coral);stroke-width:3.4}
 .braille-hoja circle{fill:none;stroke:#c3ccc7;stroke-width:1.4}
@@ -562,13 +563,13 @@ svg.raya{position:absolute;overflow:visible;pointer-events:none}
 .abajo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:34px;align-items:end}
 .abajo .txt{display:grid;gap:14px;justify-items:start;align-self:center}.abajo p{font-size:1.12rem;max-width:40ch}
 .pegadas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.pegadas a{--k:0;background:#fff;border:1px solid var(--linea);padding:8px 8px 10px;border-radius:6px;box-shadow:0 8px 18px rgba(18,63,53,.14);opacity:var(--k);transform:translateY(calc((1 - var(--k)) * 60px)) scale(calc(.9 + var(--k) * .1));display:grid;gap:8px;align-content:start}
+.pegadas a{--k:0;background:#fff;border:1px solid var(--linea);padding:8px 8px 10px;border-radius:var(--r-m);box-shadow:0 8px 18px color-mix(in srgb,var(--pizarra) 14%,transparent);opacity:var(--k);transform:translateY(calc((1 - var(--k)) * 60px)) scale(calc(.9 + var(--k) * .1));display:grid;gap:8px;align-content:start}
 .pegadas img{width:100%;height:min(24vh,210px);object-fit:cover;border-radius:3px}
 .pegadas span{font-weight:700;font-size:.86rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cuaderno.quieto{height:auto}.cuaderno.quieto .pin{position:static;height:auto}.cuaderno.quieto .hojas{overflow:visible;display:grid;gap:18px}.cuaderno.quieto .hoja{position:relative;height:620px}.cuaderno.quieto .pasos{display:none}
 @media(max-width:860px){
   .cuaderno .wrap{width:calc(100% - 24px);padding-block:14px 16px;gap:12px}.pasos{gap:8px}.pasos button{font-size:.82rem;line-height:1.2}
-  .hoja{padding:12px 14px 14px 34px;gap:10px;background:linear-gradient(90deg,transparent 22px,rgba(200,68,47,.55) 22px,rgba(200,68,47,.55) 24px,transparent 24px),repeating-linear-gradient(180deg,transparent 0 33px,#d7e3ea 33px 34px),#fdfdfb}
+  .hoja{padding:12px 14px 14px 34px;gap:10px;background:linear-gradient(90deg,transparent 22px,rgba(200,68,47,.55) 22px,rgba(200,68,47,.55) 24px,transparent 24px),repeating-linear-gradient(180deg,transparent 0 33px,var(--claro-1) 33px 34px),#fdfdfb}
   .abajo{grid-template-columns:minmax(0,1fr);gap:12px}.abajo .txt{gap:8px}.abajo p{font-size:.95rem;line-height:1.45}
   .pegadas{gap:8px}.pegadas a{padding:5px 5px 7px;gap:5px}.pegadas img{height:min(13vh,120px)}.pegadas span{font-size:.72rem;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-height:2.5em}
   .trazo{stroke-width:6}.escrito .dib{stroke-width:4.5}}
@@ -616,13 +617,13 @@ svg.raya{position:absolute;overflow:visible;pointer-events:none}
 .juguete.tomado{cursor:grabbing;z-index:3}.juguete.tomado svg{scale:1.14}
 .burbuja{transform-box:fill-box;transform-origin:center;transition:transform .12s,filter .12s}.burbuja.apretada{transform:scale(.68);filter:brightness(.7)}
 
-.impresora{background:#eef3f0;border:1px solid var(--linea);border-radius:12px;padding:18px}
+.impresora{background:var(--claro-0);border:1px solid var(--linea);border-radius:12px;padding:18px}
 .impresora svg{display:block;width:100%;height:auto;overflow:visible}
 .impresora .pantalla{font-family:var(--display);font-weight:800;font-size:15px;fill:#0d3129}
 .impresora svg.listo .pieza{animation:brinco .6s ease 2}
 @keyframes brinco{50%{translate:0 -13px}}
 .formas{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
-.formas button{border:2px solid var(--pizarra);background:#fff;color:var(--pizarra);border-radius:6px;padding:8px 16px;font-weight:700}
+.formas button{border:2px solid var(--pizarra);background:#fff;color:var(--pizarra);border-radius:var(--r-m);padding:8px 16px;font-weight:700}
 .formas button[aria-pressed="true"]{background:var(--pizarra);color:#fff}
 .colores{display:flex;flex-wrap:wrap;gap:13px;margin-top:18px}
 .colores button{width:36px;height:36px;padding:0;border-radius:50%;background:var(--c);border:3px solid #fff;box-shadow:0 0 0 1px var(--linea);transition:scale .15s}
@@ -635,6 +636,8 @@ svg.raya{position:absolute;overflow:visible;pointer-events:none}
   .hoja .mira{top:0;right:14px;bottom:auto;width:80px;transform:rotate(180deg)}
   .caja{height:400px}.impresora{padding:10px}
   #intro .espia{width:140px;margin-left:-70px}}
+/* pantallas bajas: la intro deja lugar abajo para el panda */
+@media(max-height:860px){#intro{padding-bottom:170px}#intro>svg{width:min(640px,88vw,78vh);margin-bottom:24px}}
 @media(prefers-reduced-motion:reduce){.saludo,.panda .ojos{animation:none}}
 
 /* ---------- buscador de todo el sitio ---------- */
@@ -653,10 +656,71 @@ svg.raya{position:absolute;overflow:visible;pointer-events:none}
 .results mark{background:rgba(247,197,21,.5);color:inherit;border-radius:2px}
 .results>.btn{justify-self:start;margin:8px}
 .sugeridas{display:flex;flex-wrap:wrap;gap:8px;padding:4px 8px}
-.sugeridas button{border:1px solid var(--linea);background:#fff;border-radius:6px;padding:7px 13px;font-weight:700;color:var(--pizarra)}
+.sugeridas button{border:1px solid var(--linea);background:#fff;border-radius:var(--r-m);padding:7px 13px;font-weight:700;color:var(--pizarra)}
 .sugeridas button:hover{border-color:var(--pizarra)}
-.hallado{outline:4px solid var(--sol);outline-offset:8px;border-radius:6px;animation:hallado .7s ease 4}
+.hallado{outline:4px solid var(--sol);outline-offset:8px;border-radius:var(--r-m);animation:hallado .7s ease 4}
 @keyframes hallado{50%{outline-color:transparent}}
+
+/* ---------- ofertas, variantes, galería y cupones ---------- */
+.price s{font-family:var(--text);font-size:.85rem;font-weight:400;color:var(--gris);margin-left:4px}
+.off-tag{position:absolute;left:10px;top:10px;z-index:1;background:var(--coral);color:#fff;border-radius:var(--r-s);padding:2px 9px;font-weight:700;font-size:.82rem}
+.galeria{display:flex;flex-direction:column;gap:10px;min-width:0}.galeria .zoom{position:relative;flex:1}
+.minis{display:flex;gap:8px;flex-wrap:wrap}.minis button{position:relative;width:68px;height:68px;padding:0;border:2px solid var(--linea);border-radius:var(--r-m);overflow:hidden;background:#fff}
+.minis button.on{border-color:var(--pizarra)}.minis img{width:100%;height:100%;object-fit:cover}
+.minis .ic{position:absolute;right:2px;top:2px;width:18px;height:18px;background:#fff;border-radius:50%}
+.variante{margin-bottom:12px;max-width:320px}
+.cupon-form{display:flex;gap:8px;margin-top:12px}.cupon-form input{padding:8px 12px;text-transform:uppercase}.cupon-form input::placeholder{text-transform:none}
+.cupon{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:#fff;border:2px dashed var(--pizarra);border-radius:var(--r-l);padding:16px 18px}
+.cupon b{display:block;font-family:var(--display);font-size:1.25rem}.cupon small{color:var(--gris)}
+.wrap.solo{text-align:center}.wrap.solo .lead{margin-inline:auto}.wrap.solo .row{justify-content:center}
+.texto{max-width:760px;display:grid;gap:18px}.texto h2{margin-top:14px}.texto img{width:100%;max-height:420px;object-fit:cover;border-radius:var(--r-l)}
+
+/* ---------- mi cuenta ---------- */
+.avatar svg{width:80%;height:80%}.avatar.chico{width:32px;height:32px;font-size:.95rem}.avatar.xl{width:84px;height:84px;font-size:2.2rem}
+.cuenta-body{display:grid;gap:16px;max-width:920px;align-content:start}.cuenta-body>*{min-width:0}.cuenta-body .msg{margin:0}.cuenta-body>h3{margin-top:10px}
+.cuenta-body section.box{display:grid;gap:14px;justify-items:start}.cuenta-body section.box>label{width:100%}
+.resumen-c{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.resumen-c a{background:#fff;border:1px solid var(--linea);border-radius:var(--r-l);padding:16px 18px;transition:border-color .2s}
+.resumen-c a:hover{border-color:var(--tinta)}.resumen-c b{display:block;font-family:var(--display);font-size:2rem;line-height:1.1}.resumen-c span{color:var(--gris)}
+.ped summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none}.ped summary::-webkit-details-marker{display:none}
+.ped summary>span:first-child{flex:1;line-height:1.3;display:grid}.ped summary small{color:var(--gris)}.ped summary .ic{transition:rotate .25s var(--ease)}.ped[open] summary .ic{rotate:180deg}
+.ped[open] summary{margin-bottom:12px}.ped .data{margin:14px 0}
+.dirs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}.dirs:empty{display:none}.dirs h3{display:flex;gap:10px;align-items:center}.dirs p{margin:8px 0 12px}
+blockquote{margin-top:12px;border-left:4px solid var(--sol);background:var(--nube);padding:12px 16px;border-radius:0 var(--r-m) var(--r-m) 0}blockquote small{display:block;color:var(--gris);margin-top:4px}
+.colores{display:flex;gap:10px;flex-wrap:wrap}.colores button{width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--linea)}.colores button.on{box-shadow:0 0 0 3px var(--tinta)}
+.cuenta-body .opt{width:100%}
+@media(max-width:760px){.resumen-c{grid-template-columns:repeat(2,minmax(0,1fr))}.ped summary{flex-wrap:wrap}.ped summary>span:first-child{flex-basis:100%}}
+
+/* lo que cada persona elige para leer más cómodo */
+html.letra-g{font-size:112%}html.letra-xg{font-size:128%}
+html.contraste{--gris:#26302c!important;--linea:#7d827b!important}html.contraste .hero p,html.contraste .verde p{color:#fff}
+html.espaciado body{letter-spacing:.035em;word-spacing:.14em;line-height:1.85}
+html.calmo *,html.calmo *::before,html.calmo *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html.calmo .rv{opacity:1}html.calmo .check-anim path{stroke-dashoffset:0}html.calmo .ticker span.on{opacity:1}html.calmo .pegadas a{opacity:1;transform:none}html.calmo .braille-hoja circle.on{transform:none}
+
+/* ---------- editor de diseño ---------- */
+.editor{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);grid-template-rows:minmax(480px,calc(100dvh - 190px)) auto;gap:14px}
+.ed-controles{overflow-y:auto;display:flex;flex-direction:column;gap:8px;min-width:0;padding-right:2px}
+.grupo{background:#fff;border:1px solid var(--linea);border-radius:var(--r-l);flex:none}
+.grupo summary{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;font-weight:700;cursor:pointer;list-style:none}.grupo summary::-webkit-details-marker{display:none}
+.grupo summary .ic{transition:rotate .25s var(--ease)}.grupo[open] summary .ic{rotate:180deg}
+.grupo>div{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:4px 16px 18px}
+.temas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.temas button{display:flex;align-items:center;gap:10px;border:2px solid var(--linea);background:#fff;border-radius:var(--r-m);padding:8px 10px;font-weight:700;font-size:.9rem}
+.temas button.on{border-color:var(--tinta)}.temas i{width:30px;height:30px;border-radius:50%;flex:none;background:conic-gradient(var(--a) 0 50%,var(--b) 0 80%,var(--c) 0);border:1px solid var(--linea)}
+label.color{display:flex;align-items:center;gap:12px}label.color input{width:52px;height:40px;padding:3px;flex:none;cursor:pointer}label.color small{display:block;color:var(--gris);font-weight:400}
+.opcion{display:grid;gap:6px;justify-items:start}.opcion>span{font-weight:700;font-size:.92rem}
+.subir{display:grid;gap:6px;justify-items:start}.subir .dropz{width:100%}.subir .dropz img{width:56px;height:56px;object-fit:contain}
+.orden{list-style:none;display:grid;gap:4px}.orden li{display:flex;align-items:center;gap:8px;border:1px solid var(--linea);border-radius:var(--r-m);padding:4px 4px 4px 10px}
+.orden li span{flex:1;min-width:0;font-size:.9rem;line-height:1.25}.orden li.no span{color:var(--gris);text-decoration:line-through}.orden .iconbtn{width:32px;height:32px}.orden .iconbtn:disabled{opacity:.25}.orden .up .ic{rotate:180deg}
+.propio{border:1px solid var(--linea);border-radius:var(--r-m);padding:12px;display:grid;gap:12px;min-width:0}.propio legend{font-weight:700;padding:0 6px}
+.ed-vista{display:flex;flex-direction:column;gap:10px;min-width:0;min-height:0}.ed-top{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.ed-marco{position:relative;flex:1;min-height:0;overflow:hidden;background:#dfe1dc;border:1px solid var(--linea);border-radius:var(--r-l)}
+.ed-marco iframe{position:absolute;top:0;left:0;border:0;background:#fff;transform-origin:0 0;max-width:none}
+.ed-barra{grid-column:1/-1;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--linea);border-radius:var(--r-l);padding:12px 16px;position:sticky;bottom:10px;z-index:5}
+.ed-barra>span{margin-right:auto;font-weight:700}
+@media(max-width:860px){.editor{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}.ed-controles{order:2;overflow:visible}.ed-vista{height:50dvh}.ed-top>.muted{display:none}.ed-barra{gap:8px 10px;padding:10px 12px}.ed-barra>span{flex-basis:100%;font-size:.92rem}.ed-barra .btn{flex:1}.ed-barra .link{order:5;font-size:.84rem;margin-inline:auto}}
+@media(max-width:640px){
+  .adm .table.t-cup,.adm .table.t-pag,.adm .table.t-eq{overflow:auto}
+}
 </style>
 </head>
 <body>
@@ -717,12 +781,18 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const money = n => '$' + Math.round(n).toLocaleString('es-AR');
-const priceTag = p => p.precio == null ? '<span class="price ask">Precio a consultar</span>' : `<span class="price">${money(p.precio)}</span>`;
+const enOferta = p => p.precio != null && +p.antes > p.precio;
+const rebaja = p => Math.round((1 - p.precio / p.antes) * 100);
+const priceTag = p => p.precio == null ? '<span class="price ask">Precio a consultar</span>' : `<span class="price">${money(p.precio)}${enOferta(p) ? ` <s>${money(p.antes)}</s>` : ''}</span>`;
 const priceTxt = p => p.precio == null ? 'A consultar' : money(p.precio);
+// un total en cero con productos sin precio no es gratis: es a consultar
+const totalTxt = (n, precios) => !n && precios.some(x => x == null) ? 'A consultar' : money(n);
 const img = f => IMG[f] || (/^(data:image\/|https:\/\/)/.test(String(f)) ? esc(f) : IMG.logo);
 const today = () => new Date().toISOString();
 const fdate = d => new Date(d).toLocaleDateString('es-AR');
-const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+// la vista previa del editor de diseño es la misma página dentro de un marco
+const PREVIEW = window.name === 'panda-preview' && parent !== window;
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches || !!me()?.prefs?.calmo;
 const ESTADOS = ['Nuevo', 'Confirmado', 'Preparando', 'Listo / Enviado', 'Entregado', 'Cancelado'];
 const ENVIOS = { local: 'Retiro en el local', domicilio: 'Cadetería en Villa María', andreani: 'Andreani', correo: 'Correo Argentino' };
 const PAGOS = { mp: 'Mercado Pago', efectivo: 'Efectivo', transferencia: 'Transferencia', whatsapp: 'A coordinar' };
@@ -767,12 +837,15 @@ const seed = () => ({
     { id: 'demo-admin', nombre: 'Administración (demo)', email: 'admin@panda.demo', rol: 'admin', creado: today(), favs: [] },
     { id: 'demo-cliente', nombre: 'Cliente de prueba', email: 'cliente@panda.demo', rol: 'cliente', creado: today(), favs: [] }
   ],
-  orders: [], messages: [], cart: {}, session: null, nextOrder: 1001
+  orders: [], messages: [], cart: {}, session: null, nextOrder: 1001, cupon: '',
+  cupones: [{ code: 'BIENVENIDA10', tipo: 'porc', valor: 10, minimo: 0, vence: '', usos: 0, usados: 0, activo: true }],
+  paginas: [{ id: 'pg1', slug: 'listas-escolares', titulo: 'Listas escolares', texto: 'Traé la lista de la escuela y te la armamos completa.\n\n## Cómo funciona\n\n- Mandanos una foto de la lista\n- Te pasamos el presupuesto\n- La retirás armada en el local\n\nTambién armamos listas de material adaptado junto con docentes y terapeutas.', img: '', publicada: true, enMenu: false, enPie: true }]
 });
 let db;
 try { db = JSON.parse(localStorage.getItem(KEY)); } catch (e) { db = null; }
 db = db ? { ...seed(), ...db, settings: { ...SEED_SETTINGS, ...db.settings } } : seed();
 const save = () => {
+  if (PREVIEW) return;
   try { localStorage.setItem(KEY, JSON.stringify(db)); }
   catch (e) { toast('No se pudo guardar en este navegador (memoria llena o bloqueada).'); }
 };
@@ -831,10 +904,10 @@ const empty = (ic, title, text, cta = '') => `<div class="empty">${icon(ic)}<h3>
 const accordion = items => items.map(([q, a]) => `<div class="acc rv"><button type="button" data-a="acc" aria-expanded="false">${q}${icon('plus')}</button><div class="fold"><div><p>${a}</p></div></div></div>`).join('');
 
 const card = p => `<article class="card" style="--c:${dept(p.categoria).c}">
-  <a class="pic" href="#/producto/${p.id}"><img src="${img(p.foto)}" alt="${esc(p.nombre)}" loading="lazy"></a>
+  <a class="pic" href="#/producto/${p.id}"><img src="${img(p.foto)}" alt="${esc(p.nombre)}" loading="lazy">${enOferta(p) ? `<span class="off-tag">−${rebaja(p)}%</span>` : ''}</a>
   <button class="iconbtn fav ${me()?.favs.includes(p.id) ? 'on' : ''}" data-a="fav" data-id="${p.id}" aria-label="Guardar en favoritos" aria-pressed="${!!me()?.favs.includes(p.id)}">${icon('heart')}</button>
   <div class="in"><span class="tag">${esc(p.categoria)}</span><h3><a href="#/producto/${p.id}">${esc(p.nombre)}</a></h3>
-  <div class="buy">${priceTag(p)}<button class="btn sm" data-a="add" data-id="${p.id}" ${p.stock > 0 ? '' : 'disabled'} aria-label="Agregar ${esc(p.nombre)}">${p.stock > 0 ? icon('plus') + 'Agregar' : 'Sin stock'}</button></div></div></article>`;
+  <div class="buy">${priceTag(p)}${p.variantes?.length && p.stock > 0 ? `<a class="btn sm" href="#/producto/${p.id}">Elegir</a>` : `<button class="btn sm" data-a="add" data-id="${p.id}" ${p.stock > 0 ? '' : 'disabled'} aria-label="Agregar ${esc(p.nombre)}">${p.stock > 0 ? icon('plus') + 'Agregar' : 'Sin stock'}</button>`}</div></div></article>`;
 
 /* ---------- portada ---------- */
 let homeTab = 'destacados';
@@ -850,30 +923,34 @@ const visitBlock = () => `<section class="sec blanco"><div class="wrap split"><d
   <div class="row" style="margin-top:28px"><a class="btn" href="#/contacto">${icon('chat')}Contactanos</a><a class="btn g" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(S().direccion)}">${icon('pin')}Cómo llegar</a></div></div>
   <img class="media rv" src="${IMG['34']}" alt="Interior del local de Panda" loading="lazy"></div></section>`;
 
-function home() {
-  const perks = [['Retiro en el local', 'Pedís online y pasás a buscarlo'], ['Fabricación propia', 'Material adaptado hecho en Panda'], [`${+S().descuentoEfectivo}% en efectivo`, 'Y cuotas sin interés, según promoción'], ['Envíos', 'Cadetería, Andreani o Correo Argentino']];
-  const deps = db.categories, cols = [4, 3, 5, 2].find(n => deps.length % n === 0) || 4;
-  return `<section class="hero"><figure><img src="${IMG.portada}" alt="El local de Panda por dentro"></figure><div class="wrap"><div class="text"><h1>${esc(S().heroTitulo)}</h1><p>${esc(S().heroTexto)}</p>
-      <div class="row"><a class="btn y" href="#/catalogo">Ver la tienda</a><a class="btn g" href="#/adaptados">Material adaptado</a></div></div></div>
-    <div class="saludo"><span class="globo">¡Hola! Tocame</span>${panda('', true)}</div></section>
-  <div class="perks"><div class="wrap">${perks.map(([t, d]) => `<div class="perk"><b>${t}</b><small>${d}</small></div>`).join('')}</div></div>
-  ${cuaderno()}
-  <section class="sec"><div class="wrap">${head('Departamentos', '', '<a class="link rv" href="#/catalogo">Ver todo el catálogo</a>')}
-    <div class="depts" style="--cols:${cols}">${deps.map(c => `<a class="dept rv" href="${catHref(c)}"><figure><img src="${catFoto(c)}" alt="" loading="lazy"></figure><h3>${c}</h3><small>${dept(c).d}</small></a>`).join('')}</div></div></section>
-  <section class="sec blanco"><div class="wrap">${head('Destacados', '', `<div class="row rv"><button class="iconbtn" data-a="rail" data-v="-1" aria-label="Anterior">${icon('prev')}</button><button class="iconbtn" data-a="rail" data-v="1" aria-label="Siguiente">${icon('next')}</button></div>`)}
+const heroHome = d => `<section class="hero"><figure><img src="${d.portada ? img(d.portada) : IMG.portada}" alt="El local de Panda por dentro"></figure><div class="wrap"><div class="text"><h1>${esc(S().heroTitulo)}</h1><p>${esc(S().heroTexto)}</p>
+    <div class="row">${d.boton1 ? `<a class="btn y" href="#/catalogo">${esc(d.boton1)}</a>` : ''}${d.boton2 ? `<a class="btn g" href="#/adaptados">${esc(d.boton2)}</a>` : ''}</div></div></div>
+  ${d.mascota ? `<div class="saludo"><span class="globo">¡Hola! Tocame</span>${panda('', true)}</div>` : ''}</section>`;
+const SECCIONES_HOME = {
+  perks: () => `<div class="perks"><div class="wrap">${[['Retiro en el local', 'Pedís online y pasás a buscarlo'], ['Fabricación propia', 'Material adaptado hecho en Panda'], [`${+S().descuentoEfectivo}% en efectivo`, 'Y cuotas sin interés, según promoción'], ['Envíos', 'Cadetería, Andreani o Correo Argentino']].map(([t, d]) => `<div class="perk"><b>${t}</b><small>${d}</small></div>`).join('')}</div></div>`,
+  cuaderno: () => cuaderno(),
+  departamentos: () => { const deps = db.categories, cols = [4, 3, 5, 2].find(n => deps.length % n === 0) || 4; return `<section class="sec"><div class="wrap">${head('Departamentos', '', '<a class="link rv" href="#/catalogo">Ver todo el catálogo</a>')}
+    <div class="depts" style="--cols:${cols}">${deps.map(c => `<a class="dept rv" href="${catHref(c)}"><figure><img src="${catFoto(c)}" alt="" loading="lazy"></figure><h3>${esc(c)}</h3><small>${esc(dept(c).d)}</small></a>`).join('')}</div></div></section>`; },
+  paravos: () => { const l = paraVos(); return l.length ? `<section class="sec"><div class="wrap">${head('Para vos', 'De los departamentos que elegiste.', '<a class="link rv" href="#/cuenta/personalizar">Cambiar</a>')}<div class="grid">${l.map(card).join('')}</div></div></section>` : ''; },
+  destacados: () => `<section class="sec blanco"><div class="wrap">${head('Destacados', '', `<div class="row rv"><button class="iconbtn" data-a="rail" data-v="-1" aria-label="Anterior">${icon('prev')}</button><button class="iconbtn" data-a="rail" data-v="1" aria-label="Siguiente">${icon('next')}</button></div>`)}
     <div class="tabs rv" role="tablist">${[['destacados', 'Destacados'], ['Material adaptado', 'Material adaptado'], ['Producción propia 3D', 'Impresión 3D'], ['Arte y pintura', 'Arte'], ['Librería', 'Librería']].map(([v, t]) => `<button role="tab" data-a="htab" data-v="${v}" class="${homeTab === v ? 'on' : ''}">${t}</button>`).join('')}<i class="ink"></i></div>
-    <div class="rail rv" id="rail" style="margin-top:22px">${railItems()}</div></div></section>
-  ${caja()}
-  <section class="sec verde"><div class="wrap">${brailleBlock()}</div></section>
-  <section class="sec"><div class="wrap split">${video(VIDEOS.bloques, IMG['3'], 'media rv')}<div class="rv"><h2>Fabricamos nuestras herramientas</h2>
+    <div class="rail rv" id="rail" style="margin-top:22px">${railItems()}</div></div></section>`,
+  juguetes: () => caja(),
+  braille: () => `<section class="sec verde"><div class="wrap">${brailleBlock()}</div></section>`,
+  produccion: () => `<section class="sec"><div class="wrap split">${video(VIDEOS.bloques, IMG['3'], 'media rv')}<div class="rv"><h2>Fabricamos nuestras herramientas</h2>
     <p class="lead">Juguetes y materiales impresos en 3D con plástico de base vegetal, pensados a partir de lo que cada persona necesita.</p>
     <ul class="list"><li>Set de pasta, cafetera de juguete y Duck Hunt</li><li>Tableros de conteo y de resta con canje</li><li>Adaptaciones a pedido</li></ul>
-    <p class="row" style="margin-top:30px"><a class="btn" href="#/nosotros/produccion">Conocer la producción</a><a class="btn g" href="#/instituciones">Pedir a medida</a></p></div></div></section>
-  ${impresoraSec()}
-  <section class="sec blanco" style="padding-bottom:56px"><div class="wrap">${head('El local por dentro', 'Fotos de nuestro Instagram.', `<a class="btn g rv" target="_blank" rel="noopener" href="https://www.instagram.com/${esc(S().instagram)}/">${icon('camera')}@${esc(S().instagram)}</a>`)}</div>
-    <div class="film">${(() => { const f = ['1', '34', '28', '62', '49', '47', '21', '16'].map(n => `<figure><img src="${IMG[n]}" alt="Productos y local de Panda"></figure>`).join(''); return `<div>${f}${f}</div>`; })()}</div></section>
-  <section class="sec tight"><div class="wrap"><div class="cta rv"><div><h2>Escuelas, terapeutas e instituciones</h2><p>Armamos listas de material y vemos adaptaciones para aulas, consultorios y talleres.</p></div><a class="btn" href="#/instituciones">${icon('school')}Pedir presupuesto</a></div></div></section>
-  ${visitBlock()}`;
+    <p class="row" style="margin-top:30px"><a class="btn" href="#/nosotros/produccion">Conocer la producción</a><a class="btn g" href="#/instituciones">Pedir a medida</a></p></div></div></section>`,
+  impresora: () => impresoraSec(),
+  local: () => `<section class="sec blanco" style="padding-bottom:56px"><div class="wrap">${head('El local por dentro', 'Fotos de nuestro Instagram.', `<a class="btn g rv" target="_blank" rel="noopener" href="https://www.instagram.com/${esc(S().instagram)}/">${icon('camera')}@${esc(S().instagram)}</a>`)}</div>
+    <div class="film">${(() => { const f = ['1', '34', '28', '62', '49', '47', '21', '16'].map(n => `<figure><img src="${IMG[n]}" alt="Productos y local de Panda"></figure>`).join(''); return `<div>${f}${f}</div>`; })()}</div></section>`,
+  instituciones: () => `<section class="sec tight"><div class="wrap"><div class="cta rv"><div><h2>Escuelas, terapeutas e instituciones</h2><p>Armamos listas de material y vemos adaptaciones para aulas, consultorios y talleres.</p></div><a class="btn" href="#/instituciones">${icon('school')}Pedir presupuesto</a></div></div></section>`,
+  visita: () => visitBlock()
+};
+const bloquePropio = b => `<section class="sec blanco"><div class="wrap ${b.img ? 'split' : 'solo'}">${b.img ? `<img class="media rv" src="${img(b.img)}" alt="">` : ''}<div class="rv"><h2>${esc(b.titulo)}</h2><p class="lead">${esc(b.texto)}</p>${b.boton ? `<p class="row" style="margin-top:28px"><a class="btn" href="${esc(linkSeguro(b.link))}">${esc(b.boton)}</a></p>` : ''}</div></div></section>`;
+function home() {
+  const d = disenoDe();
+  return heroHome(d) + d.secciones.filter(s => s.ver).map(s => { if (SECCIONES_HOME[s.k]) return SECCIONES_HOME[s.k](); const b = d.propios.find(x => 'x-' + x.id === s.k); return b ? bloquePropio(b) : ''; }).join('');
 }
 
 /* ---------- material adaptado ---------- */
@@ -889,8 +966,8 @@ const adaptados = () => {
 
 /* ---------- nosotros, instituciones, ayuda ---------- */
 const nosotros = () => phead('Nosotros', 'Regalería, librería y material adaptado en Villa María.', [['Nosotros']], [['Nuestro local', '#/nosotros/local', 'local'], ['Producción propia', '#/nosotros/produccion', 'produccion'], ['Instituciones', '#/instituciones', 'i']]) +
-  `<section class="sec" id="local"><div class="wrap split"><div class="rv"><h2>El local</h2><p class="lead">En Bartolomé Mitre 387 vas a encontrar útiles, regalos, juguetes y el único sector de material adaptado de la ciudad.</p></div><img class="media rv" src="${IMG['1']}" alt="Cartel de Panda en la vereda"></div></section>
-  <section class="sec blanco" id="produccion"><div class="wrap split">${video(VIDEOS.arte, IMG['5'], 'media rv')}<div class="rv"><h2>Fabricamos nuestras propias herramientas</h2><p class="lead">Imprimimos en 3D con plástico de base vegetal. Eso nos permite hacer piezas en relieve, probar cambios y adaptar un material a una necesidad concreta.</p><p class="row" style="margin-top:28px"><a class="btn" href="${catHref('Producción propia 3D')}">Ver lo que hacemos</a></p></div></div></section>${visitBlock()}`;
+  `<section class="sec" id="local"><div class="wrap split"><div class="rv"><h2>El local</h2><p class="lead">${esc(texto('textoLocal'))}</p></div><img class="media rv" src="${IMG['1']}" alt="Cartel de Panda en la vereda"></div></section>
+  <section class="sec blanco" id="produccion"><div class="wrap split">${video(VIDEOS.arte, IMG['5'], 'media rv')}<div class="rv"><h2>Fabricamos nuestras propias herramientas</h2><p class="lead">${esc(texto('textoProduccion'))}</p><p class="row" style="margin-top:28px"><a class="btn" href="${catHref('Producción propia 3D')}">Ver lo que hacemos</a></p></div></div></section>${visitBlock()}`;
 
 const instituciones = () => phead('Escuelas e instituciones', 'Contanos qué necesitás y preparamos una propuesta.', [['Nosotros', '#/nosotros'], ['Instituciones']]) +
   `<section class="sec"><div class="wrap two"><form class="box rv" data-f="contacto"><h3>Pedido de presupuesto</h3><input type="hidden" name="motivo" value="Presupuesto para institución">
@@ -906,7 +983,7 @@ function ayuda(sec = 'como-comprar') {
     'como-comprar': defs([['1. Armá tu pedido', 'Elegí en la tienda y sumá al carrito.'], ['2. Elegí la entrega', 'Retiro en el local o envío.'], ['3. Elegí el pago', 'Mercado Pago, transferencia o efectivo.'], ['4. Seguilo', 'El estado aparece en Mi cuenta.']]) + '<p class="row" style="margin-top:30px"><a class="btn" href="#/catalogo">Empezar a comprar</a></p>',
     envios: defs([['Retiro en el local', 'Sin costo, en ' + esc(S().direccion) + '.'], ['Cadetería en Villa María', S().envioDomicilio ? money(S().envioDomicilio) : 'El costo se confirma según la zona.'], ['Andreani', S().envioAndreani ? money(S().envioAndreani) : 'Se cotiza según destino.'], ['Correo Argentino', S().envioCorreo ? money(S().envioCorreo) : 'Se cotiza según destino.']]),
     pagos: defs([['Mercado Pago', 'Tarjetas y dinero en cuenta. Se activa en la versión final.'], ['Efectivo', `${+S().descuentoEfectivo}% de descuento al retirar o recibir.`], ['Transferencia', 'Te pasamos los datos al confirmar el pedido.']]),
-    preguntas: `<div style="max-width:820px">${accordion([['¿Hacen envíos?', 'Sí. Podés pedir envío o retirar en el local. El costo del envío nacional se confirma según el destino.'], ['¿Hacen material a medida?', 'Fabricamos nuestras propias herramientas. Contanos la necesidad desde la página de Instituciones y vemos opciones.'], ['¿Para qué edades son los juguetes?', 'Depende de cada producto. La recomendación figura en la descripción; ante la duda, consultanos.'], ['¿Qué significa “Precio a consultar”?', 'Podés sumarlo al pedido igual y te confirmamos el valor antes de cobrar.'], ['¿Puedo comprar sin crear una cuenta?', 'Sí. Con cuenta además podés seguir el estado y guardar favoritos.']])}</div>`
+    preguntas: `<div style="max-width:820px">${accordion(preguntas().map(([q, a]) => [esc(q), esc(a)]))}</div>`
   };
   const k = body[sec] ? sec : 'como-comprar', title = AYUDA.find(a => a[0] === k)[1];
   return phead(title, '', [['Ayuda', '#/ayuda'], [title]], AYUDA.map(([s, t]) => [t, '#/ayuda/' + s, s]), k) + `<section class="sec"><div class="wrap">${body[k]}</div></section>`;
@@ -960,9 +1037,10 @@ function producto(id) {
   pdpQty = 1;
   const rel = visibles().filter(x => x.categoria === p.categoria && x.id !== p.id).slice(0, 4);
   return phead(p.nombre, '', [['Tienda', '#/catalogo'], [p.categoria, catHref(p.categoria)], [p.nombre]]) +
-  `<section class="sec tight"><div class="wrap pdp"><div class="zoom rv"><img src="${img(p.foto)}" alt="${esc(p.nombre)}"></div>
+  `<section class="sec tight"><div class="wrap pdp"><div class="galeria"><div class="zoom rv"><img src="${img(p.foto)}" alt="${esc(p.nombre)}">${enOferta(p) ? `<span class="off-tag">−${rebaja(p)}%</span>` : ''}</div>${p.fotos?.length ? `<div class="minis">${[p.foto, ...p.fotos].map((f, i) => `<button type="button" data-a="mini" class="${i ? '' : 'on'}" aria-label="Foto ${i + 1}"><img src="${img(f)}" alt=""></button>`).join('')}</div>` : ''}</div>
     <div class="box info rv"><span class="tag">${esc(p.categoria)}</span><p style="margin:14px 0">${priceTag(p)}</p><p>${esc(p.descripcion)}</p>
     <p style="margin:18px 0"><span class="status ${p.stock > 0 ? '' : 'off'}">${p.stock > 0 ? 'Disponible' : 'Sin stock'}</span></p>
+    ${(p.variantes || []).map(v => `<label class="variante">${esc(v.nombre)}<select data-var="${esc(v.nombre)}">${v.valores.map(x => `<option>${esc(x)}</option>`).join('')}</select></label>`).join('')}
     <div class="row"><div class="stepper"><button data-a="qty" data-v="-1" aria-label="Menos">${icon('minus')}</button><output id="qty">1</output><button data-a="qty" data-v="1" data-id="${p.id}" aria-label="Más">${icon('plus')}</button></div>
     <button class="btn y" data-a="add-n" data-id="${p.id}" ${p.stock > 0 ? '' : 'disabled'}>${icon('bag')}Agregar al carrito</button>
     <button class="btn g" data-a="ask" data-id="${p.id}">${icon('chat')}Consultar</button></div>
@@ -970,13 +1048,16 @@ function producto(id) {
     ${rel.length ? `<div class="wrap" style="margin-top:72px">${head('También en ' + esc(p.categoria))}<div class="grid">${rel.map(card).join('')}</div></div>` : ''}</section>`;
 }
 /* ---------- carrito ---------- */
-const cartItems = () => Object.entries(db.cart).map(([id, q]) => { const p = prod(id); return p && p.visible ? { p, q: Math.min(q, p.stock) } : null; }).filter(i => i && i.q > 0);
+// cada línea del carrito es "id" o "id~opciones elegidas"
+const cartItems = () => Object.entries(db.cart).map(([key, q]) => { const [id, v = ''] = key.split('~'), p = prod(id); return p && p.visible ? { p, q: Math.min(q, p.stock), key, v } : null; }).filter(i => i && i.q > 0);
 const subtotal = items => items.reduce((a, i) => a + (i.p.precio || 0) * i.q, 0);
 const aConsultar = items => items.some(i => i.p.precio == null);
-function addCart(id, n = 1) {
-  const p = prod(id); if (!p) return 0;
-  const before = db.cart[id] || 0, q = Math.max(0, Math.min(before + n, p.stock));
-  if (q) db.cart[id] = q; else delete db.cart[id];
+function addCart(key, n = 1) {
+  key = String(key); const [id] = key.split('~'), p = prod(id); if (!p) return 0;
+  // el stock es del producto: se reparte entre todas sus opciones
+  const otras = Object.entries(db.cart).reduce((a, [k, q]) => a + (k !== key && k.split('~')[0] === id ? q : 0), 0);
+  const before = db.cart[key] || 0, q = Math.max(0, Math.min(before + n, p.stock - otras));
+  if (q) db.cart[key] = q; else delete db.cart[key];
   save(); badge(); if ($('#cart').classList.contains('open')) drawCart();
   return q - before;
 }
@@ -988,32 +1069,38 @@ function badge() {
 function drawCart() {
   const items = cartItems();
   $('#cart').innerHTML = `<div class="dhead"><h3>Tu carrito</h3><button class="iconbtn" data-a="close" aria-label="Cerrar">${icon('x')}</button></div><div class="dbody">` +
-    (items.length ? items.map(({ p, q }) => `<div class="line"><img src="${img(p.foto)}" alt=""><div><b>${esc(p.nombre)}</b><br><small>${priceTxt(p)}</small><br>
-      <span class="qty"><button data-a="less" data-id="${p.id}" aria-label="Menos">${icon('minus')}</button>${q}<button data-a="more" data-id="${p.id}" aria-label="Más">${icon('plus')}</button></span></div>
-      <button class="iconbtn" data-a="del" data-id="${p.id}" aria-label="Quitar">${icon('trash')}</button></div>`).join('')
+    (items.length ? items.map(({ p, q, key, v }) => `<div class="line"><img src="${img(p.foto)}" alt=""><div><b>${esc(p.nombre)}</b><br><small>${v ? esc(v) + ' · ' : ''}${priceTxt(p)}</small><br>
+      <span class="qty"><button data-a="less" data-id="${esc(key)}" aria-label="Menos">${icon('minus')}</button>${q}<button data-a="more" data-id="${esc(key)}" aria-label="Más">${icon('plus')}</button></span></div>
+      <button class="iconbtn" data-a="del" data-id="${esc(key)}" aria-label="Quitar">${icon('trash')}</button></div>`).join('')
       : empty('bag', 'Tu carrito está vacío', 'Sumá productos desde la tienda.', '<a class="btn sm" href="#/catalogo">Ir a la tienda</a>')) + '</div>' +
-    (items.length ? `<div class="dfoot"><div class="sum total"><span>Subtotal</span><span>${money(subtotal(items))}</span></div>
+    (items.length ? `<div class="dfoot"><div class="sum total"><span>Subtotal</span><span>${totalTxt(subtotal(items), items.map(i => i.p.precio))}</span></div>
       ${aConsultar(items) ? '<p style="font-size:.86rem;margin-bottom:10px;color:var(--gris)">Los productos sin precio se cotizan al confirmar.</p>' : ''}
       <a class="btn y w" href="#/checkout" style="margin-top:8px">Finalizar compra</a></div>` : '');
 }
 
 /* ---------- compra por pasos ---------- */
-function totals(items, envio, pago) {
-  const sub = subtotal(items), desc = pago === 'efectivo' ? sub * S().descuentoEfectivo / 100 : 0;
-  const gratis = !!+S().envioGratisDesde && sub >= S().envioGratisDesde;
+function totals(items, envio, pago, codigo = db.cupon) {
+  const sub = subtotal(items), c = cuponPor(codigo), cup = c && !cuponProblema(c, sub) ? c : null;
+  const cdesc = !cup ? 0 : cup.tipo === 'porc' ? sub * cup.valor / 100 : cup.tipo === 'fijo' ? Math.min(sub, cup.valor) : 0;
+  const desc = pago === 'efectivo' ? (sub - cdesc) * S().descuentoEfectivo / 100 : 0;
+  const gratis = cup?.tipo === 'envio' || (!!+S().envioGratisDesde && sub >= S().envioGratisDesde);
   const ship = envio === 'local' || gratis ? 0 : +({ domicilio: S().envioDomicilio, andreani: S().envioAndreani, correo: S().envioCorreo }[envio] || 0);
-  return { sub, desc, ship, total: sub - desc + ship, gratis, cotizarEnvio: envio !== 'local' && !ship && !gratis };
+  return { sub, cup, cdesc, desc, ship, total: sub - cdesc - desc + ship, gratis, cotizarEnvio: envio !== 'local' && !ship && !gratis };
 }
+const nombreLinea = i => i.p.nombre + (i.v ? ` (${i.v})` : '');
 const resumen = (items, envio, pago) => {
   const t = totals(items, envio, pago);
-  return `<h3 style="margin-bottom:12px">Resumen</h3>${items.map(i => `<div class="sum"><span>${i.q} × ${esc(i.p.nombre)}</span><span style="white-space:nowrap">${i.p.precio == null ? 'A consultar' : money(i.p.precio * i.q)}</span></div>`).join('')}
-  <hr style="margin:12px 0;border:0;border-top:1px solid var(--linea)"><div class="sum"><span>Subtotal</span><span>${money(t.sub)}</span></div>${t.desc ? `<div class="sum"><span>Descuento efectivo</span><span>−${money(t.desc)}</span></div>` : ''}
+  return `<h3 style="margin-bottom:12px">Resumen</h3>${items.map(i => `<div class="sum"><span>${i.q} × ${esc(nombreLinea(i))}</span><span style="white-space:nowrap">${i.p.precio == null ? 'A consultar' : money(i.p.precio * i.q)}</span></div>`).join('')}
+  <hr style="margin:12px 0;border:0;border-top:1px solid var(--linea)"><div class="sum"><span>Subtotal</span><span>${totalTxt(t.sub, items.map(i => i.p.precio))}</span></div>${t.cup ? `<div class="sum"><span>Cupón ${esc(t.cup.code)} <button type="button" class="link" data-a="m-sincupon">quitar</button></span><span>${t.cup.tipo === 'envio' ? 'Envío gratis' : '−' + money(t.cdesc)}</span></div>` : ''}${t.desc ? `<div class="sum"><span>Descuento efectivo</span><span>−${money(t.desc)}</span></div>` : ''}
   <div class="sum"><span>Envío</span><span>${envio === 'local' || t.gratis ? 'Sin costo' : t.cotizarEnvio ? 'A cotizar' : money(t.ship)}</span></div>
-  <div class="sum total"><span>Total</span><span>${money(t.total)}</span></div>${aConsultar(items) || t.cotizarEnvio ? '<p class="note" style="margin-top:12px">El total final se confirma antes de cobrar.</p>' : ''}`;
+  <div class="sum total"><span>Total</span><span>${totalTxt(t.total, items.map(i => i.p.precio))}</span></div>${t.cup ? '' : `<form class="cupon-form" data-f="cupon"><input name="codigo" placeholder="¿Tenés un cupón?" aria-label="Código de cupón" required><button class="btn sm g">Aplicar</button></form>`}${aConsultar(items) || t.cotizarEnvio ? '<p class="note" style="margin-top:12px">El total final se confirma antes de cobrar.</p>' : ''}`;
 };
+function pintarResumen() {
+  const f = $('[data-f="pedido"]'); if (f) $('#resumen').innerHTML = resumen(cartItems(), f.envio.value, f.pago.value);
+}
 const PASOS = ['Tus datos', 'Entrega', 'Pago'];
 function checkout() {
-  const items = cartItems(), u = me() || {};
+  const items = cartItems(), u = me() || {}, casa = u.direcciones?.find(d => d.principal);
   const top = phead('Finalizar compra', '', [['Tienda', '#/catalogo'], ['Finalizar compra']]);
   if (!items.length) return top + `<section class="sec"><div class="wrap">${empty('bag', 'Tu carrito está vacío', 'Agregá productos para continuar.', '<a class="btn" href="#/catalogo">Ir a la tienda</a>')}</div></section>`;
   const radios = (name, list) => list.map(([k, t, d], i) => `<label class="opt"><input type="radio" name="${name}" value="${k}" ${i === 0 ? 'checked' : ''}><span><b>${t}</b><small>${d}</small></span></label>`).join('');
@@ -1023,7 +1110,8 @@ function checkout() {
       <div class="f2"><label>Nombre y apellido<input name="nombre" required value="${esc(u.nombre)}"></label><label>Teléfono<input name="tel" type="tel" required value="${esc(u.tel)}"></label></div>
       <button class="btn w">Continuar a la entrega</button></div>
     <div class="step">${radios('envio', [['local', ENVIOS.local, 'Sin costo'], ['domicilio', ENVIOS.domicilio, 'Te lo llevamos'], ['andreani', ENVIOS.andreani, 'Envío a todo el país'], ['correo', ENVIOS.correo, 'Envío a todo el país']])}
-      <div class="f2"><label>Dirección, si es envío<input name="dir" value="${esc(u.dir)}"></label><label>Ciudad y código postal<input name="cp" value="${esc(u.cp)}"></label></div>
+      ${u.direcciones?.length ? `<label>Usar una dirección guardada<select data-guardada>${u.direcciones.map(d => `<option value="${esc(d.id)}" ${d === casa ? 'selected' : ''}>${esc(d.nombre)}: ${esc(d.dir)}</option>`).join('')}</select></label>` : ''}
+      <div class="f2"><label>Dirección, si es envío<input name="dir" value="${esc(casa?.dir ?? u.dir)}"></label><label>Ciudad y código postal<input name="cp" value="${esc(casa?.cp ?? u.cp)}"></label></div>
       <div class="row"><button type="button" class="btn g" data-a="back">Volver</button><button class="btn" style="flex:1">Continuar al pago</button></div></div>
     <div class="step">${radios('pago', [['mp', 'Mercado Pago', 'Se activa en la versión final'], ['efectivo', 'Efectivo', `${+S().descuentoEfectivo}% de descuento`], ['transferencia', 'Transferencia', 'Te pasamos el alias'], ['whatsapp', 'A coordinar', 'Lo vemos por chat']])}
       <label>Aclaraciones<textarea name="notas" rows="2"></textarea></label>
@@ -1036,11 +1124,12 @@ function goStep(f, n) {
   $$('.steps li', f).forEach((s, i) => s.classList.toggle('done', i <= n));
   f.scrollIntoView({ block: 'start' });
 }
-const orderText = o => `Pedido #${o.num} de ${S().nombre}\n${o.items.map(i => `• ${i.q} x ${i.nombre}${i.precio == null ? ' (a consultar)' : ' ' + money(i.precio * i.q)}`).join('\n')}\nEntrega: ${ENVIOS[o.envio]}\nPago: ${PAGOS[o.pago]}\nTotal: ${money(o.total)}\nCliente: ${o.cliente.nombre} (${o.cliente.tel})${o.cliente.dir ? `\nDirección: ${o.cliente.dir} ${o.cliente.cp}` : ''}${o.notas ? '\nNotas: ' + o.notas : ''}`;
-function createOrder(items, d, userId) {
-  const t = totals(items, d.envio, d.pago);
-  const o = { num: db.nextOrder++, fecha: today(), userId, estado: 'Nuevo', envio: d.envio, pago: d.pago, notas: d.notas || '', total: t.total, seguimiento: '',
-    cliente: { nombre: d.nombre, tel: d.tel, dir: d.dir || '', cp: d.cp || '' }, items: items.map(({ p, q }) => ({ id: p.id, nombre: p.nombre, precio: p.precio, q })) };
+const orderText = o => `Pedido #${o.num} de ${S().nombre}\n${o.items.map(i => `• ${i.q} x ${i.nombre}${i.precio == null ? ' (a consultar)' : ' ' + money(i.precio * i.q)}`).join('\n')}\nEntrega: ${ENVIOS[o.envio]}\nPago: ${PAGOS[o.pago]}${o.cupon ? '\nCupón: ' + o.cupon : ''}\nTotal: ${totalTxt(o.total, o.items.map(i => i.precio))}\nCliente: ${o.cliente.nombre} (${o.cliente.tel})${o.cliente.dir ? `\nDirección: ${o.cliente.dir} ${o.cliente.cp}` : ''}${o.notas ? '\nNotas: ' + o.notas : ''}`;
+function createOrder(items, d, userId, codigo = '') {
+  const t = totals(items, d.envio, d.pago, codigo);
+  if (t.cup) t.cup.usados = (t.cup.usados || 0) + 1;
+  const o = { num: db.nextOrder++, fecha: today(), userId, estado: 'Nuevo', envio: d.envio, pago: d.pago, notas: d.notas || '', total: t.total, seguimiento: '', cupon: t.cup?.code || '',
+    cliente: { nombre: d.nombre, tel: d.tel, dir: d.dir || '', cp: d.cp || '' }, items: items.map(({ p, q, v }) => ({ id: p.id, nombre: nombreLinea({ p, v }), precio: p.precio, q, var: v || '' })) };
   items.forEach(({ p, q }) => p.stock = Math.max(0, p.stock - q));
   db.orders.unshift(o); save(); return o;
 }
@@ -1163,33 +1252,16 @@ async function authSubmit(kind, d, f) {
     if (d.pass !== d.pass2) { shake(f); return toast('Las contraseñas no coinciden'); }
     if (user.bloqueado) { otp = null; location.hash = '#/ingresar'; return toast('Esa cuenta está bloqueada. Escribinos desde Contacto.'); }
     user.pass = await hash(user.email + '|' + d.pass); db.session = user.id; save(); otp = null;
-    location.hash = user.rol === 'admin' ? '#/admin' : '#/cuenta'; toast('Contraseña actualizada');
+    location.hash = user.rol === 'cliente' ? '#/cuenta' : '#/admin'; toast('Contraseña actualizada');
   }
 }
 
-/* ---------- mi cuenta ---------- */
-const pedidosLista = list => list.length ? list.map(o => `<div class="msg"><div class="row" style="justify-content:space-between"><h3>Pedido #${o.num}</h3><span>${fdate(o.fecha)}, <b>${money(o.total)}</b></span></div>
-  <p>${o.items.map(i => `${i.q}× ${esc(i.nombre)}`).join(', ')}</p>${o.seguimiento ? `<p>Seguimiento: <b>${esc(o.seguimiento)}</b></p>` : ''}${track(o)}</div>`).join('') : empty('box', 'Todavía no tenés pedidos', 'Cuando compres, vas a ver acá cada paso.', '<a class="btn sm" href="#/catalogo">Ir a la tienda</a>');
-function cuenta(tab = 'pedidos') {
-  const u = me(); if (!u) return ingresar();
-  const favs = visibles().filter(p => u.favs.includes(p.id));
-  const tabs = [['pedidos', 'box', 'Mis pedidos'], ['favoritos', 'heart', 'Favoritos'], ['datos', 'user', 'Mis datos']];
-  const k = tabs.some(t => t[0] === tab) ? tab : 'pedidos';
-  const body = {
-    pedidos: () => pedidosLista(db.orders.filter(o => o.userId === u.id)),
-    favoritos: () => favs.length ? `<div class="grid">${favs.map(card).join('')}</div>` : empty('heart', 'Sin favoritos todavía', 'Tocá el corazón en cualquier producto para guardarlo.', '<a class="btn sm" href="#/catalogo">Ir a la tienda</a>'),
-    datos: () => `<form class="box" data-f="perfil"><div class="f2"><label>Nombre<input name="nombre" required value="${esc(u.nombre)}"></label><label>Teléfono<input name="tel" value="${esc(u.tel)}"></label><label>Dirección<input name="dir" value="${esc(u.dir)}"></label><label>Ciudad y código postal<input name="cp" value="${esc(u.cp)}"></label></div>
-      ${passField('Nueva contraseña, vacío para no cambiarla', 'minlength="6" autocomplete="new-password"')}<div class="row"><button class="btn">Guardar cambios</button></div></form>`
-  };
-  return `<div class="dash"><aside><div class="who"><span class="avatar">${esc(u.nombre[0] || 'P')}</span><div><b>${esc(u.nombre)}</b><small>${esc(u.email)}</small></div></div>
-    <nav>${tabs.map(([t, i, l]) => `<a href="#/cuenta/${t}" class="${k === t ? 'on' : ''}">${icon(i)}${l}</a>`).join('')}${isAdmin() ? `<a href="#/admin">${icon('sliders')}Administración</a>` : ''}<a href="#/salir">${icon('out')}Cerrar sesión</a></nav></aside>
-    <main><h2>${tabs.find(t => t[0] === k)[2]}</h2>${body[k]()}</main></div>`;
-}
 /* ---------- panel: base, resumen, pedidos y caja ---------- */
 const MENU = [
-  ['Ventas', [['resumen', 'grid', 'Resumen'], ['pedidos', 'box', 'Pedidos'], ['nuevo', 'plus', 'Cargar pedido'], ['consultas', 'inbox', 'Consultas']]],
-  ['Catálogo', [['productos', 'bag', 'Productos'], ['categorias', 'dots', 'Departamentos'], ['importar', 'download', 'Importar']]],
-  ['Tienda', [['usuarios', 'users', 'Clientes y usuarios'], ['config', 'sliders', 'Configuración'], ['copia', 'card', 'Copia de seguridad']]]
+  ['Ventas', [['resumen', 'grid', 'Resumen'], ['pedidos', 'box', 'Pedidos'], ['nuevo', 'plus', 'Cargar pedido'], ['consultas', 'inbox', 'Consultas'], ['usuarios', 'users', 'Clientes']]],
+  ['Productos', [['productos', 'bag', 'Productos'], ['categorias', 'dots', 'Departamentos'], ['importar', 'download', 'Importar']]],
+  ['Mi tienda', [['diseno', 'brush', 'Diseño'], ['paginas', 'book', 'Páginas'], ['cupones', 'gift', 'Cupones']]],
+  ['Ajustes', [['equipo', 'users', 'Equipo y permisos'], ['config', 'sliders', 'Configuración'], ['copia', 'card', 'Copia de seguridad']]]
 ];
 const adm = { sheet: null, periodo: 30, estado: '', q: '', vista: 'lista', prodQ: '', prodCat: '', prodEst: '', prodOrden: 'recientes', sel: new Set(), userQ: '', msg: null, msgF: '', posQ: '', posCat: '', pos: {}, cfg: 'tienda', csv: null, foto: null };
 const DAY = 864e5;
@@ -1239,14 +1311,15 @@ function borrarEjemplos() {
 
 /* ---- estructura ---- */
 function admin(tab = 'resumen') {
-  if (!isAdmin()) return ingresar();
+  if (!isStaff()) return ingresar();
   if (db.ejemplos === undefined) { cargarEjemplos(); save(); }
-  const view = { resumen: aResumen, pedidos: aPedidos, nuevo: aNuevo, consultas: aConsultas, productos: aProductos, categorias: aCategorias, importar: aImportar, usuarios: aUsuarios, config: aConfig, copia: aCopia };
-  const k = view[tab] ? tab : 'resumen', title = MENU.flatMap(g => g[1]).find(t => t[0] === k)[2];
-  const nuevos = db.orders.filter(o => o.estado === 'Nuevo'), sinLeer = db.messages.filter(m => !m.leido);
+  const view = { resumen: aResumen, pedidos: aPedidos, nuevo: aNuevo, consultas: aConsultas, productos: aProductos, categorias: aCategorias, importar: aImportar, usuarios: aUsuarios, config: aConfig, copia: aCopia, diseno: aDiseno, paginas: aPaginas, cupones: aCupones, equipo: aEquipo };
+  const menu = MENU.map(([g, items]) => [g, items.filter(t => puede(t[0]))]).filter(g => g[1].length), mias = menu.flatMap(g => g[1]);
+  const k = view[tab] && puede(tab) ? tab : mias[0]?.[0], title = mias.find(t => t[0] === k)?.[2] || 'Panel';
+  const vende = puedeArea('ventas'), nuevos = vende ? db.orders.filter(o => o.estado === 'Nuevo') : [], sinLeer = vende ? db.messages.filter(m => !m.leido) : [];
   const count = { pedidos: nuevos.length, consultas: sinLeer.length }, avisos = nuevos.length + sinLeer.length;
   return `<div class="adm"><aside class="side"><a class="logo" href="#/admin">${logo()}</a>
-    <nav aria-label="Panel">${MENU.map(([g, items]) => `<h4>${g}</h4>${items.map(([t, i, l]) => `<a href="#/admin/${t}" class="${k === t ? 'on' : ''}">${icon(i)}${l}${count[t] ? `<b>${count[t]}</b>` : ''}</a>`).join('')}`).join('')}</nav>
+    <nav aria-label="Panel">${menu.map(([g, items]) => `<h4>${g}</h4>${items.map(([t, i, l]) => `<a href="#/admin/${t}" class="${k === t ? 'on' : ''}">${icon(i)}${l}${count[t] ? `<b>${count[t]}</b>` : ''}</a>`).join('')}`).join('')}</nav>
     <a class="store" href="#/">${icon('store')}Ver la tienda</a></aside><div class="scrim" data-a="ad-nav"></div>
     <div class="main"><header class="topa"><button class="iconbtn menu-a" data-a="ad-nav" aria-label="Menú del panel">${icon('menu')}</button><h1>${title}</h1>
       <div class="gsearch">${find('global', '', 'Buscar pedidos, productos o clientes')}<div class="gres" id="gres"></div></div>
@@ -1255,7 +1328,7 @@ function admin(tab = 'resumen') {
         ${sinLeer.slice(0, 4).map(m => `<a href="#/admin/consultas"><span>${esc(m.motivo)}</span><small>${esc(m.nombre)}, ${ago(m.fecha)}</small></a>`).join('')}
         ${avisos ? '' : '<p>No hay avisos nuevos.</p>'}</div></details>
       <details class="pop"><summary class="iconbtn" aria-label="Tu cuenta"><span class="avatar">${esc(me().nombre[0])}</span></summary><div><h4>${esc(me().nombre)}</h4><p>${esc(me().email)}</p><a href="#/">Ver la tienda</a><a href="#/salir">Cerrar sesión</a></div></details></header>
-    <div class="content">${db.ejemplos ? '<div class="banner"><span>Estás viendo pedidos, clientes y precios de ejemplo para probar el panel.</span><button class="link" data-a="ej-borrar">Borrar ejemplos</button></div>' : ''}${view[k]()}</div></div></div>`;
+    <div class="content">${db.ejemplos ? '<div class="banner"><span>Estás viendo pedidos, clientes y precios de ejemplo para probar el panel.</span><button class="link" data-a="ej-borrar">Borrar ejemplos</button></div>' : ''}${k ? view[k]() : empty('users', 'Sin secciones habilitadas', 'Pedile al dueño que te dé permisos.')}</div></div></div>`;
 }
 
 /* ---- resumen ---- */
@@ -1353,7 +1426,7 @@ function sheetEl() {
 }
 function paintSheet(still) {
   const s = adm.sheet; if (!s) return;
-  const html = { pedido: sheetPedido, producto: sheetProducto, usuario: sheetUsuario, precios: sheetPrecios }[s.type](s.id);
+  const html = { pedido: sheetPedido, producto: sheetProducto, usuario: sheetUsuario, precios: sheetPrecios, cupon: sheetCupon, pagina: sheetPagina, miembro: sheetMiembro }[s.type](s.id);
   if (!html) return closeSheet();
   const d = sheetEl(), y = d.scrollTop; d.innerHTML = html; d.classList.toggle('still', !!still); if (!d.open) d.showModal(); d.scrollTop = still ? y : 0;
 }
@@ -1369,7 +1442,7 @@ function posGrid() {
 }
 const posLines = () => posItems().length ? `<ul class="lines">${posItems().map(({ p, q }) => `<li><img src="${img(p.foto)}" alt=""><span>${esc(p.nombre)}<small>${priceTxt(p)}</small></span><div class="step-n"><button type="button" data-a="pos-less" data-id="${p.id}" aria-label="Uno menos">${icon('minus')}</button><b>${q}</b><button type="button" data-a="pos-add" data-id="${p.id}" aria-label="Uno más">${icon('plus')}</button></div></li>`).join('')}</ul>` : '<p class="muted">Tocá un producto para sumarlo al pedido.</p>';
 function posTotal(envio = 'local', pago = 'efectivo') {
-  const t = totals(posItems(), envio, pago);
+  const t = totals(posItems(), envio, pago, '');
   return `<div class="sum"><span>Subtotal</span><span>${money(t.sub)}</span></div>${t.desc ? `<div class="sum"><span>Descuento efectivo</span><span>−${money(t.desc)}</span></div>` : ''}<div class="sum"><span>Envío</span><span>${money(t.ship)}</span></div><div class="sum total"><span>Total</span><span>${money(t.total)}</span></div>`;
 }
 function paintTicket() { const f = $('form[data-f="a-pedido"]'); if (!f) return; $('#pos-lines').innerHTML = posLines(); $('#pos-total').innerHTML = posTotal(f.elements.envio.value, f.elements.pago.value); }
@@ -1405,13 +1478,17 @@ const aProductos = () => `<div class="tools">${find('prod', adm.prodQ, 'Buscar p
   <select data-c="f-orden" aria-label="Orden">${opts({ recientes: 'Orden del catálogo', nombre: 'Por nombre', precio: 'Mayor precio', stock: 'Menor stock' }, adm.prodOrden)}</select>
   <button class="btn sm g" data-a="p-precios">Ajustar precios</button><button class="btn sm g" data-a="p-csv">${icon('download')}Exportar</button><button class="btn sm" data-a="p-edit" data-id="0">${icon('plus')}Nuevo producto</button></div>
   <div id="plist">${listaProductos()}</div>`;
+const fotosEdit = p => (adm.fotos ?? p?.fotos ?? []).map((f, i) => `<button type="button" data-a="p-foto-x" data-v="${i}" aria-label="Quitar foto ${i + 1}"><img src="${img(f)}" alt="">${icon('x')}</button>`).join('');
+const leerVariantes = t => String(t || '').split('\n').map(l => { const [n, ...r] = l.split(':'); return { nombre: clean(n, 20).replace(/[~,]/g, ''), valores: r.join(':').split(',').map(x => clean(x, 30).replace(/~/g, '')).filter(Boolean).slice(0, 12) }; }).filter(v => v.nombre && v.valores.length).slice(0, 3);
 function sheetProducto(id) {
   const p = prod(id) || { id: 0, nombre: '', categoria: db.categories[0], precio: null, stock: 1, descripcion: '', visible: true, destacado: false, foto: 'logo' };
   return `${shead(p.id ? 'Editar producto' : 'Nuevo producto')}<form data-f="a-producto" class="sform"><div class="sb"><input type="hidden" name="id" value="${p.id}">
     <label class="dropz"><img id="foto-prev" src="${adm.foto || img(p.foto)}" alt=""><span>${icon('camera')}Elegir o arrastrar una foto</span><input type="file" accept="image/*" data-c="foto"></label>
     <label>Nombre<input name="nombre" required maxlength="80" value="${esc(p.nombre)}"></label>
     <label>Departamento<select name="categoria">${opts(same(db.categories), p.categoria)}</select></label>
-    <div class="f2"><label>Precio, vacío para consultar<input name="precio" type="number" min="0" value="${p.precio ?? ''}"></label><label>Stock<input name="stock" type="number" min="0" required value="${p.stock}"></label></div>
+    <div class="f2"><label>Precio, vacío para consultar<input name="precio" type="number" min="0" value="${p.precio ?? ''}"></label><label>Precio anterior, para mostrar oferta<input name="antes" type="number" min="0" value="${p.antes || ''}"></label><label>Stock<input name="stock" type="number" min="0" required value="${p.stock}"></label></div>
+    <label>Opciones para elegir, una por renglón<textarea name="variantes" rows="2" placeholder="Color: Rojo, Azul, Verde">${esc((p.variantes || []).map(v => v.nombre + ': ' + v.valores.join(', ')).join('\n'))}</textarea></label>
+    <div class="masfotos"><label class="dropz"><span>${icon('camera')}Sumar más fotos (hasta 4)</span><input type="file" accept="image/*" multiple data-c="fotos"></label><div class="minis" id="fotos-prev">${fotosEdit(p)}</div></div>
     <label>Descripción<textarea name="descripcion" rows="4">${esc(p.descripcion)}</textarea></label>
     <label class="swl"><span class="sw"><input type="checkbox" name="visible" ${p.visible ? 'checked' : ''}><i></i></span>Publicado en la tienda</label>
     <label class="swl"><span class="sw"><input type="checkbox" name="destacado" ${p.destacado ? 'checked' : ''}><i></i></span>Destacado en la portada</label></div>
@@ -1443,7 +1520,7 @@ const aCategorias = () => `<form class="tools" data-f="a-categoria"><input name=
 /* ---------- clientes y usuarios ---------- */
 function listaUsuarios() {
   const q = adm.userQ.trim().toLowerCase(), list = db.users.filter(u => `${u.nombre} ${u.email} ${u.tel || ''}`.toLowerCase().includes(q));
-  return list.length ? table(['Nombre', '<span class="wide-only">Email</span>', 'Rol', 'Pedidos', 'Total comprado', 'Estado'], list.map(u => { const o = userOrders(u.id); return `<tr class="click" tabindex="0" data-a="u-open" data-id="${esc(u.id)}"><td><div class="who-p"><span class="avatar">${esc(u.nombre[0] || '?')}</span><span><b>${esc(u.nombre)}</b><small>${esc(u.tel)}</small></span></div></td><td><span class="wide-only">${esc(u.email)}</span></td><td>${u.rol === 'admin' ? 'Administrador' : 'Cliente'}</td><td>${o.length}</td><td>${money(suma(o))}</td><td><span class="pill ${u.bloqueado ? 'x' : 'ok'}">${u.bloqueado ? 'Bloqueado' : 'Activo'}</span></td></tr>`; }).join(''), 't-usr') : empty('users', 'Nadie con ese dato', 'Probá con otro nombre, email o teléfono.');
+  return list.length ? table(['Nombre', '<span class="wide-only">Email</span>', 'Rol', 'Pedidos', 'Total comprado', 'Estado'], list.map(u => { const o = userOrders(u.id); return `<tr class="click" tabindex="0" data-a="u-open" data-id="${esc(u.id)}"><td><div class="who-p"><span class="avatar">${esc(u.nombre[0] || '?')}</span><span><b>${esc(u.nombre)}</b><small>${esc(u.tel)}</small></span></div></td><td><span class="wide-only">${esc(u.email)}</span></td><td>${ROLES[u.rol] || 'Cliente'}</td><td>${o.length}</td><td>${money(suma(o))}</td><td><span class="pill ${u.bloqueado ? 'x' : 'ok'}">${u.bloqueado ? 'Bloqueado' : 'Activo'}</span></td></tr>`; }).join(''), 't-usr') : empty('users', 'Nadie con ese dato', 'Probá con otro nombre, email o teléfono.');
 }
 const aUsuarios = () => `<div class="tools">${find('users', adm.userQ, 'Buscar por nombre, email o teléfono')}<button class="btn sm g" data-a="u-csv">${icon('download')}Exportar</button><button class="btn sm" data-a="u-open" data-id="">${icon('plus')}Nuevo usuario</button></div><div id="ulist">${listaUsuarios()}</div>`;
 function sheetUsuario(id) {
@@ -1453,7 +1530,8 @@ function sheetUsuario(id) {
   return `${shead(u.id ? esc(u.nombre) : 'Nuevo usuario', u.id ? `<p>Alta el ${fdate(u.creado)}, ${o.length} ${o.length === 1 ? 'pedido' : 'pedidos'}, ${money(suma(o))}</p>` : '')}<form data-f="a-usuario" class="sform"><div class="sb"><input type="hidden" name="id" value="${esc(u.id)}">
     <label>Nombre<input name="nombre" required maxlength="60" value="${esc(u.nombre)}"></label>
     <label>Email<input name="email" type="email" required value="${esc(u.email)}" ${u.id ? 'readonly' : ''}></label>
-    <div class="f2"><label>Teléfono<input name="tel" value="${esc(u.tel)}"></label><label>Rol<select name="rol" ${yo ? 'disabled' : ''}>${opts({ cliente: 'Cliente', admin: 'Administrador' }, u.rol)}</select></label></div>
+    <div class="f2"><label>Teléfono<input name="tel" value="${esc(u.tel)}"></label><label>Tipo de cuenta<select name="rol" ${yo || me().rol !== 'admin' ? 'disabled' : ''}>${opts(ROLES, u.rol)}</select></label></div>
+    <label>Nota interna, el cliente no la ve<textarea name="nota" rows="2">${esc(u.nota)}</textarea></label>
     <div class="f2"><label>Dirección<input name="dir" value="${esc(u.dir)}"></label><label>Ciudad y CP<input name="cp" value="${esc(u.cp)}"></label></div>
     <label>${u.id ? 'Nueva contraseña, vacío para no cambiarla' : 'Contraseña, mínimo 6 caracteres'}<input name="pass" type="password" minlength="6" autocomplete="new-password" ${u.id ? '' : 'required'}></label>
     ${yo ? '' : `<label class="swl"><span class="sw"><input type="checkbox" name="activo" ${u.bloqueado ? '' : 'checked'}><i></i></span>Puede ingresar a su cuenta</label>`}
@@ -1476,8 +1554,7 @@ function aConsultas() {
 
 /* ---------- configuración ---------- */
 const CFG = [
-  ['tienda', 'Tienda', [['nombre', 'Nombre de la tienda'], ['bajada', 'Bajada'], ['aviso', 'Aviso de la barra superior']]],
-  ['portada', 'Portada', [['heroTitulo', 'Título de portada'], ['heroTexto', 'Texto de portada', 'area']]],
+  ['tienda', 'Tienda', [['nombre', 'Nombre de la tienda'], ['bajada', 'Bajada']]],
   ['contacto', 'Contacto', [['whatsapp', 'WhatsApp con código de país, por ejemplo 549353…'], ['instagram', 'Usuario de Instagram'], ['direccion', 'Dirección'], ['horarios', 'Horarios']]],
   ['ventas', 'Pagos y envíos', [['aliasTransferencia', 'Alias para transferencias'], ['descuentoEfectivo', '% de descuento en efectivo', 'num'], ['envioDomicilio', 'Cadetería en $, 0 a cotizar', 'num'], ['envioAndreani', 'Andreani en $, 0 a cotizar', 'num'], ['envioCorreo', 'Correo Argentino en $, 0 a cotizar', 'num'], ['envioGratisDesde', 'Envío gratis desde $, 0 sin envío gratis', 'num']]],
   ['apps', 'Integraciones', []]
@@ -1520,16 +1597,20 @@ function restaurar(text) {
     d.messages = (d.messages || []).map(m => ({ ...m, id: +m.id }));
     d.categories = (d.categories || []).map(c => clean(c, 40)).filter(Boolean);
     d.catMeta = Object.fromEntries(Object.entries(d.catMeta || {}).map(([k, m]) => [clean(k, 40), { c: /^#[0-9a-f]{6}$/i.test(m.c) ? m.c : '#123f35', i: ICONS[m.i] ? m.i : 'spark', f: String(m.f).replace(/[^\w-]/g, ''), d: clean(m.d) }]));
-    d.users = d.users.map(u => ({ ...u, id: String(u.id).replace(/[^\w-]/g, ''), nombre: String(u.nombre || ''), favs: (u.favs || []).map(Number), pass: db.users.find(x => x.email === u.email)?.pass }));
+    d.users = d.users.map(u => ({ ...u, id: String(u.id).replace(/[^\w-]/g, ''), nombre: String(u.nombre || ''), rol: ROLES[u.rol] ? u.rol : 'cliente', permisos: PERMISOS.map(p => p[0]).filter(k => u.permisos?.includes?.(k)), direcciones: (u.direcciones || []).map(x => ({ ...x, id: idLimpio(x.id) })), favs: (u.favs || []).map(Number), pass: db.users.find(x => x.email === u.email)?.pass }));
+    d.products.forEach(p => { p.antes = +p.antes || null; p.variantes = leerVariantes((Array.isArray(p.variantes) ? p.variantes : []).map(v => v.nombre + ': ' + (v.valores || []).join(', ')).join('\n')); p.fotos = (Array.isArray(p.fotos) ? p.fotos : []).map(String); });
+    d.orders.forEach(o => o.items.forEach(i => { i.var = String(i.var || '').replace(/~/g, ''); }));
+    if (d.cupones) d.cupones = d.cupones.map(c => ({ ...c, code: String(c.code).toUpperCase().replace(/[^A-Z0-9_-]/g, ''), valor: +c.valor || 0, minimo: +c.minimo || 0, usos: +c.usos || 0, usados: +c.usados || 0 }));
+    if (d.paginas) d.paginas = d.paginas.map(p => ({ ...p, id: idLimpio(p.id), slug: aSlug(p.slug), titulo: clean(p.titulo) }));
     db = { ...seed(), ...d, session: db.session }; if (!me()) db.session = null;
     save(); redraw(); toast('Copia restaurada');
   } catch (e) { toast('Ese archivo no es una copia válida'); }
 }
 
 /* ---------- acciones del panel ---------- */
-const shrink = file => new Promise((res, rej) => {
+const shrink = (file, max = 700, tipo = 'image/jpeg') => new Promise((res, rej) => {
   const i = new Image(), url = URL.createObjectURL(file);
-  i.onload = () => { const k = Math.min(1, 700 / Math.max(i.width, i.height)), c = document.createElement('canvas'); c.width = i.width * k; c.height = i.height * k; c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', .75)); };
+  i.onload = () => { const k = Math.min(1, max / Math.max(i.width, i.height)), c = document.createElement('canvas'); c.width = i.width * k; c.height = i.height * k; c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); URL.revokeObjectURL(url); res(c.toDataURL(tipo, .75)); };
   i.onerror = rej; i.src = url;
 });
 const nuevoId = () => Math.max(0, ...db.products.map(p => p.id)) + 1;
@@ -1541,7 +1622,7 @@ function renombrar(i, nombre) {
   db.categories[i] = n; db.products.forEach(p => { if (p.categoria === old) p.categoria = n; });
 }
 function adminAction(act, id, v) {
-  if (!isAdmin()) return;
+  if (!isStaff() || (areaDe(act) && !puedeArea(areaDe(act)))) return;
   const o = db.orders.find(x => x.num === +id), p = prod(id);
   switch (act) {
     case 'ad-nav': return $('.adm').classList.toggle('open');
@@ -1557,7 +1638,8 @@ function adminAction(act, id, v) {
     case 'o-csv': return download('pedidos-panda.csv', toCsv([['Pedido', 'Fecha', 'Cliente', 'Teléfono', 'Productos', 'Entrega', 'Pago', 'Total', 'Estado'], ...pedidosFiltrados().map(x => [x.num, fdate(x.fecha), x.cliente.nombre, x.cliente.tel, x.items.map(i => `${i.q}x ${i.nombre}`).join(', '), ENVIOS[x.envio], PAGOS[x.pago], Math.round(x.total), x.estado])]));
     case 'pos-add': { if (!p) return; adm.pos[p.id] = Math.min(p.stock, (adm.pos[p.id] || 0) + 1); return paintTicket(); }
     case 'pos-less': adm.pos[id] > 1 ? adm.pos[id]-- : delete adm.pos[id]; return paintTicket();
-    case 'p-edit': adm.foto = null; return openSheet('producto', +id);
+    case 'p-edit': adm.foto = null; adm.fotos = null; return openSheet('producto', +id);
+    case 'p-foto-x': { const actual = prod($('[data-f="a-producto"] [name=id]').value); adm.fotos = [...(adm.fotos ?? actual?.fotos ?? [])]; adm.fotos.splice(+v, 1); $('#fotos-prev').innerHTML = fotosEdit(actual); return; }
     case 'p-precios': return openSheet('precios');
     case 'p-del': if (!confirm(`¿Borrar "${p.nombre}"?`)) return; db.products = db.products.filter(x => x !== p); adm.sel.delete(p.id); break;
     case 'p-stock': p.stock = Math.max(0, p.stock + +v); break;
@@ -1571,7 +1653,7 @@ function adminAction(act, id, v) {
     case 'c-up': case 'c-down': { const i = +v, j = i + (act === 'c-up' ? -1 : 1); [db.categories[i], db.categories[j]] = [db.categories[j], db.categories[i]]; break; }
     case 'c-del': { const c = db.categories[+id]; if (db.products.some(x => x.categoria === c)) return toast('Primero mové los productos de ese departamento'); if (!confirm(`¿Borrar "${c}"?`)) return; db.categories.splice(+id, 1); break; }
     case 'u-open': return openSheet('usuario', id);
-    case 'u-del': if (!confirm('¿Borrar este usuario?')) return; db.users = db.users.filter(u => u.id !== id); save(); return closeSheet();
+    case 'u-del': if (me().rol !== 'admin' && db.users.find(u => u.id === id)?.rol !== 'cliente') return toast('Solo el dueño puede borrar esa cuenta'); if (!confirm('¿Borrar este usuario?')) return; db.users = db.users.filter(u => u.id !== id); save(); return closeSheet();
     case 'u-csv': return download('usuarios-panda.csv', toCsv([['Nombre', 'Email', 'Teléfono', 'Rol', 'Pedidos', 'Total'], ...db.users.map(u => [u.nombre, u.email, u.tel || '', u.rol, userOrders(u.id).length, Math.round(suma(userOrders(u.id)))])]));
     case 'm-open': { adm.msg = +id; db.messages.find(m => m.id === +id).leido = true; break; }
     case 'm-close': adm.msg = null; return refresh();
@@ -1586,12 +1668,12 @@ function adminAction(act, id, v) {
     case 'ej-cargar': cargarEjemplos(); save(); redraw(); return toast('Ejemplos cargados');
     case 'export': return download('panda-copia.json', JSON.stringify({ ...db, session: null, cart: {}, users: db.users.map(({ pass, ...u }) => u) }, null, 2), 'application/json');
     case 'reset': if (!confirm('Se borran los cambios hechos en este navegador. ¿Seguir?')) return; db = seed(); save(); location.hash = '#/'; return;
-    default: return;
+    default: return gestionAction(act, id, v);
   }
   save(); redraw();
 }
 async function adminChange(el) {
-  const c = el.dataset?.c; if (!c || !isAdmin()) return;
+  const c = el.dataset?.c; if (!c || !isStaff()) return;
   const id = el.dataset.id, o = db.orders.find(x => x.num === +id), p = prod(id);
   const quieto = () => { save(); toast('Guardado'); };
   switch (c) {
@@ -1607,6 +1689,8 @@ async function adminChange(el) {
     case 'f-cat': case 'f-est': case 'f-orden': adm[{ 'f-cat': 'prodCat', 'f-est': 'prodEst', 'f-orden': 'prodOrden' }[c]] = el.value; $('#plist').innerHTML = listaProductos(); return;
     case 'cat-name': renombrar(+id, el.value); break;
     case 'cat-desc': { const n = db.categories[+id]; (db.catMeta ||= {})[n] = { ...dept(n), d: clean(el.value) }; return quieto(); }
+    case 'cup-activo': if (puedeArea('marketing')) { cuponPor(id).activo = el.checked; return quieto(); } return;
+    case 'fotos': try { const actual = prod($('[data-f="a-producto"] [name=id]').value), nuevas = await Promise.all([...el.files].map(f => shrink(f))); adm.fotos = [...(adm.fotos ?? actual?.fotos ?? []), ...nuevas].slice(0, 4); $('#fotos-prev').innerHTML = fotosEdit(actual); } catch (e) { toast('No se pudo leer la imagen'); } return;
     case 'pos-cat': adm.posCat = el.value; $('#pos-grid').innerHTML = posGrid(); return;
     case 'pos-calc': return paintTicket();
     case 'pos-cliente': { const u = db.users.find(x => x.nombre === el.value), f = el.form; if (u) { f.elements.tel.value = u.tel || ''; f.elements.dir.value = u.dir || ''; f.elements.cp.value = u.cp || ''; } return; }
@@ -1618,9 +1702,11 @@ async function adminChange(el) {
   save(); redraw(); toast('Guardado');
 }
 async function adminSubmit(kind, d, f) {
-  if (!isAdmin()) return;
+  if (!isStaff() || await gestionSubmit(kind, d)) return;
+  const area = { 'a-producto': 'catalogo', 'a-precios': 'catalogo', 'a-categoria': 'catalogo', 'a-config': 'duenio', 'a-respuesta': 'ventas', 'a-pedido': 'ventas', 'a-usuario': 'ventas' }[kind];
+  if (area && !puedeArea(area)) return;
   if (kind === 'a-producto') {
-    const p = prod(d.id), data = { nombre: clean(d.nombre, 80), categoria: d.categoria, precio: d.precio === '' ? null : +d.precio, stock: +d.stock, descripcion: d.descripcion, visible: !!d.visible, destacado: !!d.destacado, foto: adm.foto || p?.foto || 'logo' };
+    const p = prod(d.id), data = { nombre: clean(d.nombre, 80), categoria: d.categoria, precio: d.precio === '' ? null : +d.precio, stock: +d.stock, descripcion: d.descripcion, visible: !!d.visible, destacado: !!d.destacado, foto: adm.foto || p?.foto || 'logo', antes: +d.antes || null, variantes: leerVariantes(d.variantes), fotos: adm.fotos ?? p?.fotos ?? [] };
     if (!data.nombre) return toast('Poné un nombre');
     if (p) Object.assign(p, data); else db.products.unshift({ id: nuevoId(), ...data });
     save(); closeSheet(); return toast('Producto guardado');
@@ -1631,19 +1717,20 @@ async function adminSubmit(kind, d, f) {
   }
   if (kind === 'a-usuario') {
     const email = d.email.trim().toLowerCase(); let u = db.users.find(x => x.id === d.id);
+    if (u && u.rol !== 'cliente' && me().rol !== 'admin') return toast('Solo el dueño puede cambiar esa cuenta');
     if (!u) {
       if (db.users.some(x => x.email === email)) return toast('Ese email ya tiene cuenta');
       u = { id: 'u' + Date.now(), email, rol: 'cliente', creado: today(), favs: [] }; db.users.push(u);
     }
-    Object.assign(u, { nombre: d.nombre.trim(), tel: d.tel, dir: d.dir, cp: d.cp });
-    if (u.id !== db.session) { u.rol = d.rol; u.bloqueado = !d.activo; }
+    Object.assign(u, { nombre: d.nombre.trim(), tel: d.tel, dir: d.dir, cp: d.cp, nota: d.nota });
+    if (u.id !== db.session) { if (me().rol === 'admin') u.rol = d.rol; u.bloqueado = !d.activo; }
     if (d.pass) u.pass = await hash(u.email + '|' + d.pass);
     save(); closeSheet(); return toast('Usuario guardado');
   }
   if (kind === 'a-categoria') { const n = clean(d.nombre, 40); if (!n) return; if (db.categories.includes(n)) return toast('Ya existe'); db.categories.push(n); }
   else if (kind === 'a-config') { Object.assign(db.settings, d); NUMS.forEach(k => db.settings[k] = Math.max(0, +d[k] || 0)); }
   else if (kind === 'a-respuesta') {
-    const m = db.messages.find(x => x.id === +d.id); m.respondido = today(); save();
+    const m = db.messages.find(x => x.id === +d.id); m.respondido = today(); m.respuesta = d.texto; save();
     window.open(f.dataset.via === 'mail' ? `mailto:${encodeURIComponent(m.email)}?subject=${encodeURIComponent(m.motivo)}&body=${encodeURIComponent(d.texto)}` : waTo(m.tel, d.texto), '_blank', 'noopener');
     return refresh();
   } else if (kind === 'a-pedido') {
@@ -1657,7 +1744,7 @@ async function adminSubmit(kind, d, f) {
 
 /* ---------- eventos propios del panel ---------- */
 document.addEventListener('input', e => {
-  const t = e.target, k = t.dataset?.s; if (!k || !isAdmin()) return;
+  const t = e.target, k = t.dataset?.s; if (!k || !isStaff()) return;
   if (k === 'pedidos') { adm.q = t.value; $('#olist').innerHTML = listaPedidos(); }
   else if (k === 'prod') { adm.prodQ = t.value; $('#plist').innerHTML = listaProductos(); }
   else if (k === 'users') { adm.userQ = t.value; $('#ulist').innerHTML = listaUsuarios(); }
@@ -1665,10 +1752,11 @@ document.addEventListener('input', e => {
   else if (k === 'precios') $('#previa').innerHTML = previa(Object.fromEntries(new FormData(t.form)));
   else if (k === 'global') {
     const q = t.value.trim().toLowerCase(), has = s => s.toLowerCase().includes(q);
+    const de = (area, lista) => puedeArea(area) ? lista : [];
     const res = q.length < 2 ? [] : [
-      ...db.orders.filter(o => has(`#${o.num} ${o.cliente.nombre}`)).slice(0, 4).map(o => ['o-open', o.num, `Pedido #${o.num}`, o.cliente.nombre]),
-      ...db.products.filter(p => has(p.nombre)).slice(0, 4).map(p => ['p-edit', p.id, p.nombre, 'Producto']),
-      ...db.users.filter(u => has(`${u.nombre} ${u.email}`)).slice(0, 3).map(u => ['u-open', u.id, u.nombre, u.email])];
+      ...de('ventas', db.orders).filter(o => has(`#${o.num} ${o.cliente.nombre}`)).slice(0, 4).map(o => ['o-open', o.num, `Pedido #${o.num}`, o.cliente.nombre]),
+      ...de('catalogo', db.products).filter(p => has(p.nombre)).slice(0, 4).map(p => ['p-edit', p.id, p.nombre, 'Producto']),
+      ...de('ventas', db.users).filter(u => has(`${u.nombre} ${u.email}`)).slice(0, 3).map(u => ['u-open', u.id, u.nombre, u.email])];
     $('#gres').innerHTML = q.length < 2 ? '' : res.length ? res.map(([a, id, t1, t2]) => `<button type="button" data-a="${a}" data-id="${esc(id)}"><span>${esc(t1)}</span><small>${esc(t2)}</small></button>`).join('') : '<p>Sin resultados.</p>';
   }
 });
@@ -1683,7 +1771,7 @@ document.addEventListener('dragover', e => { const col = e.target.closest?.('[da
 document.addEventListener('drop', e => {
   const col = e.target.closest?.('[data-col]'), zone = e.target.closest?.('.dropz');
   if (zone) { e.preventDefault(); const input = $('input', zone); input.files = e.dataTransfer.files; adminChange(input); return; }
-  if (!col || !isAdmin()) return;
+  if (!col || !puedeArea('ventas')) return;
   e.preventDefault(); const o = db.orders.find(x => x.num === +e.dataTransfer.getData('text/plain'));
   if (o) { setEstado(o, col.dataset.col); save(); refresh(); toast(`Pedido #${o.num}: ${o.estado}`); }
 });
@@ -2198,6 +2286,7 @@ function paginasDelSitio() {
     ['Escuelas e instituciones', '#/instituciones', instituciones],
     ...AYUDA.map(([s, t]) => ['Ayuda › ' + t, '#/ayuda/' + s, () => ayuda(s)]),
     ['Contacto', '#/contacto', contacto],
+    ...db.paginas.filter(p => p.publicada).map(p => [p.titulo, '#/p/' + p.slug, () => pagina(p.slug)]),
     ['Inicio', '#/', home]
   ];
 }
@@ -2312,15 +2401,465 @@ document.addEventListener('click', e => {
   if (t) { Object.assign(filtro, { q: t.dataset.todos, cat: '', precio: false, stock: false }); $('#search').close(); if (location.hash === '#/catalogo') render(); else location.hash = '#/catalogo'; }
 });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'sq') { e.preventDefault(); $('#sr a.res')?.click(); } });
+/* ---------- diseño de la tienda: temas, colores, letra, portada y secciones ---------- */
+const TEMAS = [
+  ['Panda', '#123f35', '#f7c515', '#f6f6f3'], ['Océano', '#0f3b66', '#ffb703', '#f4f7fa'], ['Uva', '#46246b', '#ffd166', '#f8f6fb'],
+  ['Cereza', '#7a1f3d', '#ffc2d1', '#fbf7f8'], ['Carbón', '#232326', '#ff9f1c', '#f5f5f4'], ['Bosque', '#2d4a22', '#c5e063', '#f6f8f2']
+];
+// [clave, nombre, títulos, textos, familias de Google Fonts]
+const FUENTES = [
+  ['panda', 'Panda', "'Bricolage Grotesque'", "'Atkinson Hyperlegible Next'", ''],
+  ['redonda', 'Redondeada', "'Fredoka'", "'Nunito'", 'family=Fredoka:wght@500;700&family=Nunito:wght@400;600;700'],
+  ['editorial', 'Editorial', "'Lora'", "'Source Sans 3'", 'family=Lora:wght@500;700&family=Source+Sans+3:wght@400;600;700'],
+  ['geometrica', 'Geométrica', "'Sora'", "'Figtree'", 'family=Sora:wght@500;700;800&family=Figtree:wght@400;600;700'],
+  ['lectura', 'Lectura fácil', "'Lexend'", "'Lexend'", 'family=Lexend:wght@400;600;700']
+];
+const BORDES = { rectos: ['0px', '0px', '0px', '0px'], suaves: ['5px', '6px', '8px', '6px'], redondos: ['12px', '14px', '18px', '99px'] };
+const FOTOS_TAM = { grandes: '300px', medianas: '250px', chicas: '190px' };
+const SECCIONES = {
+  perks: 'Beneficios', cuaderno: 'Cuaderno que se escribe', departamentos: 'Departamentos', paravos: 'Para vos (según cada cliente)', destacados: 'Productos destacados',
+  juguetes: 'Caja de juguetes', braille: 'Tu nombre en braille', produccion: 'Producción propia', impresora: 'Impresora 3D',
+  local: 'Fotos del local', instituciones: 'Escuelas e instituciones', visita: 'Horarios y ubicación'
+};
+const DISENO_DEF = {
+  principal: '#123f35', acento: '#f7c515', fondo: '#f6f6f3', fuente: 'panda', bordes: 'suaves', tamFoto: 'medianas', formaFoto: '1',
+  logo: '', portada: '', boton1: 'Ver la tienda', boton2: 'Material adaptado', avisos: null, mascota: true, intro: true,
+  menu: { adaptados: true, nosotros: true, ayuda: true, contacto: true }, secciones: [], propios: []
+};
+const HEX = /^#[0-9a-f]{6}$/i;
+const idLimpio = v => String(v ?? '').replace(/[^\w-]/g, '');
+const linkSeguro = l => /^(#\/|https:\/\/)/.test(String(l ?? '')) ? l : '#/catalogo';
+
+function disenoDe(s = db.settings) {
+  const g = s.diseno || {}, d = { ...DISENO_DEF, ...g, menu: { ...DISENO_DEF.menu, ...g.menu } };
+  d.propios = (Array.isArray(g.propios) ? g.propios : []).map(b => ({ ...b, id: idLimpio(b.id) }));
+  const validas = new Set([...Object.keys(SECCIONES), ...d.propios.map(b => 'x-' + b.id)]);
+  const lista = (Array.isArray(g.secciones) ? g.secciones : []).filter(x => validas.has(x.k)).map(x => ({ k: x.k, ver: !!x.ver }));
+  validas.forEach(k => { if (!lista.some(x => x.k === k)) lista.push({ k, ver: true }); });
+  // la primera vez se respeta el orden de la lista de secciones
+  d.secciones = g.secciones?.length ? lista : [...Object.keys(SECCIONES)].map(k => ({ k, ver: true }));
+  return d;
+}
+const avisosDe = d => (d.avisos ?? [S().aviso, 'Retiro en el local sin costo', 'Material adaptado de fabricación propia'].join('\n')).split('\n').map(x => x.trim()).filter(Boolean);
+
+/* ---- colores: se corrigen solos para que el texto siempre se lea ---- */
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mezclar = (a, b, t) => '#' + rgb(a).map((v, i) => Math.round(v + (rgb(b)[i] - v) * t).toString(16).padStart(2, '0')).join('');
+const luz = h => rgb(h).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }).reduce((a, v, i) => a + v * [.2126, .7152, .0722][i], 0);
+const contraste = (a, b) => (Math.max(luz(a), luz(b)) + .05) / (Math.min(luz(a), luz(b)) + .05);
+function hastaQueSeLea(color, contra, minimo, hacia) {
+  for (let i = 0; i < 30 && contraste(color, contra) < minimo; i++) color = mezclar(color, hacia, .08);
+  return color;
+}
+function colores(d) {
+  const ok = (v, def) => HEX.test(v) ? v.toLowerCase() : def;
+  const pedido = ok(d.principal, DISENO_DEF.principal), principal = hastaQueSeLea(pedido, '#ffffff', 6, '#000000');
+  return { pedido, principal, oscuro: mezclar(principal, '#000000', .22), acento: ok(d.acento, DISENO_DEF.acento), fondo: hastaQueSeLea(ok(d.fondo, DISENO_DEF.fondo), '#55615d', 5.2, '#ffffff') };
+}
+function aplicarDiseno(d = disenoDe()) {
+  const c = colores(d), f = FUENTES.find(x => x[0] === d.fuente) || FUENTES[0], b = BORDES[d.bordes] || BORDES.suaves;
+  const vars = {
+    '--pizarra': c.principal, '--pizarra-2': c.oscuro, '--sol': c.acento, '--sol-2': mezclar(c.acento, '#000000', .2), '--nube': c.fondo,
+    '--menta': mezclar(c.principal, '#ffffff', .88), '--claro-0': mezclar(c.principal, '#ffffff', .9), '--claro-1': mezclar(c.principal, '#ffffff', .8), '--claro-2': mezclar(c.principal, '#ffffff', .72),
+    '--sobre-sol': contraste(c.acento, '#17211e') >= contraste(c.acento, '#ffffff') ? '#17211e' : '#ffffff', '--sol-txt': hastaQueSeLea(c.acento, c.oscuro, 4.5, '#ffffff'),
+    '--display': `${f[2]},system-ui,sans-serif`, '--text': `${f[3]},system-ui,sans-serif`,
+    '--r-s': b[0], '--r-m': b[1], '--r-l': b[2], '--r-btn': b[3], '--foto': d.formaFoto === '4/5' ? '4/5' : '1', '--prod-min': FOTOS_TAM[d.tamFoto] || FOTOS_TAM.medianas
+  };
+  Object.entries(vars).forEach(([k, v]) => document.documentElement.style.setProperty(k, v));
+  if (f[4] && !document.getElementById('f-' + f[0])) document.head.append(Object.assign(document.createElement('link'), { id: 'f-' + f[0], rel: 'stylesheet', href: `https://fonts.googleapis.com/css2?${f[4]}&display=swap` }));
+}
+
+/* ---- editor ---- */
+const borradorNuevo = () => structuredClone({ heroTitulo: S().heroTitulo, heroTexto: S().heroTexto, diseno: disenoDe() });
+const sinPublicar = () => JSON.stringify(adm.borrador) !== JSON.stringify(borradorNuevo());
+const nombreSeccion = (k, d) => SECCIONES[k] || d.propios.find(b => 'x-' + b.id === k)?.titulo || 'Bloque nuevo';
+const grupo = (k, titulo, cuerpo) => `<details class="grupo" data-g="${k}" ${adm.grupo === k ? 'open' : ''}><summary>${titulo}${icon('chev')}</summary><div>${cuerpo}</div></details>`;
+const campo = (k, texto, valor, attrs = '') => `<label>${texto}<input data-d="${k}" value="${esc(valor)}" ${attrs}></label>`;
+const subir = (k, texto, actual, id = '') => `<div class="subir"><label class="dropz">${actual ? `<img src="${img(actual)}" alt="">` : ''}<span>${icon('camera')}${texto}</span><input type="file" accept="image/*" data-d="${k}" data-id="${id}"></label>${actual ? `<button type="button" class="link" data-a="d-quitar" data-v="${k}" data-id="${id}">Quitar imagen</button>` : ''}</div>`;
+const sw = (k, texto, on) => `<label class="swl"><span class="sw"><input type="checkbox" data-d="${k}" ${on ? 'checked' : ''}><i></i></span>${texto}</label>`;
+
+function controles() {
+  const b = adm.borrador, d = b.diseno, c = colores(d);
+  const color = (k, texto) => `<label class="color"><input type="color" data-d="${k}" value="${HEX.test(d[k]) ? d[k] : DISENO_DEF[k]}"><span>${texto}<small>${d[k]}</small></span></label>`;
+  return grupo('temas', 'Temas listos', `<div class="temas">${TEMAS.map(([n, p, a, f], i) => `<button type="button" data-a="d-tema" data-v="${i}" class="${d.principal === p && d.acento === a ? 'on' : ''}"><i style="--a:${p};--b:${a};--c:${f}"></i>${n}</button>`).join('')}</div>`) +
+    grupo('colores', 'Colores', color('principal', 'Principal') + color('acento', 'Destacado y botones') + color('fondo', 'Fondo') + (c.principal !== c.pedido ? '<p class="note">El color principal es muy claro para el texto blanco: lo usamos un poco más oscuro para que se lea.</p>' : '')) +
+    grupo('letra', 'Letra y formas', `<label>Tipografía<select data-d="fuente">${opts(Object.fromEntries(FUENTES.map(f => [f[0], f[1]])), d.fuente)}</select></label>
+      <div class="opcion"><span>Bordes</span>${seg('d-bordes', d.bordes, [['rectos', 'Rectos'], ['suaves', 'Suaves'], ['redondos', 'Redondos']])}</div>
+      <div class="opcion"><span>Tamaño de las fotos en la tienda</span>${seg('d-tam', d.tamFoto, [['chicas', 'Chicas'], ['medianas', 'Medianas'], ['grandes', 'Grandes']])}</div>
+      <div class="opcion"><span>Forma de las fotos</span>${seg('d-forma', d.formaFoto, [['1', 'Cuadradas'], ['4/5', 'Verticales']])}</div>`) +
+    grupo('portada', 'Logo y portada', subir('logo', 'Cambiar el logo', d.logo) + subir('portada', 'Cambiar la foto de portada', d.portada) +
+      campo('heroTitulo', 'Título', b.heroTitulo, 'maxlength="80"') + `<label>Texto<textarea data-d="heroTexto" rows="4" maxlength="260">${esc(b.heroTexto)}</textarea></label><div class="f2">${campo('boton1', 'Primer botón', d.boton1, 'maxlength="28"')}${campo('boton2', 'Segundo botón', d.boton2, 'maxlength="28"')}</div>`) +
+    grupo('secciones', 'Secciones de la portada', `<p class="muted">Prendé, apagá y ordená lo que se ve en el inicio.</p><ul class="orden">${d.secciones.map((s, i) => `<li class="${s.ver ? '' : 'no'}"><label class="sw"><input type="checkbox" data-d="ver" data-id="${s.k}" ${s.ver ? 'checked' : ''} aria-label="Mostrar ${esc(nombreSeccion(s.k, d))}"><i></i></label><span>${esc(nombreSeccion(s.k, d))}</span><button type="button" class="iconbtn up" data-a="d-subir" data-v="${i}" ${i ? '' : 'disabled'} aria-label="Subir">${icon('chev')}</button><button type="button" class="iconbtn" data-a="d-bajar" data-v="${i}" ${i < d.secciones.length - 1 ? '' : 'disabled'} aria-label="Bajar">${icon('chev')}</button></li>`).join('')}</ul>
+      <button type="button" class="btn sm g" data-a="d-bloque">${icon('plus')}Agregar un bloque propio</button>
+      ${d.propios.map(x => `<fieldset class="propio"><legend>${esc(x.titulo || 'Bloque nuevo')}</legend>${campo('p.titulo', 'Título', x.titulo, `data-id="${x.id}" maxlength="60"`)}<label>Texto<textarea data-d="p.texto" data-id="${x.id}" rows="3" maxlength="400">${esc(x.texto)}</textarea></label>${campo('p.boton', 'Texto del botón, vacío para no mostrarlo', x.boton, `data-id="${x.id}" maxlength="28"`)}${campo('p.link', 'El botón lleva a', x.link, `data-id="${x.id}" placeholder="#/catalogo o https://…"`)}${subir('p.img', 'Foto del bloque', x.img, x.id)}<button type="button" class="link" data-a="d-bloque-del" data-id="${x.id}">Borrar este bloque</button></fieldset>`).join('')}`) +
+    grupo('menu', 'Barra de arriba y menú', `<label>Mensajes de la barra, uno por línea<textarea data-d="avisos" rows="4">${esc(avisosDe(d).join('\n'))}</textarea></label><h4>Qué se ve en el menú</h4>${[['adaptados', 'Material adaptado'], ['nosotros', 'Nosotros'], ['ayuda', 'Ayuda'], ['contacto', 'Contacto']].map(([k, t]) => sw('menu.' + k, t, d.menu[k])).join('')}<p class="muted">Las páginas nuevas se agregan desde <a class="link" href="#/admin/paginas">Páginas</a>.</p>`) +
+    grupo('extras', 'El panda y la bienvenida', sw('mascota', 'Panda que saluda en la portada', d.mascota) + sw('intro', 'Animación de bienvenida al entrar', d.intro));
+}
+const barraPublicar = () => { const s = sinPublicar(); return `<span>${s ? 'Tenés cambios sin publicar' : 'La tienda está al día'}</span><button type="button" class="link" data-a="d-original">Volver al diseño original</button><button type="button" class="btn sm g" data-a="d-descartar" ${s ? '' : 'disabled'}>Descartar</button><button type="button" class="btn sm y" data-a="d-publicar" ${s ? '' : 'disabled'}>Publicar cambios</button>`; };
+function aDiseno() {
+  adm.borrador ||= borradorNuevo(); adm.disp ||= innerWidth < 860 ? 'cel' : 'pc';
+  return `<div class="editor"><div class="ed-controles">${controles()}</div>
+    <div class="ed-vista"><div class="ed-top">${seg('d-disp', adm.disp, [['pc', 'Computadora'], ['cel', 'Celular']])}<span class="muted">Así lo van a ver tus clientes</span></div>
+      <div class="ed-marco ${adm.disp}"><iframe name="panda-preview" title="Vista previa de la tienda" src="${esc(location.href.split('#')[0])}#/"></iframe></div></div>
+    <div class="ed-barra">${barraPublicar()}</div></div>`;
+}
+const marco = () => $('.ed-marco iframe');
+function escalarVista() {
+  const f = marco(); if (!f) return;
+  const caja = f.parentElement, ancho = adm.disp === 'cel' ? 390 : 1280, k = Math.min(1, caja.clientWidth / ancho);
+  Object.assign(f.style, { width: ancho + 'px', height: caja.clientHeight / k + 'px', transform: `scale(${k})`, left: Math.max(0, (caja.clientWidth - ancho * k) / 2) + 'px' });
+}
+let envio = 0;
+function enviarBorrador() {
+  clearTimeout(envio);
+  envio = setTimeout(() => marco()?.contentWindow.postMessage({ panda: 'borrador', ...adm.borrador }, '*'), 140);
+}
+function cambioDiseno(repintar) {
+  if (repintar) { const c = $('.ed-controles'), y = c.scrollTop; c.innerHTML = controles(); c.scrollTop = y; }
+  $('.ed-barra').innerHTML = barraPublicar(); enviarBorrador();
+}
+function disenoAction(act, id, v) {
+  const b = adm.borrador; if (!b) return;
+  const d = b.diseno;
+  switch (act) {
+    case 'd-tema': { const [, p, a, f] = TEMAS[+v]; Object.assign(d, { principal: p, acento: a, fondo: f }); break; }
+    case 'd-bordes': d.bordes = v; break;
+    case 'd-tam': d.tamFoto = v; break;
+    case 'd-forma': d.formaFoto = v; break;
+    case 'd-disp': adm.disp = v; $('.ed-marco').className = 'ed-marco ' + v; $$('.ed-top .seg button').forEach(x => x.classList.toggle('on', x.dataset.v === v)); return escalarVista();
+    case 'd-subir': case 'd-bajar': { const i = +v, j = i + (act === 'd-subir' ? -1 : 1); [d.secciones[i], d.secciones[j]] = [d.secciones[j], d.secciones[i]]; break; }
+    case 'd-bloque': { const n = 'b' + Date.now(); d.propios.push({ id: n, titulo: 'Novedades', texto: 'Contá acá una promoción, un taller o algo nuevo.', boton: 'Ver la tienda', link: '#/catalogo', img: '' }); d.secciones.unshift({ k: 'x-' + n, ver: true }); break; }
+    case 'd-bloque-del': if (!confirm('¿Borrar este bloque?')) return; d.propios = d.propios.filter(x => x.id !== id); d.secciones = d.secciones.filter(x => x.k !== 'x-' + id); break;
+    case 'd-quitar': if (v === 'p.img') d.propios.find(x => x.id === id).img = ''; else d[v] = ''; break;
+    case 'd-original': if (!confirm('Se vuelve a los colores, letra y orden originales. ¿Seguir?')) return; b.diseno = disenoDe({}); b.heroTitulo = SEED_SETTINGS.heroTitulo; b.heroTexto = SEED_SETTINGS.heroTexto; break;
+    case 'd-descartar': adm.borrador = borradorNuevo(); break;
+    case 'd-publicar':
+      Object.assign(db.settings, structuredClone(b)); save(); aplicarDiseno();
+      $('.adm .side .logo').innerHTML = logo(); toast('Cambios publicados en la tienda'); break;
+    default: return;
+  }
+  cambioDiseno(true);
+}
+async function escribirDiseno(t, evento) {
+  const k = t.dataset.d, b = adm.borrador; if (!k || !b || !puede('diseno')) return;
+  const d = b.diseno, bloque = () => d.propios.find(x => x.id === t.dataset.id);
+  if (t.type === 'file') {
+    if (evento !== 'change' || !t.files[0]) return;
+    try {
+      const data = await shrink(t.files[0], k === 'logo' ? 320 : 1400, k === 'logo' ? 'image/png' : 'image/jpeg');
+      if (k === 'p.img') bloque().img = data; else d[k] = data;
+    } catch (e) { return toast('No se pudo leer la imagen'); }
+    return cambioDiseno(true);
+  }
+  if (t.type === 'checkbox') {
+    if (evento !== 'change') return;
+    if (k === 'ver') d.secciones.find(x => x.k === t.dataset.id).ver = t.checked;
+    else if (k.startsWith('menu.')) d.menu[k.slice(5)] = t.checked;
+    else d[k] = t.checked;
+    return cambioDiseno(k === 'ver');
+  }
+  if (k === 'heroTitulo' || k === 'heroTexto') b[k] = t.value;
+  else if (k.startsWith('p.')) bloque()[k.slice(2)] = t.value;
+  else d[k] = t.value;
+  const chico = t.type === 'color' && t.nextElementSibling?.querySelector('small');
+  if (chico) chico.textContent = t.value;
+  cambioDiseno(t.type === 'color' && evento === 'change');
+}
+document.addEventListener('input', e => { if (e.target.dataset?.d) escribirDiseno(e.target, 'input'); });
+document.addEventListener('change', e => { if (e.target.dataset?.d) escribirDiseno(e.target, 'change'); });
+document.addEventListener('toggle', e => { const g = e.target.closest?.('.grupo'); if (!g) return; if (g.open) { adm.grupo = g.dataset.g; $$('.grupo[open]').forEach(o => { if (o !== g) o.open = false; }); } else if (adm.grupo === g.dataset.g) adm.grupo = ''; }, true);
+addEventListener('resize', escalarVista);
+// el editor y la vista previa se hablan por mensajes: funciona también abriendo el archivo suelto
+addEventListener('message', e => {
+  if (PREVIEW) {
+    if (e.source !== parent || e.data?.panda !== 'borrador' || (location.protocol !== 'file:' && e.origin !== location.origin)) return;
+    Object.assign(db.settings, { heroTitulo: String(e.data.heroTitulo), heroTexto: String(e.data.heroTexto), diseno: e.data.diseno });
+    aplicarDiseno(); refresh();
+  } else if (e.data?.panda === 'listo' && e.source === marco()?.contentWindow) enviarBorrador();
+});
+/* ---------- permisos del equipo ---------- */
+const PERMISOS = [['ventas', 'Ventas, clientes y consultas'], ['catalogo', 'Productos y departamentos'], ['marketing', 'Cupones'], ['tienda', 'Diseño y páginas']];
+const AREA = { resumen: 'ventas', pedidos: 'ventas', nuevo: 'ventas', consultas: 'ventas', usuarios: 'ventas', productos: 'catalogo', categorias: 'catalogo', importar: 'catalogo', cupones: 'marketing', diseno: 'tienda', paginas: 'tienda', equipo: 'duenio', config: 'duenio', copia: 'duenio' };
+const isStaff = () => ['admin', 'equipo'].includes(me()?.rol) && !me().bloqueado;
+const puedeArea = a => { const u = me(); return !!u && !u.bloqueado && (u.rol === 'admin' || (u.rol === 'equipo' && (u.permisos || []).includes(a))); };
+const puede = tab => puedeArea(AREA[tab]);
+const ACCIONES = [[/^(o-|pos-|u-|m-)/, 'ventas'], [/^(p-|c-up|c-down|c-del|csv-)/, 'catalogo'], [/^cup-/, 'marketing'], [/^(d-|pg-)/, 'tienda'], [/^(ej-|eq-|export|reset)/, 'duenio']];
+const areaDe = act => ACCIONES.find(([r]) => r.test(act))?.[1];
+const ROLES = { admin: 'Dueño', equipo: 'Equipo', cliente: 'Cliente' };
+
+/* ---------- cupones ---------- */
+const hoyAR = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/Argentina/Cordoba' });
+const cuponPor = code => db.cupones.find(c => c.code === String(code ?? '').trim().toUpperCase());
+const cuponTxt = c => c.tipo === 'porc' ? `${+c.valor}% de descuento` : c.tipo === 'fijo' ? `${money(c.valor)} de descuento` : 'Envío gratis';
+function cuponProblema(c, sub) {
+  if (!c) return 'Ese cupón no existe';
+  if (!c.activo) return 'Ese cupón está pausado';
+  if (c.vence && c.vence < hoyAR()) return 'Ese cupón venció';
+  if (c.usos && c.usados >= c.usos) return 'Ese cupón ya se agotó';
+  if (sub < c.minimo) return `Te faltan ${money(c.minimo - sub)} para usar el cupón`;
+  return '';
+}
+const cuponVigente = c => c.activo && !(c.vence && c.vence < hoyAR()) && !(c.usos && c.usados >= c.usos);
+const vence = c => c.vence ? c.vence.split('-').reverse().join('/') : 'Sin vencimiento';
+const aCupones = () => `<div class="tools"><p class="muted" style="flex:1">Códigos de descuento que tus clientes escriben al comprar.</p><button class="btn sm" data-a="cup-edit" data-id="">${icon('plus')}Nuevo cupón</button></div>` +
+  (db.cupones.length ? table(['Código', 'Descuento', 'Compra mínima', 'Vence', 'Usos', 'Activo', ''], db.cupones.map(c => `<tr><td><b>${esc(c.code)}</b></td><td>${cuponTxt(c)}</td><td>${c.minimo ? money(c.minimo) : 'Sin mínimo'}</td><td>${esc(vence(c))}</td><td>${+c.usados}${c.usos ? ' de ' + +c.usos : ''}</td><td>${toggle('cup-activo', esc(c.code), c.activo, 'Activo')}</td><td><div class="rowacts"><button class="iconbtn" data-a="cup-edit" data-id="${esc(c.code)}" aria-label="Editar">${icon('pen')}</button><button class="iconbtn" data-a="cup-del" data-id="${esc(c.code)}" aria-label="Borrar">${icon('trash')}</button></div></td></tr>`).join(''), 't-cup') : empty('gift', 'Todavía no hay cupones', 'Creá el primero para una promoción o un regalo.'));
+function sheetCupon(code) {
+  const c = cuponPor(code) || { code: '', tipo: 'porc', valor: 10, minimo: 0, vence: '', usos: 0, activo: true };
+  return `${shead(c.code ? 'Editar cupón' : 'Nuevo cupón')}<form data-f="a-cupon" class="sform"><div class="sb"><input type="hidden" name="antes" value="${esc(c.code)}">
+    <label>Código<input name="code" required maxlength="20" value="${esc(c.code)}" placeholder="VUELTAALCOLE" style="text-transform:uppercase"></label>
+    <div class="f2"><label>Tipo<select name="tipo">${opts({ porc: 'Porcentaje', fijo: 'Monto fijo', envio: 'Envío gratis' }, c.tipo)}</select></label><label>Valor (% o $)<input name="valor" type="number" min="0" value="${+c.valor}"></label></div>
+    <div class="f2"><label>Compra mínima en $<input name="minimo" type="number" min="0" value="${+c.minimo}"></label><label>Cantidad de usos, 0 sin límite<input name="usos" type="number" min="0" value="${+c.usos}"></label></div>
+    <label>Vence el<input name="vence" type="date" value="${esc(c.vence)}"></label>
+    <label class="swl"><span class="sw"><input type="checkbox" name="activo" ${c.activo ? 'checked' : ''}><i></i></span>Activo</label></div>
+    <footer class="sf"><button class="btn y">Guardar cupón</button><button type="button" class="btn g" data-a="sheet-close">Cancelar</button></footer></form>`;
+}
+
+/* ---------- páginas propias y textos ---------- */
+const aSlug = t => plano(t).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'pagina';
+// texto simple: una línea en blanco separa párrafos, "## " hace un subtítulo y "- " una lista
+const formato = t => String(t ?? '').split(/\n\s*\n/).filter(x => x.trim()).map(b => {
+  const l = b.trim().split('\n');
+  if (l[0].startsWith('## ')) return `<h2>${esc(l[0].slice(3))}</h2>${l.length > 1 ? `<p>${esc(l.slice(1).join('\n')).replace(/\n/g, '<br>')}</p>` : ''}`;
+  if (l.every(x => x.startsWith('- '))) return `<ul class="list">${l.map(x => `<li>${icon('check')}${esc(x.slice(2))}</li>`).join('')}</ul>`;
+  return `<p>${esc(b.trim()).replace(/\n/g, '<br>')}</p>`;
+}).join('');
+function pagina(slug) {
+  const p = db.paginas.find(x => x.slug === slug && (x.publicada || isStaff()));
+  if (!p) return home();
+  return phead(p.titulo, '', [[p.titulo]]) + `<section class="sec"><div class="wrap texto">${p.publicada ? '' : '<p class="note">Borrador: solo lo ve tu equipo.</p>'}${p.img ? `<img class="media" src="${img(p.img)}" alt="">` : ''}${formato(p.texto)}</div></section>`;
+}
+const PREGUNTAS_DEF = [['¿Hacen envíos?', 'Sí. Podés pedir envío o retirar en el local. El costo del envío nacional se confirma según el destino.'], ['¿Hacen material a medida?', 'Fabricamos nuestras propias herramientas. Contanos la necesidad desde la página de Instituciones y vemos opciones.'], ['¿Para qué edades son los juguetes?', 'Depende de cada producto. La recomendación figura en la descripción; ante la duda, consultanos.'], ['¿Qué significa “Precio a consultar”?', 'Podés sumarlo al pedido igual y te confirmamos el valor antes de cobrar.'], ['¿Puedo comprar sin crear una cuenta?', 'Sí. Con cuenta además podés seguir el estado y guardar favoritos.']];
+const TEXTOS_DEF = {
+  textoLocal: 'En Bartolomé Mitre 387 vas a encontrar útiles, regalos, juguetes y el único sector de material adaptado de la ciudad.',
+  textoProduccion: 'Imprimimos en 3D con plástico de base vegetal. Eso nos permite hacer piezas en relieve, probar cambios y adaptar un material a una necesidad concreta.'
+};
+const texto = k => S()[k] ?? TEXTOS_DEF[k];
+const preguntas = () => S().preguntas == null ? PREGUNTAS_DEF : String(S().preguntas).split(/\n\s*\n/).map(b => b.trim().split('\n')).filter(l => l[0] && l[1]).map(([q, ...a]) => [q, a.join(' ')]);
+function aPaginas() {
+  const filas = db.paginas.map(p => `<tr><td><b>${esc(p.titulo)}</b><br><small class="muted">#/p/${esc(p.slug)}</small></td><td>${[p.enMenu && 'Menú', p.enPie && 'Pie'].filter(Boolean).join(' y ') || 'Solo con el enlace'}</td><td><span class="pill ${p.publicada ? 'ok' : 'n'}">${p.publicada ? 'Publicada' : 'Borrador'}</span></td><td><div class="rowacts"><a class="iconbtn" href="#/p/${esc(p.slug)}" aria-label="Ver">${icon('eye')}</a><button class="iconbtn" data-a="pg-edit" data-id="${esc(p.id)}" aria-label="Editar">${icon('pen')}</button><button class="iconbtn" data-a="pg-del" data-id="${esc(p.id)}" aria-label="Borrar">${icon('trash')}</button></div></td></tr>`).join('');
+  return `<div class="tools"><p class="muted" style="flex:1">Creá páginas nuevas: listas escolares, talleres, promociones.</p><button class="btn sm" data-a="pg-edit" data-id="">${icon('plus')}Nueva página</button></div>
+    ${db.paginas.length ? table(['Página', 'Dónde aparece', 'Estado', ''], filas, 't-pag') : empty('book', 'Sin páginas propias', 'Creá la primera.')}
+    <form class="pnl" data-f="a-textos"><h3>Textos de las páginas fijas</h3>
+      <label>Nosotros: el local<textarea name="textoLocal" rows="3">${esc(texto('textoLocal'))}</textarea></label>
+      <label>Nosotros: producción propia<textarea name="textoProduccion" rows="3">${esc(texto('textoProduccion'))}</textarea></label>
+      <label>Preguntas frecuentes: la pregunta en un renglón, la respuesta abajo y un renglón vacío entre cada una<textarea name="preguntas" rows="12">${esc(preguntas().map(([q, a]) => q + '\n' + a).join('\n\n'))}</textarea></label>
+      <div class="row"><button class="btn y">Guardar textos</button></div></form>`;
+}
+function sheetPagina(id) {
+  const p = db.paginas.find(x => x.id === id) || { id: '', titulo: '', texto: '', img: '', publicada: true, enMenu: false, enPie: true };
+  const chk = (n, t, on) => `<label class="swl"><span class="sw"><input type="checkbox" name="${n}" ${on ? 'checked' : ''}><i></i></span>${t}</label>`;
+  return `${shead(p.id ? 'Editar página' : 'Nueva página')}<form data-f="a-pagina" class="sform"><div class="sb"><input type="hidden" name="id" value="${esc(p.id)}">
+    <label>Título<input name="titulo" required maxlength="60" value="${esc(p.titulo)}"></label>
+    <label>Contenido<textarea name="texto" rows="12">${esc(p.texto)}</textarea></label><p class="muted">Un renglón vacío separa párrafos. “## ” al empezar hace un subtítulo y “- ” una lista.</p>
+    <label class="dropz"><img id="foto-prev" src="${adm.foto || img(p.img || 'logo')}" alt=""><span>${icon('camera')}Foto de la página (opcional)</span><input type="file" accept="image/*" data-c="foto"></label>
+    ${chk('publicada', 'Publicada', p.publicada)}${chk('enMenu', 'Mostrar en el menú', p.enMenu)}${chk('enPie', 'Mostrar en el pie de página', p.enPie)}</div>
+    <footer class="sf"><button class="btn y">Guardar página</button><button type="button" class="btn g" data-a="sheet-close">Cancelar</button></footer></form>`;
+}
+
+/* ---------- equipo ---------- */
+const aEquipo = () => `<div class="tools"><p class="muted" style="flex:1">Sumá a quien te ayude y elegí qué puede tocar. Solo el dueño ve ajustes, equipo y copias.</p><button class="btn sm" data-a="eq-edit" data-id="">${icon('plus')}Agregar persona</button></div>` +
+  table(['Nombre', 'Email', 'Puede usar', ''], db.users.filter(u => u.rol !== 'cliente').map(u => `<tr><td><div class="who-p">${avatarDe(u)}<span><b>${esc(u.nombre)}</b><small>${ROLES[u.rol] || 'Cliente'}</small></span></div></td><td>${esc(u.email)}</td><td>${u.rol === 'admin' ? 'Todo' : esc(PERMISOS.filter(([k]) => u.permisos?.includes(k)).map(p => p[1]).join(' · ')) || 'Nada todavía'}</td><td><div class="rowacts">${u.rol === 'equipo' ? `<button class="iconbtn" data-a="eq-edit" data-id="${esc(u.id)}" aria-label="Editar">${icon('pen')}</button><button class="iconbtn" data-a="eq-del" data-id="${esc(u.id)}" aria-label="Quitar">${icon('trash')}</button>` : ''}</div></td></tr>`).join(''), 't-eq');
+function sheetMiembro(id) {
+  const u = db.users.find(x => x.id === id && x.rol === 'equipo') || { id: '', nombre: '', email: '', permisos: ['ventas'] };
+  return `${shead(u.id ? 'Editar persona' : 'Agregar persona')}<form data-f="a-miembro" class="sform"><div class="sb"><input type="hidden" name="id" value="${esc(u.id)}">
+    <label>Nombre<input name="nombre" required maxlength="60" value="${esc(u.nombre)}"></label>
+    <label>Email<input name="email" type="email" required value="${esc(u.email)}" ${u.id ? 'readonly' : ''}></label>
+    <label>${u.id ? 'Nueva contraseña, vacío para no cambiarla' : 'Contraseña, mínimo 6 caracteres'}<input name="pass" type="password" minlength="6" autocomplete="new-password" ${u.id ? '' : 'required'}></label>
+    <h4>Puede usar</h4>${PERMISOS.map(([k, t]) => `<label class="swl"><span class="sw"><input type="checkbox" name="perm_${k}" ${u.permisos?.includes(k) ? 'checked' : ''}><i></i></span>${t}</label>`).join('')}</div>
+    <footer class="sf"><button class="btn y">Guardar</button><button type="button" class="btn g" data-a="sheet-close">Cancelar</button></footer></form>`;
+}
+
+/* ---------- acciones ---------- */
+function gestionAction(act, id, v) {
+  switch (act) {
+    case 'cup-edit': return openSheet('cupon', id);
+    case 'cup-del': if (!confirm(`¿Borrar el cupón ${id}?`)) return; db.cupones = db.cupones.filter(c => c.code !== id); break;
+    case 'pg-edit': adm.foto = null; return openSheet('pagina', id);
+    case 'pg-del': if (!confirm('¿Borrar esta página?')) return; db.paginas = db.paginas.filter(p => p.id !== id); break;
+    case 'eq-edit': return openSheet('miembro', id);
+    case 'eq-del': if (!confirm('¿Quitar a esta persona del equipo?')) return; db.users = db.users.filter(u => !(u.id === id && u.rol === 'equipo')); break;
+    default: return disenoAction(act, id, v);
+  }
+  save(); redraw();
+}
+async function gestionSubmit(kind, d) {
+  if (kind === 'a-cupon') {
+    if (!puedeArea('marketing')) return true;
+    const code = String(d.code).toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 20), antes = cuponPor(d.antes);
+    if (!code) { toast('El código usa letras y números'); return true; }
+    if (cuponPor(code) && cuponPor(code) !== antes) { toast('Ya hay un cupón con ese código'); return true; }
+    const c = { code, tipo: d.tipo, valor: Math.max(0, +d.valor || 0), minimo: Math.max(0, +d.minimo || 0), usos: Math.max(0, parseInt(d.usos) || 0), vence: d.vence, activo: !!d.activo, usados: antes?.usados || 0 };
+    if (c.tipo === 'porc') c.valor = Math.min(100, c.valor);
+    antes ? Object.assign(antes, c) : db.cupones.push(c);
+    save(); closeSheet(); toast('Cupón guardado'); return true;
+  }
+  if (kind === 'a-pagina') {
+    if (!puedeArea('tienda')) return true;
+    const titulo = clean(d.titulo, 60); if (!titulo) { toast('Poné un título'); return true; }
+    let p = db.paginas.find(x => x.id === d.id);
+    if (!p) {
+      let slug = aSlug(titulo); while (db.paginas.some(x => x.slug === slug)) slug += '-2';
+      p = { id: 'pg' + Date.now(), slug, img: '' }; db.paginas.push(p);
+    }
+    Object.assign(p, { titulo, texto: d.texto, img: adm.foto || p.img, publicada: !!d.publicada, enMenu: !!d.enMenu, enPie: !!d.enPie });
+    save(); closeSheet(); toast('Página guardada'); return true;
+  }
+  if (kind === 'a-textos') {
+    if (!puedeArea('tienda')) return true;
+    Object.assign(db.settings, { textoLocal: d.textoLocal, textoProduccion: d.textoProduccion, preguntas: d.preguntas });
+    save(); refresh(); toast('Textos guardados'); return true;
+  }
+  if (kind === 'a-miembro') {
+    if (!puedeArea('duenio')) return true;
+    const email = d.email.trim().toLowerCase(); let u = db.users.find(x => x.id === d.id && x.rol === 'equipo');
+    if (!u) {
+      if (db.users.some(x => x.email === email)) { toast('Ese email ya tiene cuenta'); return true; }
+      u = { id: 'u' + Date.now(), email, rol: 'equipo', creado: today(), favs: [] }; db.users.push(u);
+    }
+    Object.assign(u, { nombre: d.nombre.trim(), permisos: PERMISOS.map(p => p[0]).filter(k => d['perm_' + k]) });
+    if (d.pass) u.pass = await hash(u.email + '|' + d.pass);
+    save(); closeSheet(); toast('Guardado. Ya puede ingresar con su email y contraseña'); return true;
+  }
+  return false;
+}
+/* ---------- mi cuenta ---------- */
+const COLORES_AVATAR = ['#f7c515', '#ff8f7a', '#8fd0ee', '#f4a7c6', '#9ed9ab', '#c3b1ee'];
+const CARA = '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="18" r="10" fill="#1e1e1e"/><circle cx="48" cy="18" r="10" fill="#1e1e1e"/><ellipse cx="32" cy="36" rx="25" ry="23" fill="#fff"/><ellipse cx="22" cy="34" rx="6.5" ry="9" transform="rotate(35 22 34)" fill="#1e1e1e"/><ellipse cx="42" cy="34" rx="6.5" ry="9" transform="rotate(-35 42 34)" fill="#1e1e1e"/><circle cx="23.5" cy="32.5" r="2.6" fill="#fff"/><circle cx="40.5" cy="32.5" r="2.6" fill="#fff"/><ellipse cx="32" cy="44" rx="5" ry="3.6" fill="#1e1e1e"/></svg>';
+function avatarDe(u, cls = '') {
+  const p = u.prefs || {}, color = COLORES_AVATAR.includes(p.color) ? p.color : '';
+  return `<span class="avatar ${cls}" ${color ? `style="background:${color};color:#17211e"` : ''}>${p.cara ? CARA : esc(u.nombre?.[0] || 'P')}</span>`;
+}
+// lo que cada persona elige para ver la página más cómoda
+function aplicarPrefs() {
+  const p = me()?.prefs || {}, c = document.documentElement.classList;
+  c.toggle('letra-g', p.letra === 'grande'); c.toggle('letra-xg', p.letra === 'muy');
+  c.toggle('contraste', !!p.contraste); c.toggle('espaciado', !!p.espaciado); c.toggle('calmo', !!p.calmo);
+}
+const susDeptos = () => (me()?.prefs?.deptos || []).filter(c => db.categories.includes(c));
+const paraVos = () => { const d = susDeptos(); return d.length ? visibles().filter(p => d.includes(p.categoria)).slice(0, 8) : []; };
+const misPedidos = () => db.orders.filter(o => o.userId === db.session);
+const totalPedido = o => totalTxt(o.total, o.items.map(i => i.precio));
+const fechaHora = f => new Date(f).toLocaleString('es-AR', { dateStyle: 'short', timeStyle: 'short' });
+
+function pedidoCard(o, abierto) {
+  const pasos = [{ estado: 'Nuevo', fecha: o.fecha }, ...(o.historial || [])];
+  return `<details class="msg ped" ${abierto ? 'open' : ''}><summary><span><b>Pedido #${o.num}</b><small>${fdate(o.fecha)} · ${units(o)} ${units(o) === 1 ? 'unidad' : 'unidades'}</small></span>${estadoPill(o.estado)}<b>${totalPedido(o)}</b>${icon('chev')}</summary>
+    <ul class="lines">${o.items.map(i => `<li><img src="${img(prod(i.id)?.foto)}" alt=""><span>${esc(i.nombre)}<small>${i.q} × ${i.precio == null ? 'a consultar' : money(i.precio)}</small></span><b>${i.precio == null ? '' : money(i.precio * i.q)}</b></li>`).join('')}</ul>
+    ${o.estado === 'Cancelado' ? '' : track(o)}
+    <dl class="data"><dt>Entrega</dt><dd>${esc(ENVIOS[o.envio])}${o.envio === 'local' ? '' : `: ${esc(o.cliente.dir)} ${esc(o.cliente.cp)}`}</dd><dt>Pago</dt><dd>${esc(PAGOS[o.pago])}</dd>${o.cupon ? `<dt>Cupón</dt><dd>${esc(o.cupon)}</dd>` : ''}${o.seguimiento ? `<dt>Seguimiento</dt><dd><b>${esc(o.seguimiento)}</b></dd>` : ''}<dt>Movimientos</dt><dd>${pasos.map(h => `${esc(h.estado)}, ${fechaHora(h.fecha)}`).join('<br>')}</dd></dl>
+    <div class="row"><button class="btn sm" data-a="m-repetir" data-id="${o.num}">${icon('bag')}Volver a comprar</button><button class="btn sm g" data-a="m-comprobante" data-id="${o.num}">Comprobante</button><a class="btn sm g" target="_blank" rel="noopener" href="${waLink(`Hola! Consulto por mi pedido #${o.num}.`)}">${icon('chat')}Consultar</a>${o.estado === 'Nuevo' ? `<button class="link" data-a="m-cancelar" data-id="${o.num}">Cancelar pedido</button>` : ''}</div></details>`;
+}
+const listaPedidosCliente = list => list.length ? list.map((o, i) => pedidoCard(o, !i)).join('') : empty('box', 'Todavía no tenés pedidos', 'Cuando compres, vas a ver acá cada paso.', '<a class="btn sm" href="#/catalogo">Ir a la tienda</a>');
+const cuponCard = c => `<div class="cupon"><div><b>${cuponTxt(c)}</b><small>Código ${esc(c.code)}${c.minimo ? ` · desde ${money(c.minimo)}` : ''} · ${esc(vence(c))}</small></div><button class="btn sm ${db.cupon === c.code ? 'g' : 'y'}" data-a="m-cupon" data-id="${esc(c.code)}">${db.cupon === c.code ? icon('check') + 'Se aplica al comprar' : 'Usar'}</button></div>`;
+
+const VISTAS = {
+  inicio(u) {
+    const pedidos = misPedidos(), ult = pedidos.find(o => !['Entregado', 'Cancelado'].includes(o.estado)) || pedidos[0];
+    const cup = db.cupones.filter(cuponVigente)[0], vos = paraVos();
+    return `<div class="resumen-c">${[['pedidos', pedidos.length, 'Pedidos'], ['favoritos', u.favs.filter(id => prod(id)?.visible).length, 'Favoritos'], ['direcciones', (u.direcciones || []).length, 'Direcciones'], ['cupones', db.cupones.filter(cuponVigente).length, 'Cupones']].map(([t, n, l]) => `<a href="#/cuenta/${t}"><b>${n}</b><span>${l}</span></a>`).join('')}</div>
+      ${ult ? `<h3>Tu último pedido</h3>${pedidoCard(ult, true)}` : listaPedidosCliente([])}
+      ${cup ? `<h3>Para vos</h3>${cuponCard(cup)}` : ''}
+      ${vos.length ? `<h3>De tus departamentos</h3><div class="grid">${vos.slice(0, 4).map(card).join('')}</div>` : `<p class="note">Contanos qué te interesa en <a class="link" href="#/cuenta/personalizar">Personalizar</a> y te mostramos eso primero.</p>`}`;
+  },
+  pedidos: () => listaPedidosCliente(misPedidos()),
+  favoritos(u) {
+    const favs = visibles().filter(p => u.favs.includes(p.id));
+    return favs.length ? `<div class="grid">${favs.map(card).join('')}</div>` : empty('heart', 'Sin favoritos todavía', 'Tocá el corazón en cualquier producto para guardarlo.', '<a class="btn sm" href="#/catalogo">Ir a la tienda</a>');
+  },
+  direcciones(u) {
+    return `<div class="dirs">${(u.direcciones || []).map(d => `<div class="msg"><h3>${esc(d.nombre)} ${d.principal ? '<span class="pill ok">Principal</span>' : ''}</h3><p>${esc(d.dir)}<br>${esc(d.cp)}</p><div class="row">${d.principal ? '' : `<button class="link" data-a="m-dir-principal" data-id="${esc(d.id)}">Usar como principal</button>`}<button class="link" data-a="m-dir-borrar" data-id="${esc(d.id)}">Borrar</button></div></div>`).join('')}</div>
+      <form class="box" data-f="direccion"><h3>Agregar dirección</h3><div class="f2"><label>Nombre<input name="nombre" required maxlength="30" placeholder="Casa, trabajo, escuela"></label><label>Dirección<input name="dir" required></label><label>Ciudad y código postal<input name="cp" required></label></div><div class="row"><button class="btn">Guardar dirección</button></div></form>`;
+  },
+  consultas() {
+    const list = db.messages.filter(m => m.userId === db.session);
+    return (list.length ? list.map(m => `<div class="msg"><div class="row" style="justify-content:space-between"><h3>${esc(m.motivo)}</h3><span class="pill ${m.respuesta ? 'ok' : 'n'}">${m.respuesta ? 'Respondida' : 'Esperando respuesta'}</span></div><p>${esc(m.msg)}</p><small class="muted">${fechaHora(m.fecha)}</small>${m.respuesta ? `<blockquote>${esc(m.respuesta)}<small>${esc(S().nombre)}, ${fdate(m.respondido)}</small></blockquote>` : ''}</div>`).join('') : empty('talk', 'No hiciste consultas', 'Lo que preguntes desde Contacto, y la respuesta, quedan acá.')) + '<div class="row"><a class="btn" href="#/contacto">Hacer una consulta</a></div>';
+  },
+  cupones() {
+    const list = db.cupones.filter(cuponVigente);
+    return list.length ? list.map(cuponCard).join('') : empty('gift', 'No hay cupones por ahora', 'Cuando haya una promoción la vas a ver acá.');
+  },
+  personalizar(u) {
+    const p = u.prefs || {}, chk = (k, t, d) => `<label class="opt"><input type="checkbox" data-pref="${k}" ${p[k] ? 'checked' : ''}><span><b>${t}</b><small>${d}</small></span></label>`;
+    return `<section class="box"><h3>Tu avatar</h3><div class="row">${avatarDe(u, 'xl')}<div class="colores">${COLORES_AVATAR.map((c, i) => `<button type="button" data-a="m-color" data-v="${c}" style="background:${c}" class="${(p.color || COLORES_AVATAR[0]) === c ? 'on' : ''}" aria-label="Color ${i + 1}"></button>`).join('')}</div></div>${seg('m-cara', p.cara ? '1' : '', [['', 'Mi inicial'], ['1', 'Cara de panda']])}</section>
+      <section class="box"><h3>Qué te interesa</h3><p class="muted">Lo que marques aparece primero en tu inicio.</p><div class="chips">${db.categories.map(c => `<button type="button" data-a="m-depto" data-v="${esc(c)}" class="${p.deptos?.includes(c) ? 'on' : ''}">${esc(c)}</button>`).join('')}</div></section>
+      <section class="box"><h3>Cómo ver la página</h3><label>Tamaño de la letra<select data-pref="letra">${opts({ normal: 'Normal', grande: 'Grande', muy: 'Muy grande' }, p.letra || 'normal')}</select></label>
+        ${chk('contraste', 'Alto contraste', 'Textos y bordes más oscuros')}${chk('espaciado', 'Más espacio entre letras y renglones', 'Ayuda a leer con menos esfuerzo')}${chk('calmo', 'Menos movimiento', 'Apaga animaciones y videos que se mueven solos')}</section>
+      <section class="box"><h3>Avisos</h3>${chk('avisoWa', 'Avisarme por WhatsApp', 'Cuando cambie el estado de un pedido. Se activa en la versión final.')}${chk('avisoMail', 'Recibir novedades por email', 'Promociones y productos nuevos. Se activa en la versión final.')}</section>`;
+  },
+  datos(u) {
+    return `<form class="box" data-f="perfil"><div class="f2"><label>Nombre<input name="nombre" required value="${esc(u.nombre)}"></label><label>Teléfono<input name="tel" value="${esc(u.tel)}"></label><label>Email<input value="${esc(u.email)}" readonly></label><label>Cumpleaños<input name="cumple" type="date" value="${esc(u.cumple)}"></label></div>
+      ${passField('Nueva contraseña, vacío para no cambiarla', 'minlength="6" autocomplete="new-password"')}<div class="row"><button class="btn">Guardar cambios</button></div></form>
+      ${u.rol === 'cliente' ? '<section class="box"><h3>Borrar mi cuenta</h3><p class="muted">Se borran tus datos, direcciones y favoritos. Los pedidos ya hechos quedan en el registro del local.</p><div class="row"><button class="btn sm red" data-a="m-baja">Borrar mi cuenta</button></div></section>' : ''}`;
+  }
+};
+const TABS_CUENTA = [['inicio', 'grid', 'Inicio'], ['pedidos', 'box', 'Mis pedidos'], ['favoritos', 'heart', 'Favoritos'], ['direcciones', 'pin', 'Direcciones'], ['consultas', 'talk', 'Mis consultas'], ['cupones', 'gift', 'Cupones'], ['personalizar', 'sliders', 'Personalizar'], ['datos', 'user', 'Mis datos']];
+function cuenta(tab = 'inicio') {
+  const u = me(); if (!u) return ingresar();
+  const k = VISTAS[tab] ? tab : 'inicio';
+  return `<div class="dash"><aside><div class="who">${avatarDe(u)}<div><b>${esc(u.nombre)}</b><small>${esc(u.email)}</small></div></div>
+    <nav>${TABS_CUENTA.map(([t, i, l]) => `<a href="#/cuenta/${t}" class="${k === t ? 'on' : ''}">${icon(i)}${l}</a>`).join('')}${isStaff() ? `<a href="#/admin">${icon('store')}Panel de la tienda</a>` : ''}<a href="#/salir">${icon('out')}Cerrar sesión</a></nav></aside>
+    <main><h2>${k === 'inicio' ? `Hola, ${esc(u.nombre.split(' ')[0])}` : TABS_CUENTA.find(t => t[0] === k)[2]}</h2><div class="cuenta-body">${VISTAS[k](u)}</div></main></div>`;
+}
+
+function cuentaAction(act, id, v) {
+  const u = me(); if (!u) return;
+  const o = misPedidos().find(x => x.num === +id), prefs = () => (u.prefs ||= {});
+  switch (act) {
+    case 'm-repetir': {
+      let n = 0; o?.items.forEach(i => { const p = prod(i.id); if (p?.visible) n += addCart(i.var ? `${p.id}~${i.var}` : String(p.id), i.q); });
+      if (!n) return toast('Esos productos ya no tienen stock');
+      drawCart(); return openDrawer('cart');
+    }
+    case 'm-comprobante': return o && imprimir(o);
+    case 'm-cancelar': if (!o || o.estado !== 'Nuevo' || !confirm(`¿Cancelar el pedido #${o.num}?`)) return; setEstado(o, 'Cancelado'); break;
+    case 'm-dir-principal': u.direcciones.forEach(d => d.principal = d.id === id); break;
+    case 'm-dir-borrar': if (!confirm('¿Borrar esta dirección?')) return; u.direcciones = u.direcciones.filter(d => d.id !== id); if (u.direcciones.length && !u.direcciones.some(d => d.principal)) u.direcciones[0].principal = true; break;
+    case 'm-color': prefs().color = v; break;
+    case 'm-cara': prefs().cara = !!v; break;
+    case 'm-depto': { const s = prefs(); s.deptos = s.deptos?.includes(v) ? s.deptos.filter(x => x !== v) : [...(s.deptos || []), v]; break; }
+    case 'm-cupon': db.cupon = id; save(); refresh(); return toast('Listo, el descuento se aplica al finalizar la compra');
+    case 'm-baja':
+      if (u.rol !== 'cliente' || !confirm('¿Borrar tu cuenta? No se puede deshacer.')) return;
+      db.users = db.users.filter(x => x !== u); db.orders.forEach(x => { if (x.userId === u.id) x.userId = null; });
+      db.session = null; save(); location.hash = '#/'; return toast('Cuenta borrada');
+    default: return;
+  }
+  save(); refresh();
+}
+function cuentaSubmit(kind, d) {
+  if (kind === 'direccion') {
+    const u = me(); if (!u) return;
+    (u.direcciones ||= []).push({ id: 'd' + Date.now(), nombre: d.nombre.trim(), dir: d.dir.trim(), cp: d.cp.trim(), principal: !u.direcciones.length });
+    save(); refresh(); return toast('Dirección guardada');
+  }
+  if (kind === 'cupon') {
+    const items = cartItems(), c = cuponPor(d.codigo), mal = cuponProblema(c, subtotal(items));
+    if (mal) return toast(mal);
+    db.cupon = c.code; save(); pintarResumen(); return toast(cuponTxt(c) + ' aplicado');
+  }
+}
+document.addEventListener('change', e => {
+  const t = e.target, k = t.dataset?.pref, u = me();
+  if (k && u) {
+    (u.prefs ||= {})[k] = t.type === 'checkbox' ? t.checked : t.value;
+    save(); aplicarPrefs(); if (k === 'calmo') refresh(); return toast('Guardado');
+  }
+  if ('guardada' in t.dataset && u) {
+    const dir = u.direcciones?.find(d => d.id === t.value), f = t.closest('form'); if (!dir) return;
+    f.elements.dir.value = dir.dir; f.elements.cp.value = dir.cp;
+  }
+});
 /* ---------- navegación ---------- */
-const NAV = () => [
+const NAV_BASE = () => [
   { k: 'catalogo', t: 'Tienda', href: '#/catalogo', mega: true, subs: db.categories.map(c => [c, catHref(c)]) },
   { k: 'adaptados', t: 'Material adaptado', href: '#/adaptados', subs: AREAS.slice(0, 5).map(([k, i, t, d]) => [t, '#/adaptados/' + k, i, d]) },
   { k: 'nosotros', t: 'Nosotros', href: '#/nosotros', subs: [['Nuestro local', '#/nosotros/local', 'store', 'Conocé el espacio'], ['Producción propia', '#/nosotros/produccion', 'cube', 'Cómo fabricamos'], ['Escuelas e instituciones', '#/instituciones', 'school', 'Presupuestos a medida']] },
   { k: 'ayuda', t: 'Ayuda', href: '#/ayuda', subs: [['Cómo comprar', '#/ayuda/como-comprar', 'bag', 'En cuatro pasos'], ['Envíos', '#/ayuda/envios', 'truck', 'Retiro y entregas'], ['Medios de pago', '#/ayuda/pagos', 'card', 'Tarjetas, efectivo, transferencia'], ['Preguntas frecuentes', '#/ayuda/preguntas', 'talk', 'Las dudas más comunes']] },
   { k: 'contacto', t: 'Contacto', href: '#/contacto' }
 ];
-const logo = () => `<img src="${IMG.logo}" alt=""><span>${esc(S().nombre)}</span>`;
+// lo que el panel permite apagar o sumar en el menú
+const NAV = () => { const m = disenoDe().menu; return [...NAV_BASE().filter(n => m[n.k] !== false), ...db.paginas.filter(p => p.publicada && p.enMenu).map(p => ({ k: 'p-' + p.slug, t: esc(p.titulo), href: '#/p/' + p.slug }))]; };
+const logo = () => `<img src="${disenoDe().logo ? img(disenoDe().logo) : IMG.logo}" alt=""><span>${esc(S().nombre)}</span>`;
 const subLink = ([t, h, i, d], c) => `<a class="sub" href="${h}">${c ? `<img class="thumb" src="${catFoto(t)}" alt="">` : icon(i)}<span><b>${t}</b><small>${d || ''}</small></span></a>`;
 
 function accountPanel() {
@@ -2328,13 +2867,13 @@ function accountPanel() {
   if (!u) return `<h4 style="margin-bottom:4px">Tu cuenta</h4><p style="font-size:.88rem;color:var(--gris);margin-bottom:12px">Seguí tus pedidos y guardá favoritos.</p>
     <a class="btn w sm" href="#/ingresar">Ingresar</a><button class="google" data-a="google" style="margin:10px 0;padding:8px;font-size:.88rem">${GOOGLE}Continuar con Google</button>
     <p style="font-size:.86rem;text-align:center">¿Primera vez? <a class="link" href="#/ingresar/registro">Crear cuenta</a></p>`;
-  const links = [['box', 'Mis pedidos', '#/cuenta/pedidos'], ['heart', 'Favoritos', '#/cuenta/favoritos'], ['user', 'Mis datos', '#/cuenta/datos'], ...(isAdmin() ? [['sliders', 'Administración', '#/admin']] : []), ['out', 'Cerrar sesión', '#/salir']];
+  const links = [['grid', 'Mi cuenta', '#/cuenta'], ['box', 'Mis pedidos', '#/cuenta/pedidos'], ['heart', 'Favoritos', '#/cuenta/favoritos'], ['sliders', 'Personalizar', '#/cuenta/personalizar'], ...(isStaff() ? [['store', 'Panel de la tienda', '#/admin']] : []), ['out', 'Cerrar sesión', '#/salir']];
   return `<div style="padding:4px 10px 10px"><b>${esc(u.nombre)}</b><br><small style="color:var(--gris)">${esc(u.email)}</small></div>${links.map(([i, t, h]) => `<a class="sub" href="${h}">${icon(i)}<span>${t}</span></a>`).join('')}`;
 }
 
 function chrome_() {
   const u = me(), route = location.hash.split('/')[1] || '';
-  const ticks = [S().aviso, 'Retiro en el local sin costo', 'Material adaptado de fabricación propia'].filter(Boolean);
+  const ticks = avisosDe(disenoDe());
   $('#top').innerHTML = `<div class="wrap"><span>Vista previa, no es el sitio oficial</span><div class="ticker">${ticks.map((t, i) => `<span class="${i ? '' : 'on'}">${esc(t)}</span>`).join('')}</div>
     <span class="side-links row"><a href="https://www.instagram.com/${esc(S().instagram)}/" target="_blank" rel="noopener">Instagram</a><a href="#/ayuda">Ayuda</a></span></div>`;
   $('#header').innerHTML = `<div class="wrap bar"><button class="iconbtn burger" data-a="menu" aria-label="Abrir menú">${icon('menu')}</button><a class="logo" href="#/">${logo()}</a>
@@ -2347,20 +2886,20 @@ function chrome_() {
       return `<div class="navitem" data-nav ${n.mega ? '' : 'style="position:relative"'}><button type="button" class="${here}" data-a="sub" aria-expanded="false">${n.t}${icon('chev', 'chev')}</button>${panel}</div>`;
     }).join('')}</nav>
     <div class="acts"><button class="iconbtn" data-a="search" aria-label="Buscar">${icon('search')}</button>
-      <div class="navitem hide-s" data-nav style="position:relative"><button type="button" class="iconbtn" data-a="sub" aria-expanded="false" aria-label="Mi cuenta">${u ? `<span class="avatar" style="width:32px;height:32px;font-size:.95rem">${esc(u.nombre[0])}</span>` : icon('user')}</button><div class="panel right" style="right:0">${accountPanel()}</div></div>
+      <div class="navitem hide-s" data-nav style="position:relative"><button type="button" class="iconbtn" data-a="sub" aria-expanded="false" aria-label="Mi cuenta">${u ? avatarDe(u, 'chico') : icon('user')}</button><div class="panel right" style="right:0">${accountPanel()}</div></div>
       <button class="iconbtn" data-a="cart" aria-label="Carrito">${icon('bag')}<span class="badge" id="cart-badge" hidden>0</span></button></div></div><i class="progress"></i>`;
   $('#menu').innerHTML = `<div class="dhead"><a class="logo" href="#/">${logo()}</a><button class="iconbtn" data-a="close" aria-label="Cerrar">${icon('x')}</button></div>
     <div class="dbody"><div class="mitem" style="--i:0"><a href="#/">Inicio</a></div>${NAV().map((n, i) => `<div class="mitem" style="--i:${i + 1}">${n.subs
       ? `<button type="button" data-a="fold" aria-expanded="false">${n.t}${icon('chev')}</button><div class="fold"><div><a href="${n.href}">Ver todo</a>${n.subs.map(([t, h]) => `<a href="${h}">${t}</a>`).join('')}</div></div>`
       : `<a href="${n.href}">${n.t}${icon('next')}</a>`}</div>`).join('')}</div>
-    <div class="dfoot">${u ? `<div class="row" style="justify-content:space-between"><a class="btn sm" href="#/${isAdmin() ? 'admin' : 'cuenta'}">${icon('user')}${isAdmin() ? 'Administración' : 'Mi cuenta'}</a><a class="link" href="#/salir">Cerrar sesión</a></div>`
+    <div class="dfoot">${u ? `<div class="row" style="justify-content:space-between"><a class="btn sm" href="#/${isStaff() ? 'admin' : 'cuenta'}">${icon('user')}${isStaff() ? 'Panel de la tienda' : 'Mi cuenta'}</a><a class="link" href="#/salir">Cerrar sesión</a></div>`
       : `<p style="font-size:.9rem;margin-bottom:10px">Entrá para seguir tus pedidos.</p><div class="f2" style="grid-template-columns:1fr 1fr;gap:10px"><a class="btn" href="#/ingresar">Ingresar</a><a class="btn g" href="#/ingresar/registro">Crear cuenta</a></div>`}</div>`;
-  const links = arr => arr.map(([t, h]) => `<a href="${h}">${t}</a>`).join(''), nav = NAV();
+  const links = arr => arr.map(([t, h]) => `<a href="${h}">${t}</a>`).join(''), nav = NAV_BASE();
   $('#footer').innerHTML = `<div class="wrap"><div class="cols">
     <div><a class="logo" href="#/">${logo()}</a><p>${esc(S().bajada)}</p><p style="margin:12px 0">${esc(S().direccion)}<br>${esc(S().horarios)}</p>${statusPill()}</div>
     <div><h4>Tienda</h4>${links(nav[0].subs)}</div>
     <div><h4>Nosotros</h4>${links([...nav[2].subs.map(s => [s[0], s[1]]), ['Material adaptado', '#/adaptados'], ['Contacto', '#/contacto']])}</div>
-    <div><h4>Ayuda</h4>${links(nav[3].subs.map(s => [s[0], s[1]]))}<a href="#/cuenta">Mi cuenta</a></div></div>
+    <div><h4>Ayuda</h4>${links([...nav[3].subs.map(s => [s[0], s[1]]), ...db.paginas.filter(p => p.publicada && p.enPie).map(p => [esc(p.titulo), '#/p/' + p.slug])])}<a href="#/cuenta">Mi cuenta</a></div></div>
     <div class="legal"><span>© ${new Date().getFullYear()} ${esc(S().nombre)}. Vista previa de diseño, sin cobros reales.</span><span>Videos ilustrativos de Mixkit.</span></div></div>`;
   badge();
 }
@@ -2437,15 +2976,17 @@ function render(quiet = false) {
   const [r = '', arg] = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
   if (r === 'salir') { db.session = null; save(); location.hash = '#/'; return; }
   if (r === 'catalogo') filtro.cat = arg || '';
+  if (PREVIEW && r === 'admin') { location.hash = '#/'; return; }
   if (r === 'ingresar') authTab = arg === 'registro' ? 'registro' : arg === 'recuperar' ? 'olvide' : 'login';
   const pages = { '': home, catalogo, adaptados, nosotros, instituciones, ayuda: () => ayuda(arg), contacto,
-    producto: () => producto(arg), checkout, pedido: () => pedido(arg), ingresar: () => me() ? cuenta() : ingresar(), cuenta: () => cuenta(arg), admin: () => admin(arg) };
-  closeAll(); $$('dialog[open]').forEach(d => d.close()); chrome_();
+    producto: () => producto(arg), checkout, pedido: () => pedido(arg), ingresar: () => me() ? cuenta() : ingresar(), cuenta: () => cuenta(arg), admin: () => admin(arg), p: () => pagina(arg) };
+  closeAll(); $$('dialog[open]').forEach(d => d.close()); aplicarPrefs(); aplicarDiseno(); chrome_();
   const app = $('#app');
   app.classList.toggle('quiet', quiet);
   app.innerHTML = (pages[r] || home)();
   asunto = '';
-  document.body.classList.toggle('panel-view', r === 'admin' && isAdmin());
+  document.body.classList.toggle('panel-view', r === 'admin' && isStaff());
+  requestAnimationFrame(escalarVista);
   reveal(quiet); ink(); braille();
   if (quiet) return tinta();
   counters();
@@ -2475,7 +3016,8 @@ document.addEventListener('click', e => {
   else if (act === 'sub') { const item = a.closest('[data-nav]'); item.classList.contains('open') && Date.now() - item.dataset.at > 400 ? closeNav() : openNav(item); }
   else if (act === 'fold' || act === 'acc') a.setAttribute('aria-expanded', a.parentElement.classList.toggle('open'));
   else if (act === 'add') add(id, 1, $('img', a.closest('.card')));
-  else if (act === 'add-n') add(id, pdpQty, $('.zoom img'));
+  else if (act === 'add-n') { const v = $$('[data-var]').map(s => `${s.dataset.var}: ${s.value}`).join(', '); add(v ? `${id}~${v}` : id, pdpQty, $('.zoom img')); }
+  else if (act === 'mini') { $('.zoom img').src = $('img', a).src; $$('.minis button').forEach(b => b.classList.toggle('on', b === a)); }
   else if (act === 'qty') { const p = prod($('[data-a="add-n"]').dataset.id); pdpQty = Math.max(1, Math.min(p.stock || 1, pdpQty + +v)); $('#qty').textContent = pdpQty; }
   else if (act === 'more') addCart(id); else if (act === 'less') addCart(id, -1); else if (act === 'del') addCart(id, -1e6);
   else if (act === 'fav') { const u = me(); if (!u) { location.hash = '#/ingresar'; return toast('Ingresá para guardar favoritos'); }
@@ -2493,6 +3035,9 @@ document.addEventListener('click', e => {
   else if (act === 'otp-volver') { authTab = otp.flow === 'registro' ? 'registro' : 'olvide'; paintAuth(); }
   else if (act === 'ver') { const i = $('input', a.parentElement); i.type = i.type === 'password' ? 'text' : 'password'; }
   else if (act === 'demo') { db.session = v; save(); location.hash = v === 'demo-admin' ? '#/admin' : '#/cuenta'; }
+  
+  else if (act === 'm-sincupon') { db.cupon = ''; save(); pintarResumen(); }
+  else if (act.startsWith('m-') && !$('.adm')) cuentaAction(act, id, v);
   else adminAction(act, id, v);
 });
 document.addEventListener('input', e => {
@@ -2507,7 +3052,7 @@ document.addEventListener('change', e => {
   if (t.id === 'orden') filtro.orden = t.value; else if (t.id === 'f-precio') filtro.precio = t.checked; else if (t.id === 'f-stock') filtro.stock = t.checked;
   if (['orden', 'f-precio', 'f-stock'].includes(t.id)) $('#list').innerHTML = listado();
   const f = t.closest('[data-f="pedido"]');
-  if (f) $('#resumen').innerHTML = resumen(cartItems(), f.envio.value, f.pago.value);
+  if (f) pintarResumen();
   adminChange(t);
 });
 const shake = el => { if (!calm()) el.animate([0, -10, 10, -6, 6, 0].map(x => ({ transform: `translateX(${x}px)` })), { duration: 420 }); };
@@ -2516,14 +3061,14 @@ document.addEventListener('submit', async e => {
   e.preventDefault();
   const d = Object.fromEntries(new FormData(f)), kind = f.dataset.f;
   if (kind === 'contacto') {
-    db.messages.unshift({ id: Date.now(), fecha: today(), leido: false, nombre: d.nombre, tel: d.tel, email: d.email || '', institucion: d.institucion || '', motivo: d.motivo, msg: d.msg }); save();
+    db.messages.unshift({ id: Date.now(), userId: db.session, fecha: today(), leido: false, nombre: d.nombre, tel: d.tel, email: d.email || '', institucion: d.institucion || '', motivo: d.motivo, msg: d.msg }); save();
     const text = `Hola ${S().nombre}! Soy ${d.nombre}${d.institucion ? ' de ' + d.institucion : ''}. ${d.motivo}: ${d.msg}`;
     f.innerHTML = `<div style="text-align:center"><svg class="check-anim" viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="44"/><path d="M26 45l12 12 25-26"/></svg><h3>Consulta registrada</h3><p style="margin:8px 0 20px">Si querés una respuesta más rápida, mandala también por chat.</p><a class="btn y" target="_blank" rel="noopener" href="${waLink(text)}">${icon('chat')}Enviar por WhatsApp</a></div>`;
   } else if (kind === 'login') {
     const email = d.email.trim().toLowerCase(), u = db.users.find(x => x.email === email);
     if (!u?.pass || u.pass !== await hash(email + '|' + d.pass)) { shake(f); return toast('Email o contraseña incorrectos'); }
     if (u.bloqueado) return toast('Esa cuenta está bloqueada. Escribinos desde Contacto.');
-    db.session = u.id; save(); location.hash = u.rol === 'admin' ? '#/admin' : '#/cuenta';
+    db.session = u.id; save(); location.hash = u.rol === 'cliente' ? '#/cuenta' : '#/admin';
   } else if (['registro', 'olvide', 'codigo', 'nueva'].includes(kind)) {
     await authSubmit(kind, d, f);
   } else if (kind === 'perfil') {
@@ -2534,7 +3079,9 @@ document.addEventListener('submit', async e => {
     const items = cartItems(), n = +f.dataset.step; if (!items.length) return;
     if (n === 1 && d.envio !== 'local' && (!d.dir.trim() || !d.cp.trim())) { shake(f); return toast('Completá dirección, ciudad y código postal'); }
     if (n < 2) return goStep(f, n + 1);
-    const o = createOrder(items, d, db.session); db.cart = {}; save(); location.hash = '#/pedido/' + o.num;
+    const o = createOrder(items, d, db.session, db.cupon); db.cart = {}; db.cupon = ''; save(); location.hash = '#/pedido/' + o.num;
+  } else if (kind === 'direccion' || kind === 'cupon') {
+    cuentaSubmit(kind, d);
   } else { f.dataset.via = e.submitter?.value || ''; adminSubmit(kind, d, f); }
 });
 let navTimer;
@@ -2562,7 +3109,8 @@ setInterval(() => {
   s[tick % s.length].classList.add('out'); s[++tick % s.length].classList.add('on');
 }, 4500);
 render();
-intro(portada);
+if (PREVIEW) parent.postMessage({ panda: 'listo' }, '*');
+else if (disenoDe().intro) intro(portada);
 document.fonts?.ready.then(() => { if (!document.body.classList.contains('panel-view')) { armarRayas(); portada(); pedirCuadro(); } });
 </script>
 </body>
