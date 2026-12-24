@@ -92,7 +92,7 @@ header.scrolled .bar{height:66px}
 .navitem.open>button.iconbtn .avatar{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--sol)}
 .panel.drop{width:340px;padding:10px;margin-left:-10px}
 .panel.mega{left:20px;right:20px;padding:26px;max-width:1240px;margin-inline:auto}
-.panel.right{right:20px;width:280px;padding:14px}
+.panel.right{right:20px;width:280px;padding:14px;top:calc(100% + 30px);border-radius:var(--r-l)}.panel.right::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:32px}
 .panel a.sub{display:flex;gap:14px;align-items:center;padding:10px 12px;border-radius:var(--r-m);transition:background-color .2s}
 .panel a.sub:hover{background:var(--nube)}.sub:hover b{text-decoration:underline;text-underline-offset:3px}
 .sub b{display:block;line-height:1.3}.sub small{display:block;color:var(--gris);font-size:.82rem;line-height:1.35}
@@ -126,22 +126,22 @@ header.scrolled .bar{height:66px}
 .fold a:hover{border-color:var(--sol);color:var(--tinta);background:var(--nube)}
 .fold a:last-child{margin-bottom:12px}
 /* portada */
-.hero{position:relative;display:flex;align-items:center;background:var(--pizarra);color:#fff;min-height:min(78vh,700px);overflow:hidden}
-.hero figure{position:absolute;top:0;bottom:0;right:0;width:68%}
-.hero figure img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;animation:settle 1.6s var(--ease) both;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.25) 16%,#000 48%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.25) 16%,#000 48%)}
-.hero>.wrap{position:relative;padding-block:56px;width:min(1240px,100% - 40px)}
-.hero .text{max-width:560px}
-.hero h1{max-width:13ch;animation:up .7s var(--ease) both;text-shadow:0 2px 24px color-mix(in srgb,var(--pizarra-2) 60%,transparent)}
-.hero p{color:var(--claro-0);font-size:1.12rem;max-width:46ch;margin-top:20px;animation:up .7s var(--ease) .1s both;text-shadow:0 1px 12px color-mix(in srgb,var(--pizarra-2) 80%,transparent)}
-.hero .row{margin-top:30px;animation:up .7s var(--ease) .18s both}
+.hero{padding-top:20px}
+.hero .banda{display:grid;grid-template-columns:5fr 7fr;min-height:clamp(380px,56vh,460px);background:var(--pizarra);color:#fff;border-radius:var(--r-l);overflow:hidden}
+.hero .text{position:relative;align-self:center;padding:40px clamp(22px,3.5vw,52px)}
+.hero h1{max-width:13ch;font-size:clamp(2rem,3.5vw,3rem);animation:up .7s var(--ease) both}
+.hero p{color:var(--claro-0);font-size:1.05rem;max-width:44ch;margin-top:24px;animation:up .7s var(--ease) .1s both}
+.hero .row{margin-top:26px;animation:up .7s var(--ease) .18s both}
+.hero figure{position:relative;overflow:hidden}
+.hero figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;animation:settle 1.6s var(--ease) both}
 .hero .btn.g{--bg:color-mix(in srgb,var(--pizarra-2) 55%,transparent);--edge:#fff;--fg:#fff}.hero .btn.g:hover{--bg:#fff;--fg:var(--tinta)}
 @keyframes settle{from{scale:1.08;opacity:0}}
 .perks{border-bottom:1px solid var(--linea);background:#fff}
 .perks .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding-block:20px}
 .perk{padding:2px 22px;border-left:1px solid var(--linea)}.perk:first-child{border:0;padding-left:0}
 .perk b{display:block}.perk small{display:block;color:var(--gris);line-height:1.4}
-@media(max-width:920px){.hero{display:block;min-height:0}.hero figure{position:relative;width:100%;height:min(52vh,460px)}.hero figure img{-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}.hero>.wrap{margin-top:-74px;padding-block:0 46px}.hero .text{max-width:620px}.perks .wrap{grid-template-columns:1fr 1fr;gap:18px 0}.perk:nth-child(odd){border:0;padding-left:0}}
-@media(max-width:520px){.perks .wrap{grid-template-columns:1fr}.perk{border:0;padding:0}}
+@media(max-width:920px){.hero{padding-top:12px}.hero .banda{grid-template-columns:1fr;min-height:0}.hero figure{order:-1;height:min(34vh,300px)}.hero .text{padding:24px 22px 28px}.perks .wrap{grid-template-columns:1fr 1fr;gap:18px 0}.perk:nth-child(odd){border:0;padding-left:0}}
+@media(max-width:520px){.perks .wrap{grid-template-columns:1fr 1fr;gap:16px 14px}.perk{border:0;padding:0}.perk:nth-child(n){padding:0}.perk small{font-size:.82rem}}
 /* departamentos */
 .depts{display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));gap:28px 18px}
 .dept{display:block}
@@ -631,7 +631,7 @@ svg.raya{position:absolute;overflow:visible;pointer-events:none}
 .colores button:hover{scale:1.12}.colores button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--tinta)}
 .imp .row{margin-top:28px}
 
-@media(max-width:920px){.saludo{width:104px;right:10px}.hero>.wrap{padding-bottom:104px}.globo{font-size:.82rem}}
+@media(max-width:920px){.saludo{width:104px;right:10px}.globo{font-size:.82rem}}
 @media(max-width:860px){
   .abajo{position:static}
   .hoja .mira{top:0;right:14px;bottom:auto;width:80px;transform:rotate(180deg)}
@@ -722,6 +722,101 @@ label.color{display:flex;align-items:center;gap:12px}label.color input{width:52p
 @media(max-width:640px){
   .adm .table.t-cup,.adm .table.t-pag,.adm .table.t-eq{overflow:auto}
 }
+
+/* ---- distribución de tienda ---- */
+.perks{border-top:1px solid var(--linea);margin-top:20px}
+.inicio{padding-block:clamp(36px,4vw,56px)}.inicio .head{margin-bottom:22px}
+.depts.mini{gap:20px 14px}
+.depts.mini h3{margin-top:10px;font-size:.98rem;line-height:1.2;text-align:center}
+.depts.mini small{display:none}
+@media(max-width:900px){.depts.mini{grid-template-columns:repeat(4,minmax(0,1fr))}.depts.mini .dept:last-child:nth-child(odd){grid-column:auto}.depts.mini .dept:last-child:nth-child(odd) figure{aspect-ratio:1}}
+@media(max-width:560px){.depts.mini{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:34%;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:8px}.depts.mini .dept{scroll-snap-align:start}}
+@media(min-width:1081px){.burger{display:none}#rail{grid-auto-columns:calc((100% - 80px)/5);gap:18px}}
+.buscador{display:none;align-items:center;gap:10px;width:230px;height:44px;padding:0 14px;border:1px solid var(--linea);border-radius:var(--r-btn);background:var(--nube);color:var(--gris);font:400 .92rem var(--text);cursor:text}
+.buscador:hover{border-color:var(--pizarra)}
+@media(min-width:1201px){.buscador{display:flex}.acts .lupa{display:none}}
+.areas{list-style:none;padding:0;margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.areas a{display:flex;align-items:center;gap:10px;height:100%;padding:11px 14px;border:1px solid var(--linea);border-radius:var(--r-m);background:#fff;font-weight:700;font-size:.94rem}
+.areas a:hover{border-color:var(--pizarra)}
+@media(max-width:520px){.areas{grid-template-columns:1fr}}
+
+/* ---------- más movimiento ---------- */
+/* entradas */
+.depts .dept.rv.in{animation:pegar .65s cubic-bezier(.3,1.5,.5,1) backwards;animation-delay:calc(var(--i,0)*70ms)}
+.rail.in>.card,.grid>.card.rv.in{animation:carta .6s cubic-bezier(.3,1.4,.5,1) backwards}
+.rail.in>.card:nth-child(2){animation-delay:80ms}.rail.in>.card:nth-child(3){animation-delay:160ms}.rail.in>.card:nth-child(4){animation-delay:240ms}.rail.in>.card:nth-child(n+5){animation-delay:320ms}
+.grid>.card.rv.in{animation-delay:calc(var(--i,0)*70ms)}
+.media.rv.in{animation:destapar .9s var(--ease) backwards}
+.rv.in .areas li{animation:lateral .5s var(--ease) backwards}
+.areas li:nth-child(2){animation-delay:70ms!important}.areas li:nth-child(3){animation-delay:140ms!important}.areas li:nth-child(4){animation-delay:210ms!important}.areas li:nth-child(5){animation-delay:280ms!important}.areas li:nth-child(6){animation-delay:350ms!important}
+.phead h1{animation:lateral .55s var(--ease) backwards}.phead p{animation:up .55s var(--ease) .12s backwards}
+.navitem.open .panel>*,.navitem.open .megagrid>*,.drawer.r.open .dbody>*{animation:caer .4s var(--ease) backwards}
+.navitem.open .panel>:nth-child(2),.navitem.open .megagrid>:nth-child(2){animation-delay:45ms}.navitem.open .panel>:nth-child(3),.navitem.open .megagrid>:nth-child(3){animation-delay:90ms}.navitem.open .panel>:nth-child(4),.navitem.open .megagrid>:nth-child(4){animation-delay:135ms}.navitem.open .panel>:nth-child(n+5),.navitem.open .megagrid>:nth-child(n+5){animation-delay:180ms}
+/* beneficios */
+.perk .ic{width:28px;height:28px;margin-bottom:8px;color:var(--pizarra)}
+.perk:nth-child(1) .ic{animation:salto 3.2s ease-in-out infinite}
+.perk:nth-child(2) .ic{animation:girar 4.5s var(--ease) infinite}
+.perk:nth-child(3) .ic{animation:voltear 4s var(--ease) infinite}
+.perk:nth-child(4) .ic{animation:manejar 3.6s ease-in-out infinite}
+/* al pasar el mouse y al tocar */
+.btn{transition:translate .2s var(--ease),scale .12s,box-shadow .25s,filter .2s,background-color .2s,color .2s}
+.btn:hover{translate:0 -2px;box-shadow:0 10px 18px -12px rgba(0,0,0,.55)}.btn:active{scale:.95}
+.btn:hover .ic,.iconbtn:hover .ic{animation:campana .55s ease}
+.card{transition:border-color .2s,translate .25s var(--ease),box-shadow .25s}
+.card:hover{translate:0 -6px;box-shadow:var(--sh)}
+.card:hover .buy .btn{animation:baile .5s ease}
+.fav.on .ic{animation:latido .6s var(--ease)}
+.dept figure{transition:rotate .3s var(--ease),scale .3s var(--ease),box-shadow .3s}
+.dept:hover figure{rotate:-3deg;scale:1.06;box-shadow:var(--sh)}
+.areas a{transition:translate .2s var(--ease),border-color .2s}.areas a:hover{translate:6px 0}.areas a:hover .ic{animation:baile .5s ease}
+.logo:hover img{animation:baile .7s ease}
+.mainnav a[href="#/jugar"]:hover{animation:baile .5s ease}
+/* la foto de la portada respira */
+.hero figure img{animation:settle 1.6s var(--ease) both,respirar 16s ease-in-out 1.6s infinite alternate}
+/* pandas */
+.cta{position:relative}
+.cta .asoma{position:absolute;right:clamp(16px,22%,260px);bottom:100%;width:112px;margin-bottom:-4px;line-height:0;cursor:pointer}
+.cta.in .asoma{animation:subir .8s cubic-bezier(.3,1.6,.5,1) .35s backwards}
+@media(max-width:700px){.cta .asoma{right:14px;width:80px}}
+footer{position:relative}
+.paseo{position:absolute;left:0;right:0;top:-66px;height:68px;pointer-events:none}
+.camina{position:absolute;bottom:0;left:3%;width:52px;line-height:0;pointer-events:auto;cursor:pointer;animation:pasear 26s linear infinite}
+.camina:hover{animation-play-state:paused}
+.camina svg{transform-origin:50% 100%;animation:pasito .45s ease-in-out infinite alternate}
+/* al volver a dibujar la página, lo que se repite no se acelera */
+.quiet .perk:nth-child(1) .ic{animation-duration:3.2s!important}.quiet .perk:nth-child(2) .ic{animation-duration:4.5s!important}.quiet .perk:nth-child(3) .ic{animation-duration:4s!important}.quiet .perk:nth-child(4) .ic{animation-duration:3.6s!important}
+.quiet .hero figure img{animation-duration:1ms,16s!important}.quiet .panda .ojos{animation-duration:4s!important}
+@keyframes pegar{from{opacity:0;scale:.5;rotate:-12deg;translate:0 30px}}
+@keyframes carta{from{opacity:0;translate:0 46px;rotate:4deg;scale:.92}}
+@keyframes destapar{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes lateral{from{opacity:0;translate:-28px 0}}
+@keyframes caer{from{opacity:0;translate:0 -10px}}
+@keyframes girar{0%,62%{rotate:0deg}85%,100%{rotate:360deg}}
+@keyframes voltear{0%,60%{transform:rotateY(0)}85%,100%{transform:rotateY(360deg)}}
+@keyframes manejar{0%,45%,100%{translate:0 0}62%{translate:14px 0}68%{translate:14px -3px}74%{translate:14px 0}}
+@keyframes campana{25%{rotate:-14deg}55%{rotate:11deg}80%{rotate:-5deg}}
+@keyframes baile{25%{rotate:-6deg}60%{rotate:5deg}85%{rotate:-2deg}}
+@keyframes latido{30%{scale:1.6}55%{scale:.85}}
+@keyframes respirar{to{scale:1.09}}
+@keyframes subir{from{translate:0 70%;opacity:0}}
+@keyframes pasear{0%{left:3%;scale:1 1}47%{left:calc(97% - 52px);scale:1 1}50%{left:calc(97% - 52px);scale:-1 1}97%{left:3%;scale:-1 1}100%{left:3%;scale:1 1}}
+@keyframes pasito{from{rotate:-7deg}to{rotate:7deg}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- filtros de la tienda ---------- */
+.filtromenu{position:relative}
+.filtromenu summary{display:flex;align-items:center;gap:9px;height:100%;min-height:50px;padding:0 18px;border:2px solid var(--linea);border-radius:var(--r-s);background:#fff;font-weight:700;cursor:pointer;list-style:none;user-select:none}
+.filtromenu summary::-webkit-details-marker{display:none}
+.filtromenu summary:hover,.filtromenu[open] summary{border-color:var(--pizarra)}
+.filtromenu summary b{min-width:20px;height:20px;border-radius:99px;background:var(--sol);color:var(--sobre-sol);font-size:.74rem;display:grid;place-items:center}
+.filtromenu summary b[hidden]{display:none}
+.filtromenu>div{position:absolute;top:calc(100% + 8px);right:0;z-index:12;width:250px;display:grid;gap:14px;padding:18px;background:#fff;border:1px solid var(--linea);border-radius:var(--r-m);box-shadow:var(--sh)}
+.filtromenu[open]>div{animation:caer .3s var(--ease)}
+select:not([multiple]){appearance:none;-webkit-appearance:none;padding-right:46px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235a5e63' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 18px center!important;text-overflow:ellipsis}
+@media(max-width:700px){.toolbar .search{flex-basis:100%}.toolbar select{flex:1}.filtromenu>div{right:auto;left:0}}
+
+/* en el ingreso el panda que pasea taparía el texto */
+body:has(#app>.auth) .paseo{display:none}
 </style>
 </head>
 <body>
@@ -924,30 +1019,33 @@ const visitBlock = () => `<section class="sec blanco"><div class="wrap split"><d
   <div class="row" style="margin-top:28px"><a class="btn" href="#/contacto">${icon('chat')}Contactanos</a><a class="btn g" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(S().direccion)}">${icon('pin')}Cómo llegar</a></div></div>
   <img class="media rv" src="${IMG['34']}" alt="Interior del local de Panda" loading="lazy"></div></section>`;
 
-const heroHome = d => `<section class="hero"><figure><img src="${d.portada ? img(d.portada) : IMG.portada}" alt="El local de Panda por dentro"></figure><div class="wrap"><div class="text"><h1>${esc(S().heroTitulo)}</h1><p>${esc(S().heroTexto)}</p>
-    <div class="row">${d.boton1 ? `<a class="btn y" href="#/catalogo">${esc(d.boton1)}</a>` : ''}${d.boton2 ? `<a class="btn g" href="#/adaptados">${esc(d.boton2)}</a>` : ''}</div></div></div>
-  ${d.mascota ? `<div class="saludo"><span class="globo">¡Hola! Tocame</span>${panda('', true)}</div>` : ''}</section>`;
+const heroHome = d => `<section class="hero"><div class="wrap"><div class="banda"><div class="text"><h1>${esc(S().heroTitulo)}</h1><p>${esc(S().heroTexto)}</p>
+    <div class="row">${d.boton1 ? `<a class="btn y" href="#/catalogo">${esc(d.boton1)}</a>` : ''}${d.boton2 ? `<a class="btn g" href="#/adaptados">${esc(d.boton2)}</a>` : ''}</div></div>
+  <figure><img src="${d.portada ? img(d.portada) : IMG.portada}" alt="El local de Panda por dentro">${d.mascota ? `<div class="saludo"><span class="globo">¡Hola! Tocame</span>${panda('', true)}</div>` : ''}</figure></div></div></section>`;
 const SECCIONES_HOME = {
-  perks: () => `<div class="perks"><div class="wrap">${[['Retiro en el local', 'Pedís online y pasás a buscarlo'], ['Fabricación propia', 'Material adaptado hecho en Panda'], [`${+S().descuentoEfectivo}% en efectivo`, 'Y cuotas sin interés, según promoción'], ['Envíos', 'Cadetería, Andreani o Correo Argentino']].map(([t, d]) => `<div class="perk"><b>${t}</b><small>${d}</small></div>`).join('')}</div></div>`,
+  perks: () => `<div class="perks"><div class="wrap">${[['store', 'Retiro en el local', 'Pedís online y pasás a buscarlo'], ['cube', 'Fabricación propia', 'Material adaptado hecho en Panda'], ['card', `${+S().descuentoEfectivo}% en efectivo`, 'Y cuotas sin interés, según promoción'], ['truck', 'Envíos', 'Cadetería, Andreani o Correo Argentino']].map(([i, t, d]) => `<div class="perk">${icon(i)}<b>${t}</b><small>${d}</small></div>`).join('')}</div></div>`,
   cuaderno: () => cuaderno(),
-  departamentos: () => { const deps = db.categories, cols = [4, 3, 5, 2].find(n => deps.length % n === 0) || 4; return `<section class="sec"><div class="wrap">${head('Departamentos', '', '<a class="link rv" href="#/catalogo">Ver todo el catálogo</a>')}
-    <div class="depts" style="--cols:${cols}">${deps.map(c => `<a class="dept rv" href="${catHref(c)}"><figure><img src="${catFoto(c)}" alt="" loading="lazy"></figure><h3>${esc(c)}</h3><small>${esc(dept(c).d)}</small></a>`).join('')}</div></div></section>`; },
+  departamentos: () => { const deps = db.categories, cols = deps.length <= 8 ? deps.length : Math.ceil(deps.length / 2); return `<section class="sec inicio"><div class="wrap">${head('Departamentos', '', '<a class="link rv" href="#/catalogo">Ver todo el catálogo</a>')}
+    <div class="depts mini" style="--cols:${cols}">${deps.map(c => `<a class="dept rv" href="${catHref(c)}"><figure><img src="${catFoto(c)}" alt="" loading="lazy"></figure><h3>${esc(c)}</h3><small>${esc(dept(c).d)}</small></a>`).join('')}</div></div></section>`; },
   paravos: () => { const l = paraVos(); return l.length ? `<section class="sec"><div class="wrap">${head('Para vos', 'De los departamentos que elegiste.', '<a class="link rv" href="#/cuenta/personalizar">Cambiar</a>')}<div class="grid">${l.map(card).join('')}</div></div></section>` : ''; },
-  destacados: () => `<section class="sec blanco"><div class="wrap">${head('Destacados', '', `<div class="row rv"><button class="iconbtn" data-a="rail" data-v="-1" aria-label="Anterior">${icon('prev')}</button><button class="iconbtn" data-a="rail" data-v="1" aria-label="Siguiente">${icon('next')}</button></div>`)}
+  destacados: () => `<section class="sec blanco inicio"><div class="wrap">${head('Destacados', '', `<div class="row rv"><button class="iconbtn" data-a="rail" data-v="-1" aria-label="Anterior">${icon('prev')}</button><button class="iconbtn" data-a="rail" data-v="1" aria-label="Siguiente">${icon('next')}</button></div>`)}
     <div class="tabs rv" role="tablist">${[['destacados', 'Destacados'], ['Material adaptado', 'Material adaptado'], ['Producción propia 3D', 'Impresión 3D'], ['Arte y pintura', 'Arte'], ['Librería', 'Librería']].map(([v, t]) => `<button role="tab" data-a="htab" data-v="${v}" class="${homeTab === v ? 'on' : ''}">${t}</button>`).join('')}<i class="ink"></i></div>
     <div class="rail rv" id="rail" style="margin-top:22px">${railItems()}</div></div></section>`,
   juguetes: () => caja(),
   braille: () => `<section class="sec verde"><div class="wrap">${brailleBlock()}</div></section>`,
-  produccion: () => `<section class="sec"><div class="wrap split">${video(VIDEOS.bloques, IMG['3'], 'media rv')}<div class="rv"><h2>Fabricamos nuestras herramientas</h2>
+  produccion: () => `<section class="sec"><div class="wrap split">${video(VIDEOS.bloques, IMG['3'], 'media rv')}<div class="rv"><h2>Material adaptado hecho en Panda</h2>
     <p class="lead">Juguetes y materiales impresos en 3D con plástico de base vegetal, pensados a partir de lo que cada persona necesita.</p>
-    <ul class="list"><li>Set de pasta, cafetera de juguete y Duck Hunt</li><li>Tableros de conteo y de resta con canje</li><li>Adaptaciones a pedido</li></ul>
-    <p class="row" style="margin-top:30px"><a class="btn" href="#/nosotros/produccion">Conocer la producción</a><a class="btn g" href="#/instituciones">Pedir a medida</a></p></div></div></section>`,
+    <ul class="areas">${AREAS.map(([k, i, t]) => `<li><a href="#/adaptados/${k}">${icon(i)}${t}</a></li>`).join('')}</ul>
+    <p class="row" style="margin-top:30px"><a class="btn" href="#/adaptados">Ver material adaptado</a><a class="btn g" href="#/instituciones">Pedir a medida</a></p></div></div></section>`,
   impresora: () => impresoraSec(),
   local: () => `<section class="sec blanco" style="padding-bottom:56px"><div class="wrap">${head('El local por dentro', 'Fotos de nuestro Instagram.', `<a class="btn g rv" target="_blank" rel="noopener" href="https://www.instagram.com/${esc(S().instagram)}/">${icon('camera')}@${esc(S().instagram)}</a>`)}</div>
     <div class="film">${(() => { const f = ['1', '34', '28', '62', '49', '47', '21', '16'].map(n => `<figure><img src="${IMG[n]}" alt="Productos y local de Panda"></figure>`).join(''); return `<div>${f}${f}</div>`; })()}</div></section>`,
-  instituciones: () => `<section class="sec tight"><div class="wrap"><div class="cta rv"><div><h2>Escuelas, terapeutas e instituciones</h2><p>Armamos listas de material y vemos adaptaciones para aulas, consultorios y talleres.</p></div><a class="btn" href="#/instituciones">${icon('school')}Pedir presupuesto</a></div></div></section>`,
+  instituciones: () => `<section class="sec tight"><div class="wrap"><div class="cta rv"><span class="asoma">${panda('', true)}</span><div><h2>Escuelas, terapeutas e instituciones</h2><p>Armamos listas de material y vemos adaptaciones para aulas, consultorios y talleres.</p></div><a class="btn" href="#/instituciones">${icon('school')}Pedir presupuesto</a></div></div></section>`,
   visita: () => visitBlock()
 };
+// las animaciones viven en su propia página
+const paginaJugar = () => phead('Jugar', 'La caja de juguetes, tu nombre en braille, la impresora 3D y un cuaderno que se escribe a medida que bajás.', [['Jugar']])
+  + ['juguetes', 'braille', 'impresora', 'cuaderno'].map(k => SECCIONES_HOME[k]()).join('');
 const bloquePropio = b => `<section class="sec blanco"><div class="wrap ${b.img ? 'split' : 'solo'}">${b.img ? `<img class="media rv" src="${img(b.img)}" alt="">` : ''}<div class="rv"><h2>${esc(b.titulo)}</h2><p class="lead">${esc(b.texto)}</p>${b.boton ? `<p class="row" style="margin-top:28px"><a class="btn" href="${esc(linkSeguro(b.link))}">${esc(b.boton)}</a></p>` : ''}</div></div></section>`;
 function home() {
   const d = disenoDe();
@@ -1024,10 +1122,11 @@ function catalogo() {
   const n = c => visibles().filter(p => !c || p.categoria === c).length;
   return phead(filtro.cat || 'Tienda', filtro.cat ? dept(filtro.cat).d : 'Todo el catálogo de Panda.', filtro.cat ? [['Tienda', '#/catalogo'], [filtro.cat]] : [['Tienda']]) +
   `<section class="sec tight"><div class="wrap shop"><aside class="filters"><h4>Departamentos</h4>
-    ${['', ...db.categories].map(c => `<button class="${filtro.cat === c ? 'on' : ''}" data-a="cat" data-v="${esc(c)}">${c ? esc(c) : 'Todo'}<span>${n(c)}</span></button>`).join('')}
-    <h4>Mostrar</h4><label class="ck"><input type="checkbox" id="f-precio" ${filtro.precio ? 'checked' : ''}>Con precio publicado</label><label class="ck"><input type="checkbox" id="f-stock" ${filtro.stock ? 'checked' : ''}>Con stock</label></aside>
+    ${['', ...db.categories].map(c => `<button class="${filtro.cat === c ? 'on' : ''}" data-a="cat" data-v="${esc(c)}">${c ? esc(c) : 'Todo'}<span>${n(c)}</span></button>`).join('')}</aside>
     <div><div class="toolbar"><div class="search">${icon('search')}<input id="q" placeholder="Buscar en la tienda" value="${esc(filtro.q)}" aria-label="Buscar en la tienda"></div>
-    <select id="orden" aria-label="Ordenar">${[['destacados', 'Destacados primero'], ['nombre', 'Nombre A-Z'], ['menor', 'Menor precio'], ['mayor', 'Mayor precio']].map(([v, t]) => `<option value="${v}" ${filtro.orden === v ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
+    <details class="filtromenu"><summary>${icon('sliders')}Filtros<b id="nfiltros" ${filtro.precio || filtro.stock ? '' : 'hidden'}>${filtro.precio + filtro.stock}</b></summary>
+      <div><label class="ck"><input type="checkbox" id="f-precio" ${filtro.precio ? 'checked' : ''}>Con precio publicado</label><label class="ck"><input type="checkbox" id="f-stock" ${filtro.stock ? 'checked' : ''}>Con stock</label></div></details>
+    <select id="orden" aria-label="Ordenar">${[['destacados', 'Destacados'], ['nombre', 'Nombre A-Z'], ['menor', 'Menor precio'], ['mayor', 'Mayor precio']].map(([v, t]) => `<option value="${v}" ${filtro.orden === v ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
     <div id="list">${listado()}</div></div></div></section>`;
 }
 
@@ -1993,7 +2092,6 @@ function cuadroNuevo() {
     const f = tope((innerHeight * .93 - r.el.getBoundingClientRect().top) / (innerHeight * .42));
     if (f !== r.f) r.dibujar(r.f = f);
   });
-  const foto = $('.hero figure'); if (foto && !calm()) foto.style.translate = `0 ${Math.min(scrollY, 900) * .18}px`;
   if (sigue) pedirCuadro();
 }
 const pedirCuadro = () => { cuadro ||= requestAnimationFrame(cuadroNuevo); };
@@ -2271,6 +2369,24 @@ document.addEventListener('click', e => {
 
 /* todo lo que hay que volver a armar cada vez que se dibuja la página */
 function jugar() { armarCaja(); armarImpresora(); }
+
+/* ---- el buscador escribe solo ideas de lo que se puede buscar ---- */
+const IDEAS = ['juguetes didácticos', 'braille', 'nutria de apego', 'tela para pintar', 'tablero de resta', 'regalos'];
+let idea = 0, letras = 0, borrando = false;
+function teclear() {
+  const hueco = $('.buscador span');
+  let espera = 90;
+  if (hueco && !calm()) {
+    const palabra = IDEAS[idea];
+    letras += borrando ? -1 : 1;
+    hueco.textContent = 'Buscá ' + palabra.slice(0, letras);
+    if (!borrando && letras >= palabra.length) { borrando = true; espera = 1600; }
+    else if (borrando && letras <= 0) { borrando = false; idea = (idea + 1) % IDEAS.length; espera = 350; }
+    else if (borrando) espera = 40;
+  } else espera = 1000;
+  setTimeout(teclear, espera);
+}
+setTimeout(teclear, 1800);
 /* ---------- buscador de todo el sitio: páginas, secciones y productos ---------- */
 // sin tildes ni mayúsculas, sin cambiar el largo del texto (para poder resaltar)
 const plano = s => String(s ?? '').normalize('NFC').replace(/[^\x00-\x7f]/g, c => c.normalize('NFD')[0]).toLowerCase();
@@ -2287,6 +2403,7 @@ function paginasDelSitio() {
     ['Escuelas e instituciones', '#/instituciones', instituciones],
     ...AYUDA.map(([s, t]) => ['Ayuda › ' + t, '#/ayuda/' + s, () => ayuda(s)]),
     ['Contacto', '#/contacto', contacto],
+    ['Jugar', '#/jugar', paginaJugar],
     ...db.paginas.filter(p => p.publicada).map(p => [p.titulo, '#/p/' + p.slug, () => pagina(p.slug)]),
     ['Inicio', '#/', home]
   ];
@@ -2419,14 +2536,16 @@ const BORDES = { rectos: ['0px', '0px', '0px', '0px'], suaves: ['5px', '6px', '8
 const FOTOS_TAM = { grandes: '300px', medianas: '250px', chicas: '190px' };
 const SECCIONES = {
   perks: 'Beneficios', cuaderno: 'Cuaderno que se escribe', departamentos: 'Departamentos', paravos: 'Para vos (según cada cliente)', destacados: 'Productos destacados',
-  juguetes: 'Caja de juguetes', braille: 'Tu nombre en braille', produccion: 'Producción propia', impresora: 'Impresora 3D',
+  juguetes: 'Caja de juguetes', braille: 'Tu nombre en braille', produccion: 'Material adaptado y producción', impresora: 'Impresora 3D',
   local: 'Fotos del local', instituciones: 'Escuelas e instituciones', visita: 'Horarios y ubicación'
 };
 const DISENO_DEF = {
   principal: TEMAS[0][1], acento: TEMAS[0][2], fondo: TEMAS[0][3], fuente: 'panda', bordes: 'suaves', tamFoto: 'medianas', formaFoto: '1',
   logo: '', portada: '', boton1: 'Ver la tienda', boton2: 'Material adaptado', avisos: null, mascota: true, intro: true,
-  menu: { adaptados: true, nosotros: true, ayuda: true, contacto: true }, secciones: [], propios: []
+  menu: { adaptados: true, nosotros: true, ayuda: true, jugar: true, contacto: true }, secciones: [], propios: [], estructura: 2
 };
+const APAGADAS = ['cuaderno', 'juguetes', 'braille', 'impresora', 'local'];
+const PORTADA = ['perks', 'departamentos', 'destacados', 'paravos', 'produccion', 'instituciones', 'visita', ...APAGADAS];
 const HEX = /^#[0-9a-f]{6}$/i;
 const idLimpio = v => String(v ?? '').replace(/[^\w-]/g, '');
 const linkSeguro = l => /^(#\/|https:\/\/)/.test(String(l ?? '')) ? l : '#/catalogo';
@@ -2438,10 +2557,12 @@ function disenoDe(s = db.settings) {
   const d = { ...DISENO_DEF, ...g, menu: { ...DISENO_DEF.menu, ...g.menu } };
   d.propios = (Array.isArray(g.propios) ? g.propios : []).map(b => ({ ...b, id: idLimpio(b.id) }));
   const validas = new Set([...Object.keys(SECCIONES), ...d.propios.map(b => 'x-' + b.id)]);
-  const lista = (Array.isArray(g.secciones) ? g.secciones : []).filter(x => validas.has(x.k)).map(x => ({ k: x.k, ver: !!x.ver }));
-  validas.forEach(k => { if (!lista.some(x => x.k === k)) lista.push({ k, ver: true }); });
-  // la primera vez se respeta el orden de la lista de secciones
-  d.secciones = g.secciones?.length ? lista : [...Object.keys(SECCIONES)].map(k => ({ k, ver: true }));
+  // una distribución guardada con la portada anterior se reemplaza por la nueva
+  const guardadas = g.estructura === 2 && Array.isArray(g.secciones) ? g.secciones : [];
+  const lista = guardadas.filter(x => validas.has(x.k)).map(x => ({ k: x.k, ver: !!x.ver }));
+  d.secciones = lista.length ? lista : PORTADA.map(k => ({ k, ver: !APAGADAS.includes(k) }));
+  validas.forEach(k => { if (!d.secciones.some(x => x.k === k)) d.secciones.push({ k, ver: true }); });
+  d.estructura = 2;
   return d;
 }
 const avisosDe = d => (d.avisos ?? [S().aviso, 'Retiro en el local sin costo', 'Material adaptado de fabricación propia'].join('\n')).split('\n').map(x => x.trim()).filter(Boolean);
@@ -2497,7 +2618,7 @@ function controles() {
     grupo('secciones', 'Secciones de la portada', `<p class="muted">Prendé, apagá y ordená lo que se ve en el inicio.</p><ul class="orden">${d.secciones.map((s, i) => `<li class="${s.ver ? '' : 'no'}"><label class="sw"><input type="checkbox" data-d="ver" data-id="${s.k}" ${s.ver ? 'checked' : ''} aria-label="Mostrar ${esc(nombreSeccion(s.k, d))}"><i></i></label><span>${esc(nombreSeccion(s.k, d))}</span><button type="button" class="iconbtn up" data-a="d-subir" data-v="${i}" ${i ? '' : 'disabled'} aria-label="Subir">${icon('chev')}</button><button type="button" class="iconbtn" data-a="d-bajar" data-v="${i}" ${i < d.secciones.length - 1 ? '' : 'disabled'} aria-label="Bajar">${icon('chev')}</button></li>`).join('')}</ul>
       <button type="button" class="btn sm g" data-a="d-bloque">${icon('plus')}Agregar un bloque propio</button>
       ${d.propios.map(x => `<fieldset class="propio"><legend>${esc(x.titulo || 'Bloque nuevo')}</legend>${campo('p.titulo', 'Título', x.titulo, `data-id="${x.id}" maxlength="60"`)}<label>Texto<textarea data-d="p.texto" data-id="${x.id}" rows="3" maxlength="400">${esc(x.texto)}</textarea></label>${campo('p.boton', 'Texto del botón, vacío para no mostrarlo', x.boton, `data-id="${x.id}" maxlength="28"`)}${campo('p.link', 'El botón lleva a', x.link, `data-id="${x.id}" placeholder="#/catalogo o https://…"`)}${subir('p.img', 'Foto del bloque', x.img, x.id)}<button type="button" class="link" data-a="d-bloque-del" data-id="${x.id}">Borrar este bloque</button></fieldset>`).join('')}`) +
-    grupo('menu', 'Barra de arriba y menú', `<label>Mensajes de la barra, uno por línea<textarea data-d="avisos" rows="4">${esc(avisosDe(d).join('\n'))}</textarea></label><h4>Qué se ve en el menú</h4>${[['adaptados', 'Material adaptado'], ['nosotros', 'Nosotros'], ['ayuda', 'Ayuda'], ['contacto', 'Contacto']].map(([k, t]) => sw('menu.' + k, t, d.menu[k])).join('')}<p class="muted">Las páginas nuevas se agregan desde <a class="link" href="#/admin/paginas">Páginas</a>.</p>`) +
+    grupo('menu', 'Barra de arriba y menú', `<label>Mensajes de la barra, uno por línea<textarea data-d="avisos" rows="4">${esc(avisosDe(d).join('\n'))}</textarea></label><h4>Qué se ve en el menú</h4>${[['adaptados', 'Material adaptado'], ['nosotros', 'Nosotros'], ['ayuda', 'Ayuda'], ['jugar', 'Jugar'], ['contacto', 'Contacto']].map(([k, t]) => sw('menu.' + k, t, d.menu[k])).join('')}<p class="muted">Las páginas nuevas se agregan desde <a class="link" href="#/admin/paginas">Páginas</a>.</p>`) +
     grupo('extras', 'El panda y la bienvenida', sw('mascota', 'Panda que saluda en la portada', d.mascota) + sw('intro', 'Animación de bienvenida al entrar', d.intro));
 }
 const barraPublicar = () => { const s = sinPublicar(); return `<span>${s ? 'Tenés cambios sin publicar' : 'La tienda está al día'}</span><button type="button" class="link" data-a="d-original">Volver al diseño original</button><button type="button" class="btn sm g" data-a="d-descartar" ${s ? '' : 'disabled'}>Descartar</button><button type="button" class="btn sm y" data-a="d-publicar" ${s ? '' : 'disabled'}>Publicar cambios</button>`; };
@@ -2860,6 +2981,7 @@ const NAV_BASE = () => [
   { k: 'adaptados', t: 'Material adaptado', href: '#/adaptados', subs: AREAS.slice(0, 5).map(([k, i, t, d]) => [t, '#/adaptados/' + k, i, d]) },
   { k: 'nosotros', t: 'Nosotros', href: '#/nosotros', subs: [['Nuestro local', '#/nosotros/local', 'store', 'Conocé el espacio'], ['Producción propia', '#/nosotros/produccion', 'cube', 'Cómo fabricamos'], ['Escuelas e instituciones', '#/instituciones', 'school', 'Presupuestos a medida']] },
   { k: 'ayuda', t: 'Ayuda', href: '#/ayuda', subs: [['Cómo comprar', '#/ayuda/como-comprar', 'bag', 'En cuatro pasos'], ['Envíos', '#/ayuda/envios', 'truck', 'Retiro y entregas'], ['Medios de pago', '#/ayuda/pagos', 'card', 'Tarjetas, efectivo, transferencia'], ['Preguntas frecuentes', '#/ayuda/preguntas', 'talk', 'Las dudas más comunes']] },
+  { k: 'jugar', t: 'Jugar', href: '#/jugar' },
   { k: 'contacto', t: 'Contacto', href: '#/contacto' }
 ];
 // lo que el panel permite apagar o sumar en el menú
@@ -2890,7 +3012,8 @@ function chrome_() {
         : `<div class="panel drop">${n.subs.map(s => subLink(s)).join('')}<a class="sub all" href="${n.href}"><b class="link">Ver todo</b></a></div>`;
       return `<div class="navitem" data-nav ${n.mega ? '' : 'style="position:relative"'}><button type="button" class="${here}" data-a="sub" aria-expanded="false">${n.t}${icon('chev', 'chev')}</button>${panel}</div>`;
     }).join('')}</nav>
-    <div class="acts"><button class="iconbtn" data-a="search" aria-label="Buscar">${icon('search')}</button>
+    <button type="button" class="buscador" data-a="search" aria-label="Buscar en la tienda">${icon('search')}<span>Buscar en la tienda</span></button>
+    <div class="acts"><button class="iconbtn lupa" data-a="search" aria-label="Buscar">${icon('search')}</button>
       <div class="navitem hide-s" data-nav style="position:relative"><button type="button" class="iconbtn" data-a="sub" aria-expanded="false" aria-label="Mi cuenta">${u ? avatarDe(u, 'chico') : icon('user')}</button><div class="panel right" style="right:0">${accountPanel()}</div></div>
       <button class="iconbtn" data-a="cart" aria-label="Carrito">${icon('bag')}<span class="badge" id="cart-badge" hidden>0</span></button></div></div><i class="progress"></i>`;
   $('#menu').innerHTML = `<div class="dhead"><a class="logo" href="#/">${logo()}</a><button class="iconbtn" data-a="close" aria-label="Cerrar">${icon('x')}</button></div>
@@ -2900,7 +3023,7 @@ function chrome_() {
     <div class="dfoot">${u ? `<div class="row" style="justify-content:space-between"><a class="btn sm" href="#/${isStaff() ? 'admin' : 'cuenta'}">${icon('user')}${isStaff() ? 'Panel de la tienda' : 'Mi cuenta'}</a><a class="link" href="#/salir">Cerrar sesión</a></div>`
       : `<p style="font-size:.9rem;margin-bottom:10px">Entrá para seguir tus pedidos.</p><div class="f2" style="grid-template-columns:1fr 1fr;gap:10px"><a class="btn" href="#/ingresar">Ingresar</a><a class="btn g" href="#/ingresar/registro">Crear cuenta</a></div>`}</div>`;
   const links = arr => arr.map(([t, h]) => `<a href="${h}">${t}</a>`).join(''), nav = NAV_BASE();
-  $('#footer').innerHTML = `<div class="wrap"><div class="cols">
+  $('#footer').innerHTML = `<div class="paseo" aria-hidden="true">${panda('camina')}</div><div class="wrap"><div class="cols">
     <div><a class="logo" href="#/">${logo()}</a><p>${esc(S().bajada)}</p><p style="margin:12px 0">${esc(S().direccion)}<br>${esc(S().horarios)}</p>${statusPill()}</div>
     <div><h4>Tienda</h4>${links(nav[0].subs)}</div>
     <div><h4>Nosotros</h4>${links([...nav[2].subs.map(s => [s[0], s[1]]), ['Material adaptado', '#/adaptados'], ['Contacto', '#/contacto']])}</div>
@@ -2983,7 +3106,7 @@ function render(quiet = false) {
   if (r === 'catalogo') filtro.cat = arg || '';
   if (PREVIEW && r === 'admin') { location.hash = '#/'; return; }
   if (r === 'ingresar') authTab = arg === 'registro' ? 'registro' : arg === 'recuperar' ? 'olvide' : 'login';
-  const pages = { '': home, catalogo, adaptados, nosotros, instituciones, ayuda: () => ayuda(arg), contacto,
+  const pages = { '': home, catalogo, adaptados, nosotros, instituciones, ayuda: () => ayuda(arg), contacto, jugar: paginaJugar,
     producto: () => producto(arg), checkout, pedido: () => pedido(arg), ingresar: () => me() ? cuenta() : ingresar(), cuenta: () => cuenta(arg), admin: () => admin(arg), p: () => pagina(arg) };
   closeAll(); $$('dialog[open]').forEach(d => d.close()); aplicarPrefs(); aplicarDiseno(); chrome_();
   const app = $('#app');
@@ -3009,6 +3132,7 @@ document.addEventListener('click', e => {
   if (e.target.classList.contains('veil')) return closeAll();
   if (e.target.id === 'search') return e.target.close();
   if (!e.target.closest('[data-nav]')) closeNav();
+  $$('.filtromenu[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; });
   const link = e.target.closest('a[href^="#/"]');
   if (link) { closeAll(); $$('dialog[open]').forEach(d => d.close()); if (link.getAttribute('href') === location.hash) render(); }
   const a = e.target.closest('[data-a]'); if (!a) return;
@@ -3056,6 +3180,7 @@ document.addEventListener('change', e => {
   const t = e.target;
   if (t.id === 'orden') filtro.orden = t.value; else if (t.id === 'f-precio') filtro.precio = t.checked; else if (t.id === 'f-stock') filtro.stock = t.checked;
   if (['orden', 'f-precio', 'f-stock'].includes(t.id)) $('#list').innerHTML = listado();
+  const nf = $('#nfiltros'); if (nf) { nf.textContent = filtro.precio + filtro.stock; nf.hidden = !(filtro.precio || filtro.stock); }
   const f = t.closest('[data-f="pedido"]');
   if (f) pintarResumen();
   adminChange(t);
